@@ -1,0 +1,13 @@
+{
+  "name": "puenteestelar",
+  "private": true,
+  "scripts": {
+    "api:dev": "npm --prefix apps/api run dev",
+    "api:typecheck": "npm --prefix apps/api run typecheck",
+    "api:db:generate": "npm --prefix apps/api run db:generate",
+    "api:db:migrate:local": "npm --prefix apps/api run db:migrate:local",
+    "api:deploy": "npm --prefix apps/api run deploy",
+    "mobile:analyze": "cd apps/mobile && flutter analyze",
+    "web:build": "cd apps/mobile && flutter build web --release"
+  }
+}

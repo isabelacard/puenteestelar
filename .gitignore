@@ -1,0 +1,26 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+apps/mobile/build/
+*.g.dart
+
+# Local notes/ADRs (stored in SpaceW)
+docs/
+
+# IDEs, AI & OS
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
