@@ -14,7 +14,9 @@
 // Primera vez (o sin red guardada): la caja crea el WiFi "PuenteEstelar-Caja"
 // (clave "puente123"). Conectate con el celular y se abre la pagina de
 // configuracion: elige el WiFi, escribe la clave y la URL del servidor.
-// Para olvidar la red guardada: manten pulsados los dos botones al encender.
+// Para olvidar la red guardada: en espera (ola azul), manten pulsados los dos
+// botones 8 segundos; los rojos se encienden uno a uno y la caja reinicia con
+// el portal. Durante el juego no hace nada.
 //
 // Librerias (Arduino IDE > Gestor de librerias):
 //   - "WiFiManager" de tzapu
@@ -476,6 +478,44 @@ void iniciarRed() {
   }
 }
 
+// Los dos botones pulsados 8 s, solo en modo ESPERA: olvidar el WiFi y
+// reiniciar con el portal abierto. Durante el juego (GUIA, NINO, VALIDAR) no
+// hace nada. Los rojos se encienden uno a uno como cuenta atras; soltar
+// cualquiera de los dos botones antes de tiempo lo cancela.
+const unsigned long BORRADO_MS = 8000;
+unsigned long ambosDesde = 0;
+
+// Pinta la cuenta atras encima de la animacion de espera.
+void pintarCuentaBorrado() {
+  if (ambosDesde == 0) return;
+  int encendidos = (millis() - ambosDesde) * 4 / BORRADO_MS + 1;
+  for (int i = 0; i < 4; i++) digitalWrite(NO_PINS[i], i < encendidos ? HIGH : LOW);
+}
+
+void revisarBorradoWifi() {
+  bool ambos = digitalRead(BTN_OK) == LOW && digitalRead(BTN_NO) == LOW;
+  if (!ambos || modo != M_ESPERA || efecto != E_NINGUNO) {
+    if (ambosDesde != 0) Serial.println("# Borrado de WiFi cancelado");
+    ambosDesde = 0;
+    return;
+  }
+  if (ambosDesde == 0) {
+    ambosDesde = millis();
+    Serial.println("# Manten los dos botones 8 s para borrar el WiFi");
+    return;
+  }
+  if (millis() - ambosDesde < BORRADO_MS) return;
+
+  Serial.println("# Borrando WiFi guardado y reiniciando");
+  for (int i = 0; i < 6; i++) {
+    setGroup(NO_PINS, 4, i % 2 == 0);
+    delay(150);
+  }
+  wm.resetSettings();
+  delay(200);
+  ESP.restart();
+}
+
 // --- Arranque ---
 
 void setup() {
@@ -504,6 +544,7 @@ void loop() {
 
   if (botonPresionado(btnOk)) manejarBoton(true);
   if (botonPresionado(btnNo)) manejarBoton(false);
+  revisarBorradoWifi();
 
   // Si la app no respondio a la pulsacion, rearmar para no bloquear la caja.
   if (modo == M_VALIDAR && !botonesArmados && efecto == E_NINGUNO &&
@@ -512,4 +553,5 @@ void loop() {
   }
 
   actualizarLuces();
+  pintarCuentaBorrado();
 }
