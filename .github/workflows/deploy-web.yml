@@ -1,0 +1,48 @@
+# Compila la web de Flutter y la publica en Cloudflare Pages (plan gratis)
+# en cada push a main que toque la app. Necesita dos secretos del repo:
+#   CLOUDFLARE_API_TOKEN  (permiso: Account > Cloudflare Pages > Edit)
+#   CLOUDFLARE_ACCOUNT_ID
+name: Deploy web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/mobile/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.4
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter build web --release --dart-define=API_URL=https://puenteestelar-api.danielmax547.workers.dev
+
+      - name: Publicar en Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Crea el proyecto la primera vez; despues falla sin efecto.
+          npx --yes wrangler@3.114.17 pages project create puenteestelar --production-branch=main || true
+          npx --yes wrangler@3.114.17 pages deploy build/web --project-name=puenteestelar --branch=main
