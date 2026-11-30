@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "api:dev": "npm --prefix apps/api run dev",
+    "api:dev:lan": "npm --prefix apps/api run dev:lan",
     "api:typecheck": "npm --prefix apps/api run typecheck",
     "api:db:generate": "npm --prefix apps/api run db:generate",
     "api:db:migrate:local": "npm --prefix apps/api run db:migrate:local",

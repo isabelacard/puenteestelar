@@ -5,16 +5,15 @@
   "compatibility_date": "2025-07-18",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "CORS_ORIGIN": "*",
-    // En producción ejecuta: npx wrangler secret put JWT_SECRET
-    "JWT_SECRET": "dev-puente-estelar-secret-change-in-prod"
+    "CORS_ORIGIN": "*"
+    // JWT_SECRET: en local va en .dev.vars; en producción es un secreto
+    // (npx wrangler secret put JWT_SECRET).
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "puenteestelar-db",
-      // Reemplaza este placeholder con el ID real tras ejecutar: npx wrangler d1 create puenteestelar-db
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "6718fd43-70bc-49ac-973b-1d889dfc8d12",
       "migrations_dir": "drizzle"
     }
   ],
