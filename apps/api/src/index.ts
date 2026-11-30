@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
+import { authRoutes } from './routes/auth';
 import { healthRoutes } from './routes/health';
 import type { AppEnv } from './types/env';
 
@@ -22,11 +23,13 @@ app.get('/', (c) => {
     name: 'puenteestelar-api',
     status: 'running',
     health: '/api/health',
+    auth: '/api/auth',
     ws: '/ws/:room',
   });
 });
 
 app.route('/api/health', healthRoutes);
+app.route('/api/auth', authRoutes);
 
 app.get('/ws/:room', async (c) => {
   const room = c.req.param('room');

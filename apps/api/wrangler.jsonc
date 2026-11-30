@@ -2,10 +2,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "puenteestelar-api",
   "main": "src/index.ts",
-  "compatibility_date": "2026-06-01",
+  "compatibility_date": "2025-07-18",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "CORS_ORIGIN": "*"
+    "CORS_ORIGIN": "*",
+    // En producción ejecuta: npx wrangler secret put JWT_SECRET
+    "JWT_SECRET": "dev-puente-estelar-secret-change-in-prod"
   },
   "d1_databases": [
     {
