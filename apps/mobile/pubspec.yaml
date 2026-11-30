@@ -41,6 +41,8 @@ dependencies:
   google_fonts: ^6.2.1
   video_player: ^2.9.2
   shared_preferences: ^2.5.3
+  nfc_manager: ^4.4.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -69,7 +71,12 @@ flutter:
     - assets/images/planets/
     - assets/images/characters/
     - assets/images/badges/
+    - assets/images/teaching/
+    - assets/images/dactylology/
+    - assets/images/words/
     - assets/videos/
+    - assets/videos/signs/
+    - assets/videos/planets/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
