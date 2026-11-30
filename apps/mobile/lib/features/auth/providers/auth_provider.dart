@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/storage/token_storage.dart';
 import '../../characters/providers/team_provider.dart';
+import '../../progress/providers/progress_provider.dart';
 import '../data/auth_repository.dart';
 
 class AuthState {
@@ -81,6 +82,10 @@ class AuthNotifier extends Notifier<AuthState> {
   }
 
   void _applyUser(UserDto user) {
+    final previousUserId = state.userId;
+    if (previousUserId != null && previousUserId != user.id) {
+      ref.read(progressProvider.notifier).reset();
+    }
     state = state.copyWith(
       userId: user.id,
       name: user.displayName,
@@ -119,6 +124,7 @@ class AuthNotifier extends Notifier<AuthState> {
     try {
       final user = await ref.read(authRepositoryProvider).getMe();
       _applyUser(user);
+      await ref.read(progressProvider.notifier).loadFromServer();
       state = state.copyWith(
         isRestoringSession: false,
         hasCheckedSession: true,
@@ -128,6 +134,7 @@ class AuthNotifier extends Notifier<AuthState> {
       if (e.statusCode == 401) {
         await ref.read(tokenStorageProvider).clearToken();
         ref.read(teamProvider.notifier).reset();
+        ref.read(progressProvider.notifier).reset();
         state = AuthState.initial().copyWith(
           hasCheckedSession: true,
           errorMessage: 'Tu sesión expiró. Inicia sesión de nuevo.',
@@ -154,6 +161,7 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<void> handleUnauthorized({String? message}) async {
     await ref.read(tokenStorageProvider).clearToken();
     ref.read(teamProvider.notifier).reset();
+    ref.read(progressProvider.notifier).reset();
     state = AuthState.initial().copyWith(
       hasCheckedSession: true,
       errorMessage: message ?? 'Tu sesión expiró. Inicia sesión de nuevo.',
@@ -175,7 +183,9 @@ class AuthNotifier extends Notifier<AuthState> {
             phone: phone,
           );
       await ref.read(tokenStorageProvider).saveToken(session.token);
+      ref.read(progressProvider.notifier).reset();
       _applyUser(session.user);
+      await ref.read(progressProvider.notifier).loadFromServer();
       state = state.copyWith(isLoading: false);
       return true;
     } on AuthException catch (e) {
@@ -195,7 +205,9 @@ class AuthNotifier extends Notifier<AuthState> {
             password: password,
           );
       await ref.read(tokenStorageProvider).saveToken(session.token);
+      ref.read(progressProvider.notifier).reset();
       _applyUser(session.user);
+      await ref.read(progressProvider.notifier).loadFromServer();
       state = state.copyWith(isLoading: false);
       return true;
     } on AuthException catch (e) {
@@ -306,6 +318,7 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<void> logout() async {
     await ref.read(tokenStorageProvider).clearToken();
     ref.read(teamProvider.notifier).reset();
+    ref.read(progressProvider.notifier).reset();
     state = AuthState.initial().copyWith(hasCheckedSession: true);
   }
 }

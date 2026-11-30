@@ -169,15 +169,15 @@ class _TutorialModePill extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
                 color: iconBg,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, color: AppColors.surfaceWhite, size: 20),
+              child: Icon(icon, color: AppColors.surfaceWhite, size: 19),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -192,11 +192,15 @@ class _TutorialModePill extends StatelessWidget {
                       fontSize: 12,
                     ),
                   ),
-                  Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.buttonLabel(fontSize: 15.5),
+                  // Shrinks instead of truncating ("Enseña…") on narrow phones.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: AppTypography.buttonLabel(fontSize: 15.5),
+                    ),
                   ),
                 ],
               ),

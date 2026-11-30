@@ -1,14 +1,18 @@
-import 'dart:ui' show PathMetric;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/alien_avatar.dart';
 import '../../../core/widgets/cosmic_background.dart';
 import '../../../core/widgets/puente_button.dart';
 import '../../../core/widgets/puente_icon_button.dart';
+import '../../characters/domain/avatar_catalog.dart';
+import '../../characters/domain/character_model.dart';
 import '../providers/home_provider.dart';
 
 /// Screen 9 — Planet Detail (`Detalle Planeta`, node 1292:5690).
@@ -20,204 +24,257 @@ class PlanetDetailScreen extends ConsumerWidget {
 
   final String planetId;
 
+  // Figma frame size; the whole map is laid out on this canvas and scaled
+  // to the device width so the road, nodes and decorations stay aligned.
+  static const double _designWidth = 393;
+  static const double _designHeight = 852;
+
+  /// Level nodes from the design, level 1 first: (left, top, size).
+  static const List<(double, double, double)> _nodeSlots = [
+    (265, 732, 81), // Level 1
+    (45.5, 604, 80), // Level 2
+    (278.5, 471, 80), // Level 3
+    (38.5, 325, 80), // Level 4
+    (269.5, 159, 80), // Level 5
+  ];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final planet = ref.watch(homeProvider).planetById(planetId);
     final levels = planet.levels;
 
-    return CosmicScaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 36),
-          child: Column(
-            children: [
-              // Top bar: back button + planet pill + level badge
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-                child: Column(
-                  children: [
-                    Row(
+    return ResponsiveMobileFrame(
+      child: Scaffold(
+        backgroundColor: AppColors.cosmicBg,
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final scale = constraints.maxWidth / _designWidth;
+            return SingleChildScrollView(
+              child: SizedBox(
+                width: constraints.maxWidth,
+                height: _designHeight * scale,
+                child: FittedBox(
+                  fit: BoxFit.fill,
+                  child: SizedBox(
+                    width: _designWidth,
+                    height: _designHeight,
+                    child: Stack(
+                      clipBehavior: Clip.hardEdge,
                       children: [
-                        PuenteIconButton(
-                          icon: Icons.chevron_left_rounded,
-                          tooltip: 'Volver',
-                          onPressed: () {
-                            if (context.canPop()) {
-                              context.pop();
-                            } else {
-                              context.go('/home');
-                            }
-                          },
+                        // fondo (1292:5691)
+                        Positioned(
+                          left: 0,
+                          top: 0,
+                          child: SvgPicture.asset(
+                            'assets/images/planets/detail_bg.svg',
+                            width: 409.23,
+                            height: 851.847,
+                          ),
                         ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Center(
-                            child: Stack(
-                              clipBehavior: Clip.none,
-                              alignment: Alignment.centerRight,
-                              children: [
-                                Container(
-                                  height: 46,
-                                  padding: const EdgeInsets.only(
-                                    left: 20,
-                                    right: 46,
-                                  ),
-                                  alignment: Alignment.centerLeft,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.brandPurple,
-                                    borderRadius: BorderRadius.circular(28),
-                                    border: Border.all(
-                                      color: AppColors.lavenderTrack,
-                                      width: 2.5,
+                        // Road body (1292:5821)
+                        Positioned(
+                          left: (_designWidth - 300) / 2 + 0.5,
+                          top: _designHeight * 0.2195,
+                          child: SvgPicture.asset(
+                            'assets/images/planets/detail_road.svg',
+                            width: 300,
+                            height: 594,
+                          ),
+                        ),
+                        // Road dashes (1291:5623)
+                        Positioned(
+                          left: _designWidth * 0.173,
+                          top: _designHeight * 0.2465,
+                          child: SvgPicture.asset(
+                            'assets/images/planets/detail_road_dashes.svg',
+                            width: 260.096,
+                            height: 749,
+                          ),
+                        ),
+                        // Cyan planet peeking from the left (1292:5825)
+                        Positioned(
+                          left: -63,
+                          top: 447,
+                          width: 116,
+                          height: 108,
+                          child: IgnorePointer(
+                            child: ClipRect(
+                              child: Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Positioned(
+                                    left: -116 * 1.0965,
+                                    top: -108 * 1.1506,
+                                    width: 116 * 3.0073,
+                                    height: 108 * 2.1506,
+                                    child: Image.asset(
+                                      'assets/images/planets/planets_sheet.png',
+                                      fit: BoxFit.fill,
                                     ),
                                   ),
-                                  child: Text(
-                                    planet.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppTypography.headingMedium(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                ),
-                                Positioned(
-                                  right: -12,
-                                  child: Image.asset(
-                                    planet.imageAsset,
-                                    width: 54,
-                                    height: 54,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 24),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.brandCyan,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: AppColors.inkNavy,
-                          width: 2.5,
-                        ),
-                      ),
-                      child: Text(
-                        planet.currentLevelLabel,
-                        style: AppTypography.badgeLabel(
-                          color: AppColors.inkNavy,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // S-curve winding starry road + 5 level nodes
-              SizedBox(
-                height: 670,
-                width: double.infinity,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final w = constraints.maxWidth;
-                    // Node centers from top (level 5) to bottom (level 1)
-                    final centers = <Offset>[
-                      Offset(w * 0.78, 70), // Level 5
-                      Offset(w * 0.20, 220), // Level 4
-                      Offset(w * 0.80, 365), // Level 3
-                      Offset(w * 0.22, 505), // Level 2
-                      Offset(w * 0.78, 620), // Level 1
-                    ];
-
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        // Winding S-road
-                        Positioned.fill(
-                          child: CustomPaint(
-                            painter: _StarRoadPainter(centers: centers),
-                          ),
-                        ),
-                        // Side peeking cyan planet on left
-                        Positioned(
-                          left: -58,
-                          top: 300,
-                          child: IgnorePointer(
-                            child: Image.asset(
-                              'assets/images/planets/planet_side_cyan.png',
-                              width: 112,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-                        ),
-                        // Floating spaceship on right
-                        Positioned(
-                          right: 12,
-                          top: 210,
-                          child: IgnorePointer(
-                            child: Transform.rotate(
-                              angle: 0.24,
-                              child: Image.asset(
-                                'assets/images/planets/spaceship.png',
-                                width: 104,
-                                fit: BoxFit.contain,
+                                ],
                               ),
                             ),
                           ),
                         ),
-                        // 5 Level nodes (level 5 at top -> level 1 at bottom)
-                        for (int i = 0; i < 5; i++)
-                          _buildLevelNode(
-                            context: context,
-                            center: centers[i],
-                            level: i < levels.length
-                                ? levels[4 - i]
-                                : PlanetLevel(
-                                    number: 5 - i,
-                                    title: 'Nivel ${5 - i}',
-                                    description: 'Explora nuevas palabras.',
-                                    status: LevelStatus.locked,
-                                  ),
+                        // Spaceship (1292:5739)
+                        Positioned(
+                          left: _designWidth * 0.6896,
+                          top: _designHeight * 0.4026,
+                          width: _designWidth * (1 - 0.0295 - 0.6896),
+                          height: _designHeight * (1 - 0.4026 - 0.5002),
+                          child: IgnorePointer(
+                            child: Center(
+                              child: Transform.rotate(
+                                angle: 22.78 * math.pi / 180,
+                                child: SvgPicture.asset(
+                                  'assets/images/planets/detail_spaceship.svg',
+                                  width: 99.5463,
+                                  height: 48.0707,
+                                ),
+                              ),
+                            ),
                           ),
+                        ),
+                        // Level nodes
+                        for (int i = 0; i < _nodeSlots.length; i++)
+                          Positioned(
+                            left: _nodeSlots[i].$1,
+                            top: _nodeSlots[i].$2,
+                            child: _LevelNodeButton(
+                              size: _nodeSlots[i].$3,
+                              level: _levelAt(levels, i + 1),
+                              onTap: () => _showLevelSheet(
+                                context,
+                                _levelAt(levels, i + 1),
+                              ),
+                            ),
+                          ),
+                        // Back button (1291:5568)
+                        Positioned(
+                          left: 24,
+                          top: 75,
+                          child: PuenteIconButton(
+                            icon: Icons.chevron_left_rounded,
+                            tooltip: 'Volver',
+                            onPressed: () {
+                              if (context.canPop()) {
+                                context.pop();
+                              } else {
+                                context.go('/home');
+                              }
+                            },
+                          ),
+                        ),
+                        // Planet name pill (1292:5733)
+                        Positioned(
+                          left: (_designWidth - 190) / 2 + 0.5,
+                          top: 75,
+                          width: 190,
+                          height: 46,
+                          child: Container(
+                            padding: const EdgeInsets.only(left: 31, right: 32),
+                            alignment: Alignment.centerLeft,
+                            decoration: BoxDecoration(
+                              color: AppColors.brandPurple,
+                              borderRadius: BorderRadius.circular(28),
+                              border: Border.all(
+                                color: AppColors.lavenderTrack,
+                                width: 2.5,
+                              ),
+                            ),
+                            // Shrinks instead of truncating long names.
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                planet.name,
+                                maxLines: 1,
+                                style: AppTypography.headingMedium(
+                                  fontSize: 18,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // Planet icon overlapping the pill end (1292:5736)
+                        Positioned(
+                          left: 265,
+                          top: 68,
+                          width: 54,
+                          height: 56,
+                          child: Image.asset(
+                            planet.imageAsset,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        // Current level badge (1291:5700)
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          top: 132,
+                          child: Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 13.2,
+                                vertical: 5.28,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.brandCyan,
+                                borderRadius: BorderRadius.circular(15.84),
+                                border: Border.all(
+                                  color: AppColors.inkNavy,
+                                  width: 2.64,
+                                ),
+                              ),
+                              child: Text(
+                                planet.currentLevelLabel,
+                                style: AppTypography.badgeLabel(
+                                  color: AppColors.inkNavy,
+                                  fontSize: 14.52,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
-                    );
-                  },
+                    ),
+                  ),
                 ),
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildLevelNode({
-    required BuildContext context,
-    required Offset center,
-    required PlanetLevel level,
-  }) {
-    const double size = 80;
-    return Positioned(
-      left: center.dx - size / 2,
-      top: center.dy - size / 2,
-      child: _LevelNodeButton(
-        level: level,
-        onTap: () => _showLevelSheet(context, level),
-      ),
+  PlanetLevel _levelAt(List<PlanetLevel> levels, int number) {
+    final index = number - 1;
+    if (index < levels.length) return levels[index];
+    return PlanetLevel(
+      number: number,
+      title: 'Nivel $number',
+      description: 'Explora nuevas palabras.',
+      status: LevelStatus.locked,
     );
+  }
+
+  int _globalLevelNumber(int levelNumber) {
+    final offset = switch (planetId) {
+      'familia' => 0,
+      'tiempo' => 5,
+      'emocion' => 10,
+      _ => 0,
+    };
+    return offset + levelNumber;
   }
 
   void _showLevelSheet(BuildContext context, PlanetLevel level) {
     final isLocked = level.status == LevelStatus.locked;
+    final globalLevel = _globalLevelNumber(level.number);
+    final rewards = AvatarCatalog.rewardsUnlockedAtLevel(globalLevel);
+
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surfaceNight,
@@ -253,20 +310,57 @@ class PlanetDetailScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: AppTypography.bodySubtitle(),
               ),
-              const SizedBox(height: 22),
+              if (rewards.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.card_giftcard_rounded,
+                        size: 16,
+                        color: AppColors.brandYellow,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          level.status == LevelStatus.completed
+                              ? 'Regalos desbloqueados'
+                              : 'Regalos al completar',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.bodySubtitle(
+                            color: AppColors.brandYellow,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 84,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: rewards.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (context, idx) {
+                      final reward = rewards[idx];
+                      return _RewardPreviewChip(reward: reward);
+                    },
+                  ),
+                ),
+              ],
+              const SizedBox(height: 20),
               PuenteButton(
                 label: isLocked ? 'Bloqueado' : 'Comenzar nivel',
                 onPressed: isLocked
                     ? null
                     : () {
                         Navigator.of(context).pop();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Iniciando Nivel ${level.number} — ${level.title}',
-                            ),
-                          ),
-                        );
+                        context.push('/teach/$planetId/${level.number}');
                       },
               ),
             ],
@@ -277,130 +371,221 @@ class PlanetDetailScreen extends ConsumerWidget {
   }
 }
 
-class _LevelNodeButton extends StatelessWidget {
-  const _LevelNodeButton({
-    required this.level,
-    required this.onTap,
-  });
+class _RewardPreviewChip extends StatelessWidget {
+  const _RewardPreviewChip({required this.reward});
 
-  final PlanetLevel level;
-  final VoidCallback onTap;
+  final AvatarItemSpec reward;
 
   @override
   Widget build(BuildContext context) {
-    final (fill, shadow, border) = switch (level.status) {
-      LevelStatus.completed => (
-          AppColors.brandYellow,
-          AppColors.brandYellowShadow,
-          AppColors.surfaceWhite,
-        ),
-      LevelStatus.current => (
-          AppColors.brandPink,
-          AppColors.brandPinkShadow,
-          AppColors.surfaceWhite,
-        ),
-      LevelStatus.locked => (
-          AppColors.surfaceNight,
-          AppColors.shadowNight,
-          AppColors.borderNight,
-        ),
-    };
+    Widget preview = Image.asset(
+      reward.assetPath,
+      fit: BoxFit.contain,
+    );
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 80,
-        height: 80,
-        decoration: BoxDecoration(
-          color: fill,
-          shape: BoxShape.circle,
-          border: Border.all(color: border, width: 3),
-          boxShadow: [
-            BoxShadow(
-              color: shadow,
-              offset: const Offset(0, 5),
-              blurRadius: 0,
-            ),
-          ],
+    if (reward.slot == AvatarSlot.hair || reward.slot == AvatarSlot.backHair) {
+      final hairColor = CharacterHairPalette.colorAt(
+        reward.genderStyle == AvatarGenderStyle.male ? 1 : 0,
+      );
+      preview = ColorFiltered(
+        colorFilter: buildHairColorFilter(
+          targetColor: hairColor,
+          isBackHair: reward.slot == AvatarSlot.backHair,
+          assetIndex: reward.index,
         ),
-        child: Stack(
-          alignment: Alignment.center,
+        child: preview,
+      );
+      if (reward.accessoryOverlayPath != null) {
+        preview = Stack(
+          fit: StackFit.expand,
           children: [
-            // Glossy top-left shine dot
-            Positioned(
-              top: 12,
-              left: 16,
-              child: Container(
-                width: 14,
-                height: 7,
-                transform: Matrix4.rotationZ(-0.55),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceWhite.withValues(
-                    alpha: level.status == LevelStatus.locked ? 0.14 : 0.45,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-            ),
-            if (level.status == LevelStatus.locked)
-              const Icon(
-                Icons.lock_outline_rounded,
-                color: AppColors.surfaceWhite,
-                size: 32,
-              )
-            else
-              Text(
-                '${level.number}',
-                style: AppTypography.displayHero(fontSize: 34),
-              ),
+            preview,
+            Image.asset(reward.accessoryOverlayPath!, fit: BoxFit.contain),
           ],
-        ),
+        );
+      }
+    }
+
+    return Container(
+      width: 78,
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        color: AppColors.inkNavy.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderNight, width: 1.5),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Expanded(child: preview),
+          const SizedBox(height: 4),
+          Text(
+            reward.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: AppTypography.bodySubtitle(
+              color: AppColors.textLight,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _StarRoadPainter extends CustomPainter {
-  const _StarRoadPainter({required this.centers});
+/// Level node from the design (`btn 1`, `btn 2`, `btn`, `Group 360`).
+/// Locked nodes use the exported SVG; completed/current nodes are drawn so
+/// the level number stays dynamic.
+class _LevelNodeButton extends StatelessWidget {
+  const _LevelNodeButton({
+    required this.size,
+    required this.level,
+    required this.onTap,
+  });
 
-  final List<Offset> centers;
+  final double size;
+  final PlanetLevel level;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    // Shadow offset from the SVG drop-shadow filter (6.45 on an 80px node).
+    final shadowDy = size * 6.45161 / 80;
+
+    final Widget node;
+    if (level.status == LevelStatus.locked) {
+      node = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // flutter_svg ignores SVG filters, so the drop shadow is drawn here.
+          Positioned(
+            left: 0,
+            top: shadowDy,
+            child: Container(
+              width: size,
+              height: size,
+              decoration: const BoxDecoration(
+                color: AppColors.shadowNight,
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+          SvgPicture.asset(
+            'assets/images/planets/level_node_locked.svg',
+            width: size,
+            height: size + shadowDy,
+          ),
+        ],
+      );
+    } else {
+      final completed = level.status == LevelStatus.completed;
+      node = CustomPaint(
+        size: Size(size, size + shadowDy),
+        painter: _LevelNodePainter(
+          fill: completed ? AppColors.brandYellow : AppColors.brandPink,
+          stroke: completed
+              ? const Color(0xFFFDE7B7)
+              : const Color(0xFFFFB5D0),
+          shine: completed
+              ? const Color(0xFFFDE7B7)
+              : const Color(0xFFFB99BD),
+          shadow: completed
+              ? const Color(0xFFA06D00)
+              : const Color(0xFF880032),
+          shadowDy: shadowDy,
+        ),
+        child: SizedBox(
+          width: size,
+          height: size + shadowDy,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: shadowDy),
+            child: Center(
+              child: Text(
+                '${level.number}',
+                style: AppTypography.displayHero(
+                  fontSize: size * 0.56,
+                ).copyWith(color: AppColors.surfaceWhite, height: 1),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox(width: size, height: size + shadowDy, child: node),
+    );
+  }
+}
+
+class _LevelNodePainter extends CustomPainter {
+  const _LevelNodePainter({
+    required this.fill,
+    required this.stroke,
+    required this.shine,
+    required this.shadow,
+    required this.shadowDy,
+  });
+
+  final Color fill;
+  final Color stroke;
+  final Color shine;
+  final Color shadow;
+  final double shadowDy;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (centers.length < 2) return;
+    final d = size.width;
+    final k = d / 80; // SVG geometry is authored on an 80px node.
+    final center = Offset(d / 2, d / 2);
+    final strokeWidth = 3.87097 * k;
+    final radius = 38.0645 * k;
 
-    final path = Path()..moveTo(centers[0].dx, centers[0].dy);
-    for (int i = 0; i < centers.length - 1; i++) {
-      final p0 = centers[i];
-      final p1 = centers[i + 1];
-      final midY = (p0.dy + p1.dy) / 2;
-      path.cubicTo(p0.dx, midY, p1.dx, midY, p1.dx, p1.dy);
-    }
+    canvas.drawCircle(
+      center.translate(0, shadowDy),
+      radius + strokeWidth / 2,
+      Paint()..color = shadow,
+    );
+    canvas.drawCircle(center, radius, Paint()..color = fill);
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..color = stroke
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth,
+    );
 
-    final roadPaint = Paint()
-      ..color = AppColors.roadFill
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 44
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(path, roadPaint);
-
-    final dashPaint = Paint()
-      ..color = AppColors.roadDash
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-
-    for (final PathMetric metric in path.computeMetrics()) {
-      double distance = 12;
-      while (distance < metric.length - 12) {
-        final next = (distance + 12).clamp(0.0, metric.length);
-        canvas.drawPath(metric.extractPath(distance, next), dashPaint);
-        distance += 28;
-      }
-    }
+    final shinePath = Path()
+      ..moveTo(20.5677 * k, 19.092 * k)
+      ..cubicTo(
+        18.3939 * k,
+        20.0646 * k,
+        13.9315 * k,
+        23.5437 * k,
+        13.4723 * k,
+        29.6792 * k,
+      );
+    canvas.drawPath(
+      shinePath,
+      Paint()
+        ..color = shine
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5.47945 * k
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
-  bool shouldRepaint(covariant _StarRoadPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _LevelNodePainter old) =>
+      old.fill != fill ||
+      old.stroke != stroke ||
+      old.shine != shine ||
+      old.shadow != shadow ||
+      old.shadowDy != shadowDy;
 }

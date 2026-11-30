@@ -52,7 +52,7 @@ class OnboardingTutorialScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   const TutorialVideoCard(
-                    videoAssetPath: 'assets/videos/tutorial_onboarding.mp4',
+                    videoAssetPath: 'assets/videos/tutorial_ensenanza.mp4',
                   ),
                   const SizedBox(height: 28),
                   Padding(

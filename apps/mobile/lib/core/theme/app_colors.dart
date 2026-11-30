@@ -35,4 +35,14 @@ abstract final class AppColors {
 
   static const roadFill = Color(0xFF3E3CC2);
   static const roadDash = Color(0xFF6F6CE8);
+
+  // Modo Enseñanza tokens extracted from Figma (Cuidador 1..6, Niño 1..6, Error, Acierto)
+  static const brandGreen = Color(0xFF1CD98A);
+  static const brandGreenShadow = Color(0xFF08A061);
+  static const cardGoldBorder = Color(0xFFF3A60C);
+  static const validationCardBg = Color(0xFF1B2D9C);
+  static const spinnerPink = Color(0xFFFB6BDB);
+  static const pillMutedBg = Color(0xFF798BC2);
+  static const cyanDeepAccent = Color(0xFF059BA1);
+  static const cyanVideoShadow = Color(0xFF0D9196);
 }

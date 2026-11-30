@@ -9,6 +9,13 @@ import '../../../core/widgets/puente_icon_button.dart';
 import '../../characters/providers/team_provider.dart';
 import '../providers/home_provider.dart';
 
+const ColorFilter _grayscaleFilter = ColorFilter.matrix(<double>[
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0, 0, 0, 1, 0,
+]);
+
 /// Screen 8 — Home (`Home`, node 1233:7129).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -17,6 +24,12 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final team = ref.watch(teamProvider);
     final home = ref.watch(homeProvider);
+    final streakLabel = home.streakDays == 1
+        ? '1 día explorando'
+        : '${home.streakDays} días explorando';
+    final streakSubtitle = home.streakDays == 0
+        ? '¡Completa tu primera misión! ✨'
+        : '¡Sigan brillando! ✨';
 
     return CosmicScaffold(
       body: SafeArea(
@@ -97,14 +110,14 @@ class HomeScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${home.streakDays} días explorando',
+                            streakLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.headingMedium(fontSize: 21),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '¡Sigan brillando! ✨',
+                            streakSubtitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.bodySubtitle(
@@ -124,11 +137,14 @@ class HomeScreen extends ConsumerWidget {
                           style: AppTypography.displayHero(fontSize: 34),
                         ),
                         const SizedBox(width: 8),
-                        Image.asset(
-                          'assets/images/streak_flame.png',
-                          width: 40,
-                          height: 42,
-                          fit: BoxFit.contain,
+                        Opacity(
+                          opacity: home.streakDays == 0 ? 0.45 : 1.0,
+                          child: Image.asset(
+                            'assets/images/streak_flame.png',
+                            width: 40,
+                            height: 42,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                       ],
                     ),
@@ -143,7 +159,11 @@ class HomeScreen extends ConsumerWidget {
                 style: AppTypography.headingMedium(fontSize: 20),
               ),
               const SizedBox(height: 14),
-              Row(
+              // IntrinsicHeight + stretch: both cards grow together when a
+              // subtitle wraps to 2 lines on narrow phones.
+              IntrinsicHeight(
+                child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(
                     child: _ModeCard(
@@ -161,16 +181,33 @@ class HomeScreen extends ConsumerWidget {
                   Expanded(
                     child: _ModeCard(
                       title: 'Repaso',
-                      subtitle: 'Completa nivel 1',
-                      icon: Icons.refresh_rounded,
+                      subtitle: home.reviewUnlocked
+                          ? 'Refuerza lo aprendido'
+                          : 'Completa nivel 1',
+                      icon: home.reviewUnlocked
+                          ? Icons.refresh_rounded
+                          : Icons.lock_outline_rounded,
                       iconBg: AppColors.brandPurple,
                       selected: home.selectedMode == GameMode.review,
-                      onTap: () => ref
-                          .read(homeProvider.notifier)
-                          .selectMode(GameMode.review),
+                      onTap: () {
+                        if (!home.reviewUnlocked) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Completa el Nivel 1 de Planeta Familia para desbloquear el modo Repaso.',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
+                        ref
+                            .read(homeProvider.notifier)
+                            .selectMode(GameMode.review);
+                      },
                     ),
                   ),
                 ],
+                ),
               ),
               const SizedBox(height: 26),
 
@@ -239,8 +276,8 @@ class _ModeCard extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        height: 74,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        constraints: const BoxConstraints(minHeight: 74),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? AppColors.brandPurple : AppColors.surfaceNight,
           borderRadius: BorderRadius.circular(20),
@@ -259,8 +296,8 @@ class _ModeCard extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
                 color: iconBg,
                 shape: BoxShape.circle,
@@ -268,29 +305,34 @@ class _ModeCard extends StatelessWidget {
               child: Icon(
                 icon,
                 color: AppColors.surfaceWhite,
-                size: 20,
+                size: 19,
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.buttonLabel(fontSize: 15),
+                  // Title shrinks instead of truncating ("Enseña…").
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      style: AppTypography.buttonLabel(fontSize: 15),
+                    ),
                   ),
+                  const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.caption(
                       color: AppColors.textLight,
                       fontSize: 11.5,
-                    ),
+                    ).copyWith(height: 1.15),
                   ),
                 ],
               ),
@@ -313,13 +355,39 @@ class _PlanetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor =
-        planet.unlocked ? AppColors.brandCyan : AppColors.borderNight;
-    final shadowColor =
-        planet.unlocked ? AppColors.brandCyanShadow : AppColors.shadowNight;
+    final isCompleted =
+        planet.totalLevels > 0 && planet.completedLevels >= planet.totalLevels;
+    final borderColor = isCompleted
+        ? AppColors.brandYellow
+        : (planet.unlocked ? AppColors.brandCyan : AppColors.borderNight);
+    final shadowColor = isCompleted
+        ? AppColors.brandYellowShadow
+        : (planet.unlocked ? AppColors.brandCyanShadow : AppColors.shadowNight);
     final progress = planet.totalLevels == 0
         ? 0.0
         : planet.completedLevels / planet.totalLevels;
+
+    Widget planetImage = Image.asset(
+      planet.imageAsset,
+      width: 100,
+      height: 100,
+      fit: BoxFit.contain,
+    );
+
+    if (!planet.unlocked && planet.id != 'tiempo') {
+      planetImage = ColorFiltered(
+        colorFilter: _grayscaleFilter,
+        child: Opacity(opacity: 0.72, child: planetImage),
+      );
+    } else if (planet.unlocked && planet.id == 'tiempo') {
+      planetImage = ColorFiltered(
+        colorFilter: const ColorFilter.mode(
+          AppColors.brandPurpleBright,
+          BlendMode.modulate,
+        ),
+        child: planetImage,
+      );
+    }
 
     return GestureDetector(
       onTap: onTap,
@@ -342,25 +410,43 @@ class _PlanetCard extends StatelessWidget {
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: planet.unlocked
+              child: isCompleted
                   ? Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.brandCyan,
+                        color: AppColors.brandYellow,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'EN CURSO',
+                        'COMPLETADO',
                         style: AppTypography.badgeLabel(
                           color: AppColors.inkNavy,
                           fontSize: 10.5,
                         ),
                       ),
                     )
-                  : const SizedBox(height: 20),
+                  : (planet.unlocked
+                      ? Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.brandCyan,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            'EN CURSO',
+                            style: AppTypography.badgeLabel(
+                              color: AppColors.inkNavy,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                        )
+                      : const SizedBox(height: 20)),
             ),
             const SizedBox(height: 6),
             SizedBox(
@@ -369,12 +455,7 @@ class _PlanetCard extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Image.asset(
-                    planet.imageAsset,
-                    width: 116,
-                    height: 116,
-                    fit: BoxFit.contain,
-                  ),
+                  planetImage,
                   if (!planet.unlocked)
                     Container(
                       width: 50,
@@ -428,7 +509,9 @@ class _PlanetCard extends StatelessWidget {
                     widthFactor: progress.clamp(0.0, 1.0),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: AppColors.brandCyan,
+                        color: isCompleted
+                            ? AppColors.brandYellow
+                            : AppColors.brandCyan,
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),

@@ -144,43 +144,99 @@ class ProfileScreen extends ConsumerWidget {
                 style: AppTypography.headingMedium(fontSize: 20),
               ),
               const SizedBox(height: 16),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: earnedBadges.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 0.74,
-                ),
-                itemBuilder: (context, index) {
-                  final badge = earnedBadges[index];
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
+              if (earnedBadges.isEmpty)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 22,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceNight,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: AppColors.borderNight,
+                      width: 2,
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: AppColors.shadowNight,
+                        offset: Offset(0, 4),
+                        blurRadius: 0,
+                      ),
+                    ],
+                  ),
+                  child: Column(
                     children: [
-                      AspectRatio(
-                        aspectRatio: 95 / 101,
-                        child: Image.asset(
-                          badge.assetPath,
-                          fit: BoxFit.contain,
-                        ),
+                      const Icon(
+                        Icons.emoji_events_outlined,
+                        color: AppColors.brandCyan,
+                        size: 38,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'Aún no has desbloqueado insignias',
+                        textAlign: TextAlign.center,
+                        style: AppTypography.headingMedium(fontSize: 16.5),
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        badge.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        'Completa tu primer nivel en Planeta Familia para ganar Primer contacto.',
                         textAlign: TextAlign.center,
-                        style: AppTypography.caption(
-                          color: AppColors.surfaceWhite,
-                          fontSize: 11.5,
+                        style: AppTypography.bodySubtitle(fontSize: 13.5),
+                      ),
+                      const SizedBox(height: 14),
+                      TextButton(
+                        onPressed: () => context.go('/badges'),
+                        child: Text(
+                          'Ver todas las insignias',
+                          style: AppTypography.buttonLabel(
+                            color: AppColors.brandCyan,
+                            fontSize: 14.5,
+                          ),
                         ),
                       ),
                     ],
-                  );
-                },
-              ),
+                  ),
+                )
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: earnedBadges.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.74,
+                  ),
+                  itemBuilder: (context, index) {
+                    final badge = earnedBadges[index];
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AspectRatio(
+                          aspectRatio: 95 / 101,
+                          child: Image.asset(
+                            badge.assetPath,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          badge.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: AppTypography.caption(
+                            color: AppColors.surfaceWhite,
+                            fontSize: 11.5,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
             ],
           ),
         ),

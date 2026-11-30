@@ -17,6 +17,7 @@ import '../../features/onboarding/presentation/onboarding_character_screen.dart'
 import '../../features/onboarding/presentation/onboarding_tutorial_screen.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/teaching/presentation/teaching_session_screen.dart';
 import '../widgets/cosmic_background.dart';
 import '../widgets/puente_nav_bar.dart';
 
@@ -105,6 +106,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final planetId = state.pathParameters['planetId'] ?? 'familia';
           return PlanetDetailScreen(planetId: planetId);
+        },
+      ),
+      GoRoute(
+        path: '/teach/:planetId/:levelNumber',
+        name: 'teach-level',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          final planetId = state.pathParameters['planetId'] ?? 'familia';
+          final levelNumber =
+              int.tryParse(state.pathParameters['levelNumber'] ?? '1') ?? 1;
+          return TeachingSessionScreen(
+            planetId: planetId,
+            levelNumber: levelNumber,
+          );
         },
       ),
       GoRoute(
