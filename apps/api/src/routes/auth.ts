@@ -2,7 +2,7 @@ import { zValidator } from '@hono/zod-validator';
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { getDb, passwordResets, users, type User } from '../db';
+import { getDb, passwordResets, userProgress, users, type User } from '../db';
 import {
   hashPassword,
   sha256Hex,
@@ -15,12 +15,16 @@ import type { AppEnv } from '../types/env';
 export const authRoutes = new Hono<AppEnv>();
 
 const characterConfigSchema = z.object({
-  hair: z.number().int().min(-1).max(5).default(0),
-  backHair: z.number().int().min(-1).max(5).default(1),
+  hair: z.number().int().min(-1).max(15).default(0),
+  backHair: z.number().int().min(-1).max(15).default(1),
   hairColor: z.number().int().min(0).max(8).optional(),
   color: z.number().int().min(0).max(5).default(0),
-  outfit: z.number().int().min(-1).max(5).default(-1),
-  eyes: z.number().int().min(0).max(5).default(0),
+  outfit: z.number().int().min(-1).max(10).default(-1),
+  bottom: z.number().int().min(-1).max(7).default(-1),
+  shoes: z.number().int().min(-1).max(2).default(-1),
+  accessory: z.number().int().min(-1).max(0).default(-1),
+  eyes: z.number().int().min(0).max(10).default(0),
+  mouth: z.number().int().min(0).max(23).default(0),
   antenna: z.number().int().min(0).max(5).optional(),
 });
 
@@ -67,7 +71,11 @@ function parseCharacterConfig(
       hairColor: Number(parsed.hairColor ?? defaultHairColor),
       color: Number(parsed.color ?? 0),
       outfit: Number(parsed.outfit ?? -1),
+      bottom: Number(parsed.bottom ?? -1),
+      shoes: Number(parsed.shoes ?? -1),
+      accessory: Number(parsed.accessory ?? -1),
       eyes: Number(parsed.eyes ?? 0),
+      mouth: Number(parsed.mouth ?? 0),
     };
   } catch {
     return {
@@ -76,7 +84,11 @@ function parseCharacterConfig(
       hairColor: defaultHairColor,
       color: 0,
       outfit: -1,
+      bottom: -1,
+      shoes: -1,
+      accessory: -1,
       eyes: 0,
+      mouth: 0,
     };
   }
 }
@@ -142,6 +154,19 @@ authRoutes.post(
       caregiverName: body.name,
       childName: 'Daniel',
       createdAt: now,
+      updatedAt: now,
+    });
+
+    await db.insert(userProgress).values({
+      userId,
+      completedLevelsJson: '{}',
+      activityDatesJson: '[]',
+      reviewLscCorrect: 0,
+      reviewSpanishCorrect: 0,
+      consecutiveNoHintsLevels: 0,
+      maxConsecutiveNoHintsLevels: 0,
+      maxWordCorrectionsInLevel: 0,
+      unlockedBadgesJson: '{}',
       updatedAt: now,
     });
 

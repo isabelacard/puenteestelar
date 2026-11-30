@@ -3,6 +3,7 @@ import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { authRoutes } from './routes/auth';
 import { healthRoutes } from './routes/health';
+import { progressRoutes } from './routes/progress';
 import type { AppEnv } from './types/env';
 
 const app = new Hono<AppEnv>();
@@ -24,12 +25,14 @@ app.get('/', (c) => {
     status: 'running',
     health: '/api/health',
     auth: '/api/auth',
+    progress: '/api/progress',
     ws: '/ws/:room',
   });
 });
 
 app.route('/api/health', healthRoutes);
 app.route('/api/auth', authRoutes);
+app.route('/api/progress', progressRoutes);
 
 app.get('/ws/:room', async (c) => {
   const room = c.req.param('room');

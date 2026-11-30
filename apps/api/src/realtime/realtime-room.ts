@@ -3,8 +3,11 @@ import type { Bindings } from '../types/env';
 
 interface IncomingSocketPayload {
   type?: string;
+  evt?: string;
+  cmd?: string;
   sender?: string;
   content?: string;
+  [key: string]: unknown;
 }
 
 export class RealtimeRoom extends DurableObject<Bindings> {
@@ -58,6 +61,24 @@ export class RealtimeRoom extends DurableObject<Bindings> {
 
     if (payload.type === 'ping') {
       ws.send(JSON.stringify({ type: 'pong', timestamp }));
+      return;
+    }
+
+    // Relay ESP32 hardware events (READY, SLOT, BTN, NFC, PONG) and app commands
+    // directly to peer sockets without persisting hardware traffic to SQLite.
+    if (
+      typeof payload.evt === 'string' ||
+      (payload.type === 'esp32_cmd' && typeof payload.cmd === 'string')
+    ) {
+      const relayPayload = JSON.stringify(payload);
+      for (const socket of this.ctx.getWebSockets()) {
+        if (socket === ws) continue;
+        try {
+          socket.send(relayPayload);
+        } catch {
+          // Ignore broken sockets; Cloudflare invokes webSocketClose/webSocketError.
+        }
+      }
       return;
     }
 
