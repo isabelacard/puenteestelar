@@ -119,7 +119,9 @@ class BadgesScreen extends ConsumerWidget {
             width: 2,
           ),
         ),
-        child: Padding(
+        // Scrolls instead of overflowing when the description is long on
+        // short screens.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(22),
           child: Column(
             mainAxisSize: MainAxisSize.min,

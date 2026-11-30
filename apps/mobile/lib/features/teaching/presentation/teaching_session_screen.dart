@@ -11,6 +11,7 @@ import 'widgets/cosmic_landscape_scaffold.dart';
 import 'widgets/hardware_simulator_sheet.dart';
 import 'widgets/letter_slots_row.dart';
 import 'widgets/sign_video_card.dart';
+import 'widgets/step_layout.dart';
 import 'widgets/teaching_hud.dart';
 import 'widgets/teaching_modals.dart';
 import 'widgets/word_image_card.dart';
@@ -365,8 +366,8 @@ class _CaregiverIntroViewState extends State<_CaregiverIntroView>
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const _StepTitle('Forma la Palabra', fontSize: 32),
-        _FitSlot(
+        const StepTitle('Forma la Palabra', fontSize: 32),
+        FitSlot(
           child: WordImageCard(
             word: widget.session.currentWord,
             size: 194,
@@ -455,8 +456,8 @@ class _CaregiverSpellView extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const _StepTitle('Forma la Palabra', fontSize: 32),
-        _FitSlot(
+        const StepTitle('Forma la Palabra', fontSize: 32),
+        FitSlot(
           child: WordImageCard(
             word: session.currentWord,
             size: 162,
@@ -509,7 +510,7 @@ class _CaregiverSignView extends StatelessWidget {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const _StepTitle('Haz la Seña', fontSize: 30),
+            const StepTitle('Haz la Seña', fontSize: 30),
             const SizedBox(height: 2),
             Text(
               session.retryNotice ??
@@ -530,7 +531,7 @@ class _CaregiverSignView extends StatelessWidget {
           ],
         ),
 
-        _FitSlot(
+        FitSlot(
           child: isValidating
           ? Container(
             width: 316,
@@ -583,7 +584,7 @@ class _CaregiverSignView extends StatelessWidget {
         ),
 
         // Bottom pills: Lento, Validar (video loops by default, no replay)
-        _ScaleDownRow(
+        ScaleDownRow(
           children: [
             TeachingActionPill(
               label: 'Lento',
@@ -656,7 +657,7 @@ class _ChildHandoffView extends StatelessWidget {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const _StepTitle('Haz la Seña', fontSize: 30),
+            const StepTitle('Haz la Seña', fontSize: 30),
             const SizedBox(height: 2),
             Text(
               'Mira con atención y luego muéstrale a $childName.',
@@ -668,7 +669,7 @@ class _ChildHandoffView extends StatelessWidget {
             ),
           ],
         ),
-        _FitSlot(
+        FitSlot(
           child: ChildTurnHandoffCard(
             childProfile: childProfile,
             onStart: onStart,
@@ -696,8 +697,8 @@ class _ChildSpellView extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const _StepTitle('Forma la Palabra', fontSize: 32),
-        _FitSlot(
+        const StepTitle('Forma la Palabra', fontSize: 32),
+        FitSlot(
           child: SignVideoCard(
             word: session.currentWord,
             width: 242,
@@ -741,7 +742,7 @@ class _ChildWhiteboardView extends StatelessWidget {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const _StepTitle('Escribe en el Tablero', fontSize: 30),
+            const StepTitle('Escribe en el Tablero', fontSize: 30),
             const SizedBox(height: 4),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
@@ -780,66 +781,6 @@ class _ChildWhiteboardView extends StatelessWidget {
           onTap: onValidate,
         ),
       ],
-    );
-  }
-}
-
-/// Big lavender step title; scales down instead of wrapping on narrow screens.
-class _StepTitle extends StatelessWidget {
-  const _StepTitle(this.text, {required this.fontSize});
-
-  final String text;
-  final double fontSize;
-
-  @override
-  Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).height < 400;
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        style: AppTypography.displayHero(
-          color: AppColors.lavenderBg,
-          fontSize: compact ? fontSize * 0.85 : fontSize,
-        ),
-      ),
-    );
-  }
-}
-
-/// Takes the leftover height of a step column and scales the Figma-sized
-/// [child] down (never up) so it fits any screen without overflowing.
-class _FitSlot extends StatelessWidget {
-  const _FitSlot({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Center(
-          child: FittedBox(fit: BoxFit.scaleDown, child: child),
-        ),
-      ),
-    );
-  }
-}
-
-/// Row of action pills that shrinks as a whole when the width is tight.
-class _ScaleDownRow extends StatelessWidget {
-  const _ScaleDownRow({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Row(mainAxisSize: MainAxisSize.min, children: children),
     );
   }
 }

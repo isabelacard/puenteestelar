@@ -10,10 +10,26 @@ import '../../characters/providers/team_provider.dart';
 import '../providers/home_provider.dart';
 
 const ColorFilter _grayscaleFilter = ColorFilter.matrix(<double>[
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0, 0, 0, 1, 0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
 ]);
 
 /// Screen 8 — Home (`Home`, node 1233:7129).
@@ -28,8 +44,8 @@ class HomeScreen extends ConsumerWidget {
         ? '1 día explorando'
         : '${home.streakDays} días explorando';
     final streakSubtitle = home.streakDays == 0
-        ? '¡Completa tu primera misión! ✨'
-        : '¡Sigan brillando! ✨';
+        ? '¡Completa tu primera misión!'
+        : '¡Sigan brillando!';
 
     return CosmicScaffold(
       body: SafeArea(
@@ -113,40 +129,30 @@ class HomeScreen extends ConsumerWidget {
                             streakLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTypography.headingMedium(fontSize: 21),
+                            style: AppTypography.headingMedium(fontSize: 17),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 2),
                           Text(
                             streakSubtitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.bodySubtitle(
                               color: AppColors.surfaceWhite,
-                              fontSize: 14,
+                              fontSize: 12,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '${home.streakDays}',
-                          style: AppTypography.displayHero(fontSize: 34),
-                        ),
-                        const SizedBox(width: 8),
-                        Opacity(
-                          opacity: home.streakDays == 0 ? 0.45 : 1.0,
-                          child: Image.asset(
-                            'assets/images/streak_flame.png',
-                            width: 40,
-                            height: 42,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ],
+                    Opacity(
+                      opacity: home.streakDays == 0 ? 0.45 : 1.0,
+                      child: Image.asset(
+                        'assets/images/streak_flame.png',
+                        width: 34,
+                        height: 36,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ],
                 ),
@@ -163,50 +169,50 @@ class HomeScreen extends ConsumerWidget {
               // subtitle wraps to 2 lines on narrow phones.
               IntrinsicHeight(
                 child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _ModeCard(
-                      title: 'Enseñanza',
-                      subtitle: 'Nuevas palabras',
-                      icon: Icons.rocket_launch_rounded,
-                      iconBg: AppColors.brandPink,
-                      selected: home.selectedMode == GameMode.teaching,
-                      onTap: () => ref
-                          .read(homeProvider.notifier)
-                          .selectMode(GameMode.teaching),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _ModeCard(
-                      title: 'Repaso',
-                      subtitle: home.reviewUnlocked
-                          ? 'Refuerza lo aprendido'
-                          : 'Completa nivel 1',
-                      icon: home.reviewUnlocked
-                          ? Icons.refresh_rounded
-                          : Icons.lock_outline_rounded,
-                      iconBg: AppColors.brandPurple,
-                      selected: home.selectedMode == GameMode.review,
-                      onTap: () {
-                        if (!home.reviewUnlocked) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Completa el Nivel 1 de Planeta Familia para desbloquear el modo Repaso.',
-                              ),
-                            ),
-                          );
-                          return;
-                        }
-                        ref
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: _ModeCard(
+                        title: 'Enseñanza',
+                        subtitle: 'Nuevas palabras',
+                        icon: Icons.rocket_launch_rounded,
+                        iconBg: AppColors.brandPink,
+                        selected: home.selectedMode == GameMode.teaching,
+                        onTap: () => ref
                             .read(homeProvider.notifier)
-                            .selectMode(GameMode.review);
-                      },
+                            .selectMode(GameMode.teaching),
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _ModeCard(
+                        title: 'Repaso',
+                        subtitle: home.reviewUnlocked
+                            ? 'Refuerza lo aprendido'
+                            : 'Completa nivel 1',
+                        icon: home.reviewUnlocked
+                            ? Icons.refresh_rounded
+                            : Icons.lock_outline_rounded,
+                        iconBg: AppColors.brandPurple,
+                        selected: home.selectedMode == GameMode.review,
+                        onTap: () {
+                          if (!home.reviewUnlocked) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Completa el Nivel 1 de Planeta Familia para desbloquear el modo Repaso.',
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          ref
+                              .read(homeProvider.notifier)
+                              .selectMode(GameMode.review);
+                        },
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 26),
@@ -298,15 +304,8 @@ class _ModeCard extends StatelessWidget {
             Container(
               width: 36,
               height: 36,
-              decoration: BoxDecoration(
-                color: iconBg,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                icon,
-                color: AppColors.surfaceWhite,
-                size: 19,
-              ),
+              decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
+              child: Icon(icon, color: AppColors.surfaceWhite, size: 19),
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -345,10 +344,7 @@ class _ModeCard extends StatelessWidget {
 }
 
 class _PlanetCard extends StatelessWidget {
-  const _PlanetCard({
-    required this.planet,
-    required this.onTap,
-  });
+  const _PlanetCard({required this.planet, required this.onTap});
 
   final PlanetModel planet;
   final VoidCallback onTap;
@@ -429,24 +425,24 @@ class _PlanetCard extends StatelessWidget {
                       ),
                     )
                   : (planet.unlocked
-                      ? Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.brandCyan,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            'EN CURSO',
-                            style: AppTypography.badgeLabel(
-                              color: AppColors.inkNavy,
-                              fontSize: 10.5,
+                        ? Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
                             ),
-                          ),
-                        )
-                      : const SizedBox(height: 20)),
+                            decoration: BoxDecoration(
+                              color: AppColors.brandCyan,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              'EN CURSO',
+                              style: AppTypography.badgeLabel(
+                                color: AppColors.inkNavy,
+                                fontSize: 10.5,
+                              ),
+                            ),
+                          )
+                        : const SizedBox(height: 20)),
             ),
             const SizedBox(height: 6),
             SizedBox(

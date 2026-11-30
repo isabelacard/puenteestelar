@@ -165,7 +165,7 @@ class ProgressNotifier extends Notifier<ProgressState> {
     }
   }
 
-  Future<List<String>> recordReviewSession({
+  Future<LevelCompletionOutcome> recordReviewSession({
     int lscCorrectDelta = 0,
     int spanishCorrectDelta = 0,
     int correctedWordsCount = 0,
@@ -180,10 +180,13 @@ class ProgressNotifier extends Notifier<ProgressState> {
                 activityDate: localTodayIsoDate(),
               );
       state = ProgressState.fromSnapshot(result.progress);
-      return result.newlyUnlockedBadges;
+      return LevelCompletionOutcome(
+        newlyUnlockedBadges: result.newlyUnlockedBadges,
+        newlyUnlockedRewards: result.newlyUnlockedRewards,
+      );
     } on ProgressException catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.message);
-      return const [];
+      return LevelCompletionOutcome(errorMessage: e.message);
     }
   }
 }

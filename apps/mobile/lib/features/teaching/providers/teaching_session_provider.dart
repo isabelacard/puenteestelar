@@ -103,14 +103,26 @@ class TeachingSessionState {
         _ => false,
       };
 
-  int get expectedHardwareSlot => switch (step) {
-        TeachingStep.caregiverIntro ||
-        TeachingStep.caregiverSpell ||
-        TeachingStep.caregiverSpellError =>
-          1,
-        TeachingStep.childSpell || TeachingStep.childSpellError => 2,
-        _ => 0,
-      };
+  /// Steady LED mode on the box for this stage. The box only accepts its
+  /// BIEN/MAL buttons in 'VALIDAR'.
+  String get hardwareMode {
+    if (isPaused) return '0';
+    return switch (step) {
+      TeachingStep.caregiverIntro ||
+      TeachingStep.caregiverSpell ||
+      TeachingStep.caregiverSpellError ||
+      TeachingStep.caregiverSpellSuccess =>
+        'SLOT:1',
+      TeachingStep.childSpell ||
+      TeachingStep.childSpellError ||
+      TeachingStep.childSpellSuccess =>
+        'SLOT:2',
+      TeachingStep.caregiverSignValidating ||
+      TeachingStep.childWhiteboardValidating =>
+        'VALIDAR',
+      _ => '0',
+    };
+  }
 
   TeachingSessionState copyWith({
     String? planetId,
@@ -174,9 +186,16 @@ class TeachingSessionState {
 class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
   StreamSubscription<BoxHardwareEvent>? _hwSub;
   Timer? _wrongClearTimer;
+  bool _hwActive = false;
 
   @override
   TeachingSessionState build() {
+    // Single place that keeps the box LEDs in sync with the real stage.
+    listenSelf((_, next) {
+      if (_hwActive) {
+        ref.read(boxHardwareProvider.notifier).setMode(next.hardwareMode);
+      }
+    });
     ref.onDispose(() {
       _hwSub?.cancel();
       _hwSub = null;
@@ -194,6 +213,7 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
     final firstWord = level.words.first;
 
     _wrongClearTimer?.cancel();
+    _hwActive = true;
     state = TeachingSessionState(
       planetId: planet.id,
       planetName: planet.name,
@@ -208,7 +228,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
     _ensureHardwareSubscription();
     final hw = ref.read(boxHardwareProvider.notifier);
     hw.connect();
-    hw.setSlot(1);
   }
 
   void _ensureHardwareSubscription() {
@@ -222,7 +241,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
         case BoxButtonEvent(:final approved):
           handleValidationResult(approved);
         case BoxReadyEvent():
-          hw.setSlot(state.expectedHardwareSlot);
         case BoxSlotEvent():
         case BoxPongEvent():
           break;
@@ -388,7 +406,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
 
   void proceedAfterCaregiverSpellSuccess() {
     if (state.step != TeachingStep.caregiverSpellSuccess) return;
-    ref.read(boxHardwareProvider.notifier).setSlot(0);
     state = state.copyWith(
       step: TeachingStep.caregiverSignWatch,
       isSlowMode: false,
@@ -421,6 +438,12 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
   }
 
   void handleValidationResult(bool approved) {
+    final validating = state.step == TeachingStep.caregiverSignValidating ||
+        state.step == TeachingStep.childWhiteboardValidating;
+    if (!validating) return;
+    final hw = ref.read(boxHardwareProvider.notifier);
+    approved ? hw.triggerOk() : hw.triggerError();
+
     if (state.step == TeachingStep.caregiverSignValidating) {
       if (approved) {
         state = state.copyWith(
@@ -462,7 +485,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
   void startChildSpelling() {
     if (state.step != TeachingStep.childTurnHandoff) return;
     final len = state.currentWord.letters.length;
-    ref.read(boxHardwareProvider.notifier).setSlot(2);
     state = state.copyWith(
       step: TeachingStep.childSpell,
       enteredLetters: List<String?>.filled(len, null),
@@ -475,7 +497,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
 
   void proceedAfterChildSpellSuccess() {
     if (state.step != TeachingStep.childSpellSuccess) return;
-    ref.read(boxHardwareProvider.notifier).setSlot(0);
     state = state.copyWith(
       step: TeachingStep.childWhiteboard,
       clearRetryNotice: true,
@@ -488,7 +509,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
     if (state.wordIndex < state.words.length - 1) {
       final nextIdx = state.wordIndex + 1;
       final nextWord = state.words[nextIdx];
-      ref.read(boxHardwareProvider.notifier).setSlot(1);
       state = state.copyWith(
         wordIndex: nextIdx,
         step: TeachingStep.caregiverIntro,
@@ -544,12 +564,6 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
 
   void setPaused(bool paused) {
     if (state.isPaused == paused) return;
-    final hw = ref.read(boxHardwareProvider.notifier);
-    if (paused) {
-      hw.setSlot(0);
-    } else {
-      hw.setSlot(state.expectedHardwareSlot);
-    }
     state = state.copyWith(isPaused: paused);
   }
 
@@ -557,7 +571,8 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
     _wrongClearTimer?.cancel();
     _hwSub?.cancel();
     _hwSub = null;
-    ref.read(boxHardwareProvider.notifier).setSlot(0);
+    _hwActive = false;
+    ref.read(boxHardwareProvider.notifier).setMode('0');
   }
 }
 

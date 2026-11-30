@@ -180,7 +180,7 @@ class TeachingFeedbackModal extends StatelessWidget {
     final buttonShadow =
         isError ? AppColors.brandPinkShadow : AppColors.brandGreenShadow;
 
-    return _ModalBackdrop(
+    return ModalBackdrop(
       child: Container(
         width: 344,
         padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
@@ -350,7 +350,7 @@ class WhiteboardWaitingModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ModalBackdrop(
+    return ModalBackdrop(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -468,7 +468,7 @@ class LscCelebrationModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ModalBackdrop(
+    return ModalBackdrop(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -508,7 +508,7 @@ class PauseSessionModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ModalBackdrop(
+    return ModalBackdrop(
       child: Container(
         width: 336,
         padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
@@ -573,7 +573,7 @@ class ExitConfirmModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ModalBackdrop(
+    return ModalBackdrop(
       child: Container(
         width: 344,
         padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
@@ -656,13 +656,15 @@ class LevelCompleteModal extends StatelessWidget {
   final VoidCallback onRetrySave;
   final VoidCallback onFinish;
 
+  bool get _hasLoot => unlockedBadges.isNotEmpty || unlockedRewards.isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
-    return _ModalBackdrop(
+    return ModalBackdrop(
       child: Container(
-        width: 470,
-        constraints: const BoxConstraints(maxHeight: 330),
-        padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+        width: _hasLoot ? 560 : 340,
+        height: _hasLoot ? 300 : null,
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppColors.surfaceNight,
           borderRadius: BorderRadius.circular(28),
@@ -675,203 +677,323 @@ class LevelCompleteModal extends StatelessWidget {
             ),
           ],
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+        child: _hasLoot
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: const BoxDecoration(
-                      color: AppColors.brandYellow,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.emoji_events_rounded,
-                      color: AppColors.inkNavy,
-                      size: 28,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '¡Nivel $levelNumber completado!',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.headingLarge(fontSize: 21),
-                        ),
-                        Text(
-                          planetName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.bodySubtitle(
-                            color: AppColors.brandCyan,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
+                  SizedBox(width: 190, child: _summary(expand: true)),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _LootPanel(
+                      badgeIds: unlockedBadges,
+                      rewards: unlockedRewards,
                     ),
                   ),
                 ],
-              ),
-              const SizedBox(height: 12),
-              if (isSaving)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          color: AppColors.brandCyan,
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      Text(
-                        'Guardando progreso estelar...',
-                        style: TextStyle(color: AppColors.textLight),
-                      ),
-                    ],
-                  ),
-                )
-              else if (saveErrorMessage != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          saveErrorMessage!,
-                          style: AppTypography.caption(
-                            color: AppColors.brandPink,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      TeachingActionPill(
-                        label: 'Reintentar',
-                        onTap: onRetrySave,
-                      ),
-                    ],
-                  ),
-                ),
+              )
+            : _summary(expand: false),
+      ),
+    );
+  }
 
-              if (unlockedBadges.isNotEmpty) ...[
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Insignias nuevas:',
-                    style: AppTypography.caption(
-                      color: AppColors.brandYellow,
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    for (final badgeId in unlockedBadges)
-                      _UnlockedBadgeChip(badgeId: badgeId),
-                  ],
-                ),
-                const SizedBox(height: 10),
-              ],
-
-              if (unlockedRewards.isNotEmpty) ...[
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Regalos de avatar desbloqueados:',
-                    style: AppTypography.caption(
-                      color: AppColors.brandGreen,
-                      fontSize: 12,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    for (final reward in unlockedRewards)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.nightBg,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppColors.brandGreen,
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Text(
-                          reward.label,
-                          style: AppTypography.caption(
-                            color: AppColors.surfaceWhite,
-                            fontSize: 11.5,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-              ],
-
-              PuenteButton(
-                label: 'Volver al planeta',
-                height: 46,
-                backgroundColor: AppColors.brandPink,
-                shadowColor: AppColors.brandPinkShadow,
-                onPressed: onFinish,
-              ),
-            ],
-          ),
+  /// Trophy, title, save status and the exit button.
+  Widget _summary({required bool expand}) {
+    final children = <Widget>[
+      Container(
+        width: 64,
+        height: 64,
+        decoration: BoxDecoration(
+          color: AppColors.brandYellow,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.inkNavy, width: 3),
+          boxShadow: const [
+            BoxShadow(
+              color: AppColors.shadowNight,
+              offset: Offset(0, 4),
+              blurRadius: 0,
+            ),
+          ],
+        ),
+        child: const Icon(
+          Icons.emoji_events_rounded,
+          color: AppColors.inkNavy,
+          size: 36,
         ),
       ),
+      const SizedBox(height: 12),
+      Text(
+        '¡Nivel $levelNumber completado!',
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        style: AppTypography.headingLarge(fontSize: 21).copyWith(height: 1.15),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        planetName,
+        textAlign: TextAlign.center,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTypography.bodySubtitle(
+          color: AppColors.brandCyan,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      const SizedBox(height: 10),
+      _saveStatus(),
+      if (expand) const Spacer() else const SizedBox(height: 14),
+      SizedBox(
+        width: double.infinity,
+        child: PuenteButton(
+          label: 'Volver al planeta',
+          height: 46,
+          backgroundColor: AppColors.brandPink,
+          shadowColor: AppColors.brandPinkShadow,
+          onPressed: onFinish,
+        ),
+      ),
+    ];
+
+    return Column(
+      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      children: children,
+    );
+  }
+
+  Widget _saveStatus() {
+    if (isSaving) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const SizedBox(
+            width: 14,
+            height: 14,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: AppColors.brandCyan,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              'Guardando progreso…',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.caption(
+                color: AppColors.textLight,
+                fontSize: 12,
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    if (saveErrorMessage != null) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            saveErrorMessage!,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.caption(
+              color: AppColors.brandPink,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 6),
+          TeachingActionPill(label: 'Reintentar', onTap: onRetrySave),
+        ],
+      );
+    }
+    return const SizedBox.shrink();
+  }
+}
+
+/// Right-hand showcase: new badges as large artwork, avatar gifts below.
+class _LootPanel extends StatelessWidget {
+  const _LootPanel({required this.badgeIds, required this.rewards});
+
+  final List<String> badgeIds;
+  final List<AvatarRewardDto> rewards;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: AppColors.nightBg,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.borderNight, width: 2),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (badgeIds.isNotEmpty) ...[
+            _SectionTitle(
+              label: badgeIds.length == 1
+                  ? '¡Nueva insignia!'
+                  : '¡${badgeIds.length} insignias nuevas!',
+              color: AppColors.brandYellow,
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: badgeIds.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (_, i) => _NewBadgeTile(badgeId: badgeIds[i]),
+              ),
+            ),
+          ],
+          if (badgeIds.isNotEmpty && rewards.isNotEmpty)
+            const SizedBox(height: 10),
+          if (rewards.isNotEmpty) ...[
+            _SectionTitle(
+              label: 'Regalos para tu avatar',
+              color: AppColors.brandGreen,
+            ),
+            const SizedBox(height: 8),
+            if (badgeIds.isEmpty)
+              Expanded(child: SingleChildScrollView(child: _rewardWrap()))
+            else
+              SizedBox(
+                height: 30,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: rewards.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  itemBuilder: (_, i) => _RewardChip(label: rewards[i].label),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _rewardWrap() => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [for (final r in rewards) _RewardChip(label: r.label)],
+      );
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppTypography.headingMedium(color: color, fontSize: 15),
     );
   }
 }
 
-class _UnlockedBadgeChip extends ConsumerWidget {
-  const _UnlockedBadgeChip({required this.badgeId});
+class _NewBadgeTile extends ConsumerWidget {
+  const _NewBadgeTile({required this.badgeId});
 
   final String badgeId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final badges = ref.watch(badgesProvider).badges;
-    final def = badges.where((b) => b.id == badgeId).firstOrNull;
-    final label = def?.title ?? badgeId;
+    final def = ref
+        .watch(badgesProvider)
+        .badges
+        .where((b) => b.id == badgeId)
+        .firstOrNull;
+
+    return Container(
+      width: 104,
+      padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceNight,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.brandYellow, width: 2),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.shadowNight,
+            offset: Offset(0, 3),
+            blurRadius: 0,
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Expanded(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.brandYellow.withValues(alpha: 0.35),
+                    AppColors.brandYellow.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+              child: Center(
+                child: def == null
+                    ? const Icon(
+                        Icons.auto_awesome_rounded,
+                        color: AppColors.brandYellow,
+                        size: 40,
+                      )
+                    : Image.asset(def.assetPath, fit: BoxFit.contain),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 30,
+            child: Center(
+              child: Text(
+                def?.title ?? badgeId,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTypography.caption(
+                  color: AppColors.surfaceWhite,
+                  fontSize: 12,
+                ).copyWith(height: 1.2),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RewardChip extends StatelessWidget {
+  const _RewardChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: AppColors.nightBg,
+        color: AppColors.surfaceNight,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.brandYellow, width: 1.5),
+        border: Border.all(color: AppColors.brandGreen, width: 1.5),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (def != null) ...[
-            Image.asset(def.assetPath, width: 18, height: 18),
-            const SizedBox(width: 6),
-          ],
+          const Icon(
+            Icons.card_giftcard_rounded,
+            color: AppColors.brandGreen,
+            size: 14,
+          ),
+          const SizedBox(width: 6),
           Text(
             label,
             style: AppTypography.caption(
@@ -885,8 +1007,9 @@ class _UnlockedBadgeChip extends ConsumerWidget {
   }
 }
 
-class _ModalBackdrop extends StatelessWidget {
-  const _ModalBackdrop({required this.child});
+/// Dimmed full-screen layer that centres a Figma-sized modal card.
+class ModalBackdrop extends StatelessWidget {
+  const ModalBackdrop({super.key, required this.child});
 
   final Widget child;
 

@@ -7,37 +7,45 @@ import '../theme/app_colors.dart';
 /// Centers the 393x852 mobile layout cleanly on wide web/desktop viewports
 /// while remaining edge-to-edge on mobile devices.
 class ResponsiveMobileFrame extends StatelessWidget {
-  const ResponsiveMobileFrame({
-    super.key,
-    required this.child,
-  });
+  const ResponsiveMobileFrame({super.key, required this.child});
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    // The widget tree must have the same shape in narrow and wide layouts.
+    // Otherwise rotating the phone (e.g. into fullscreen video) crosses the
+    // 500px breakpoint, Flutter rebuilds the subtree from scratch and every
+    // State below (video players, forms, scroll positions) is lost.
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth <= 500) {
-          return child;
-        }
-        return Container(
-          color: AppColors.cosmicBgOuter,
-          alignment: Alignment.center,
-          child: Container(
-            width: 430,
-            height: constraints.maxHeight,
-            decoration: BoxDecoration(
-              color: AppColors.cosmicBg,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.45),
-                  blurRadius: 32,
-                  spreadRadius: 4,
+        final wide = constraints.maxWidth > 500;
+        return ColoredBox(
+          color: wide ? AppColors.cosmicBgOuter : Colors.transparent,
+          child: Align(
+            alignment: Alignment.center,
+            child: SizedBox(
+              width: wide ? 430 : constraints.maxWidth,
+              height: constraints.maxHeight,
+              child: DecoratedBox(
+                decoration: wide
+                    ? BoxDecoration(
+                        color: AppColors.cosmicBg,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.45),
+                            blurRadius: 32,
+                            spreadRadius: 4,
+                          ),
+                        ],
+                      )
+                    : const BoxDecoration(),
+                child: ClipRect(
+                  clipBehavior: wide ? Clip.hardEdge : Clip.none,
+                  child: child,
                 ),
-              ],
+              ),
             ),
-            child: ClipRect(child: child),
           ),
         );
       },
@@ -67,9 +75,7 @@ class CosmicScaffold extends StatelessWidget {
           children: [
             const Positioned.fill(
               child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: _CosmicSkyPainter(),
-                ),
+                child: CustomPaint(painter: _CosmicSkyPainter()),
               ),
             ),
             Positioned.fill(child: body),

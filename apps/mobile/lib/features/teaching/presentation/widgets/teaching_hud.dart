@@ -73,7 +73,7 @@ class TeachingHud extends StatelessWidget {
 
             // Top-right: Turn indicator pill
             Positioned(
-              top: 14,
+              top: 12,
               right: 20,
               child: TurnIndicatorPill(
                 profile: activeProfile,
@@ -126,17 +126,17 @@ class TurnIndicatorPill extends StatelessWidget {
     final bg = isChildTurn ? AppColors.brandCyan : AppColors.brandYellow;
 
     return Container(
-      height: 52,
-      constraints: const BoxConstraints(maxWidth: 230),
-      padding: const EdgeInsets.fromLTRB(7, 5, 16, 5),
+      height: 38,
+      constraints: const BoxConstraints(maxWidth: 168),
+      padding: const EdgeInsets.fromLTRB(4, 3, 12, 3),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.inkNavy, width: 2.5),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.inkNavy, width: 2),
         boxShadow: const [
           BoxShadow(
             color: AppColors.inkNavy,
-            offset: Offset(0, 3),
+            offset: Offset(0, 2),
             blurRadius: 0,
           ),
         ],
@@ -145,14 +145,14 @@ class TurnIndicatorPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 28,
+            height: 28,
             decoration: BoxDecoration(
               color: AppColors.surfaceWhite,
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.inkNavy, width: 2),
             ),
-            padding: const EdgeInsets.all(2),
+            padding: const EdgeInsets.all(1.5),
             child: ClipOval(
               child: AlienAvatar(
                 profile: profile,
@@ -160,16 +160,35 @@ class TurnIndicatorPill extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 9),
+          const SizedBox(width: 7),
+          // "Turno de" stacked above the name so the full name fits; very
+          // long names shrink instead of being cut with an ellipsis.
           Flexible(
-            child: Text(
-              'Turno de ${profile.name}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.buttonLabel(
-                color: AppColors.inkNavy,
-                fontSize: 15,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Turno de',
+                  maxLines: 1,
+                  style: AppTypography.caption(
+                    color: AppColors.inkNavy,
+                    fontSize: 9.5,
+                  ).copyWith(height: 1.05),
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    profile.name,
+                    maxLines: 1,
+                    style: AppTypography.buttonLabel(
+                      color: AppColors.inkNavy,
+                      fontSize: 13.5,
+                    ).copyWith(height: 1.1),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

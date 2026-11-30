@@ -85,6 +85,9 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
   StreamSubscription<dynamic>? _subscription;
   Timer? _reconnectTimer;
   bool _manualDisconnect = false;
+  // Steady box mode for the current stage ('0', 'SLOT:1', 'SLOT:2',
+  // 'VALIDAR'). Resent on every (re)connect and when the box reboots.
+  String _mode = '0';
   final PhoneNfcReader _nfc = PhoneNfcReader();
 
   Stream<BoxHardwareEvent> get events => _eventController.stream;
@@ -137,6 +140,7 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
           if (_channel == channel) {
             _appendLog('WS conectado ($room)');
             state = state.copyWith(status: BoxConnectionStatus.connected);
+            sendCommand(_mode);
             ping();
           }
         }).catchError((Object _) {
@@ -211,6 +215,7 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
       switch (evt) {
         case 'READY':
           final slots = ((map['slots'] as num?) ?? 2).toInt();
+          sendCommand(_mode);
           _eventController.add(BoxReadyEvent(slots: slots));
         case 'SLOT':
           final val = ((map['val'] as num?) ?? 0).toInt();
@@ -248,7 +253,7 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
     if (clean.isEmpty) return;
 
     int nextSlot = state.activeSlot;
-    if (clean == '0' || clean == 'IDLE') {
+    if (clean == '0' || clean == 'IDLE' || clean == 'VALIDAR') {
       nextSlot = 0;
     } else if (clean == '1' || clean == 'SLOT:1') {
       nextSlot = 1;
@@ -268,11 +273,21 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
     );
   }
 
+  /// Sets the steady LED mode for the current stage. Deduplicated: the box
+  /// only hears about real changes; one-shot effects (BIEN/MAL/WIN) go through
+  /// [sendCommand] and play on top of this mode.
+  void setMode(String mode) {
+    final clean = mode.trim().toUpperCase();
+    if (clean == _mode) return;
+    _mode = clean;
+    sendCommand(clean);
+  }
+
   void setSlot(int slot) {
     if (slot == 0) {
-      sendCommand('0');
+      setMode('0');
     } else if (slot == 1 || slot == 2) {
-      sendCommand('SLOT:$slot');
+      setMode('SLOT:$slot');
     }
   }
 

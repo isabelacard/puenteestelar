@@ -344,7 +344,7 @@ class _NfcSimulatorPanel extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             _MiniActionChip(
-              label: 'Autocompletar ✓',
+              label: 'Autocompletar',
               color: AppColors.brandGreen,
               textColor: AppColors.inkNavy,
               onTap: onAutoFillCorrect,

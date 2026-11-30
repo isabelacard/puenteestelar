@@ -147,6 +147,8 @@ class PlanetDetailScreen extends ConsumerWidget {
                               onTap: () => _showLevelSheet(
                                 context,
                                 _levelAt(levels, i + 1),
+                                isReview: ref.read(selectedModeProvider) ==
+                                    GameMode.review,
                               ),
                             ),
                           ),
@@ -270,8 +272,14 @@ class PlanetDetailScreen extends ConsumerWidget {
     return offset + levelNumber;
   }
 
-  void _showLevelSheet(BuildContext context, PlanetLevel level) {
+  void _showLevelSheet(
+    BuildContext context,
+    PlanetLevel level, {
+    required bool isReview,
+  }) {
     final isLocked = level.status == LevelStatus.locked;
+    // Review only replays levels the team already finished.
+    final canReview = level.status == LevelStatus.completed;
     final globalLevel = _globalLevelNumber(level.number);
     final rewards = AvatarCatalog.rewardsUnlockedAtLevel(globalLevel);
 
@@ -304,9 +312,11 @@ class PlanetDetailScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                isLocked
-                    ? 'Completa el nivel anterior para desbloquear esta misión.'
-                    : level.description,
+                isReview && !canReview
+                    ? 'Completa este nivel en modo Enseñanza para poder repasarlo.'
+                    : isLocked
+                        ? 'Completa el nivel anterior para desbloquear esta misión.'
+                        : level.description,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodySubtitle(),
               ),
@@ -354,15 +364,28 @@ class PlanetDetailScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 20),
-              PuenteButton(
-                label: isLocked ? 'Bloqueado' : 'Comenzar nivel',
-                onPressed: isLocked
-                    ? null
-                    : () {
-                        Navigator.of(context).pop();
-                        context.push('/teach/$planetId/${level.number}');
-                      },
-              ),
+              if (isReview)
+                PuenteButton(
+                  label: canReview
+                      ? 'Comenzar repaso'
+                      : 'Completa este nivel primero',
+                  onPressed: canReview
+                      ? () {
+                          Navigator.of(context).pop();
+                          context.push('/review/$planetId/${level.number}');
+                        }
+                      : null,
+                )
+              else
+                PuenteButton(
+                  label: isLocked ? 'Bloqueado' : 'Comenzar nivel',
+                  onPressed: isLocked
+                      ? null
+                      : () {
+                          Navigator.of(context).pop();
+                          context.push('/teach/$planetId/${level.number}');
+                        },
+                ),
             ],
           ),
         );
