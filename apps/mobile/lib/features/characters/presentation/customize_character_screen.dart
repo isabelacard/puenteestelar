@@ -8,6 +8,7 @@ import '../../../core/widgets/avatar_customizer_panel.dart';
 import '../../../core/widgets/avatar_preview_card.dart';
 import '../../../core/widgets/cosmic_background.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../progress/providers/progress_provider.dart';
 import '../domain/character_model.dart';
 import '../providers/team_provider.dart';
 
@@ -33,6 +34,8 @@ class CustomizeCharacterScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final activeRole = ref.watch(activeCustomizeRoleProvider);
     final team = ref.watch(teamProvider);
+    final unlockedLevels =
+        ref.watch(progressProvider).stats.totalCompletedLevels;
     final activeProfile = team.byRole(activeRole);
 
     return CosmicScaffold(
@@ -81,6 +84,7 @@ class CustomizeCharacterScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               AvatarCustomizerPanel(
                 profile: activeProfile,
+                unlockedLevels: unlockedLevels,
                 onSelectCategory: (cat) => ref
                     .read(teamProvider.notifier)
                     .selectCategory(activeRole, cat),

@@ -12,6 +12,7 @@ import '../../../core/widgets/puente_text_field.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../characters/domain/character_model.dart';
 import '../../characters/providers/team_provider.dart';
+import '../../progress/providers/progress_provider.dart';
 
 /// Screens 6 & 7 — Onboarding Character Setup (`Custom 1` & `Custom 2`).
 class OnboardingCharacterScreen extends ConsumerStatefulWidget {
@@ -76,6 +77,8 @@ class _OnboardingCharacterScreenState
   Widget build(BuildContext context) {
     final team = ref.watch(teamProvider);
     final auth = ref.watch(authProvider);
+    final unlockedLevels =
+        ref.watch(progressProvider).stats.totalCompletedLevels;
     final profile = team.byRole(widget.role);
     final isCaregiver = widget.role == CharacterRole.caregiver;
 
@@ -107,6 +110,7 @@ class _OnboardingCharacterScreenState
               const SizedBox(height: 22),
               AvatarCustomizerPanel(
                 profile: profile,
+                unlockedLevels: unlockedLevels,
                 onSelectCategory: (cat) => ref
                     .read(teamProvider.notifier)
                     .selectCategory(widget.role, cat),

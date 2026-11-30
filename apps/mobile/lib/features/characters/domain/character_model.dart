@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'avatar_catalog.dart';
+
 enum CharacterRole { caregiver, child }
 
 /// Exact 6 alien skin colors from Figma component `custom ok` (`1464:9017`).
@@ -49,7 +51,11 @@ class CharacterProfile {
     this.selectedHairColorIndex = 0,
     this.selectedColorIndex = 0,
     this.selectedOutfitIndex = -1,
+    this.selectedBottomIndex = -1,
+    this.selectedShoesIndex = -1,
+    this.selectedAccessoryIndex = -1,
     this.selectedEyesIndex = 0,
+    this.selectedMouthIndex = 0,
   });
 
   final CharacterRole role;
@@ -60,7 +66,11 @@ class CharacterProfile {
   final int selectedHairColorIndex;
   final int selectedColorIndex;
   final int selectedOutfitIndex;
+  final int selectedBottomIndex;
+  final int selectedShoesIndex;
+  final int selectedAccessoryIndex;
   final int selectedEyesIndex;
+  final int selectedMouthIndex;
 
   Map<String, int> toConfigJson() => {
         'hair': selectedHairIndex,
@@ -68,7 +78,11 @@ class CharacterProfile {
         'hairColor': selectedHairColorIndex,
         'color': selectedColorIndex,
         'outfit': selectedOutfitIndex,
+        'bottom': selectedBottomIndex,
+        'shoes': selectedShoesIndex,
+        'accessory': selectedAccessoryIndex,
         'eyes': selectedEyesIndex,
+        'mouth': selectedMouthIndex,
       };
 
   static CharacterProfile fromConfigJson({
@@ -88,9 +102,18 @@ class CharacterProfile {
     return CharacterProfile(
       role: role,
       name: name,
-      selectedHairIndex: readInt('hair', isCaregiver ? 0 : 3, min: -1, max: 5),
-      selectedBackHairIndex:
-          readInt('backHair', isCaregiver ? 1 : 4, min: -1, max: 5),
+      selectedHairIndex: readInt(
+        'hair',
+        isCaregiver ? 0 : 3,
+        min: -1,
+        max: AvatarCatalog.frontHairs.length - 1,
+      ),
+      selectedBackHairIndex: readInt(
+        'backHair',
+        isCaregiver ? 1 : 4,
+        min: -1,
+        max: AvatarCatalog.backHairs.length - 1,
+      ),
       selectedHairColorIndex: readInt(
         'hairColor',
         isCaregiver ? 0 : 1,
@@ -103,8 +126,42 @@ class CharacterProfile {
         min: 0,
         max: CharacterSkinPalette.colors.length - 1,
       ),
-      selectedOutfitIndex: readInt('outfit', -1, min: -1, max: 5),
-      selectedEyesIndex: readInt('eyes', 0, min: 0, max: 5),
+      selectedOutfitIndex: readInt(
+        'outfit',
+        -1,
+        min: -1,
+        max: AvatarCatalog.tops.length - 1,
+      ),
+      selectedBottomIndex: readInt(
+        'bottom',
+        -1,
+        min: -1,
+        max: AvatarCatalog.bottoms.length - 1,
+      ),
+      selectedShoesIndex: readInt(
+        'shoes',
+        -1,
+        min: -1,
+        max: AvatarCatalog.shoes.length - 1,
+      ),
+      selectedAccessoryIndex: readInt(
+        'accessory',
+        -1,
+        min: -1,
+        max: AvatarCatalog.accessories.length - 1,
+      ),
+      selectedEyesIndex: readInt(
+        'eyes',
+        0,
+        min: 0,
+        max: AvatarCatalog.eyes.length - 1,
+      ),
+      selectedMouthIndex: readInt(
+        'mouth',
+        0,
+        min: 0,
+        max: AvatarCatalog.mouths.length - 1,
+      ),
     );
   }
 
@@ -116,7 +173,11 @@ class CharacterProfile {
     int? selectedHairColorIndex,
     int? selectedColorIndex,
     int? selectedOutfitIndex,
+    int? selectedBottomIndex,
+    int? selectedShoesIndex,
+    int? selectedAccessoryIndex,
     int? selectedEyesIndex,
+    int? selectedMouthIndex,
   }) {
     return CharacterProfile(
       role: role,
@@ -130,7 +191,12 @@ class CharacterProfile {
           selectedHairColorIndex ?? this.selectedHairColorIndex,
       selectedColorIndex: selectedColorIndex ?? this.selectedColorIndex,
       selectedOutfitIndex: selectedOutfitIndex ?? this.selectedOutfitIndex,
+      selectedBottomIndex: selectedBottomIndex ?? this.selectedBottomIndex,
+      selectedShoesIndex: selectedShoesIndex ?? this.selectedShoesIndex,
+      selectedAccessoryIndex:
+          selectedAccessoryIndex ?? this.selectedAccessoryIndex,
       selectedEyesIndex: selectedEyesIndex ?? this.selectedEyesIndex,
+      selectedMouthIndex: selectedMouthIndex ?? this.selectedMouthIndex,
     );
   }
 }

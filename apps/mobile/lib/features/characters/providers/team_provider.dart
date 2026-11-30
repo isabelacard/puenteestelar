@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/avatar_catalog.dart';
 import '../domain/character_model.dart';
 
 class TeamNotifier extends Notifier<TeamState> {
@@ -70,12 +71,39 @@ class TeamNotifier extends Notifier<TeamState> {
         ),
       2 => current.copyWith(selectedHairColorIndex: optionIndex),
       3 => current.copyWith(selectedColorIndex: optionIndex),
-      4 => current.copyWith(
+      4 => current.copyWith(selectedEyesIndex: optionIndex),
+      5 => current.copyWith(selectedMouthIndex: optionIndex),
+      6 => current.copyWith(
           selectedOutfitIndex: optionIndex < 0
               ? -1
               : (current.selectedOutfitIndex == optionIndex ? -1 : optionIndex),
         ),
-      _ => current.copyWith(selectedEyesIndex: optionIndex),
+      7 => () {
+          final nextBottom = optionIndex < 0
+              ? -1
+              : (current.selectedBottomIndex == optionIndex ? -1 : optionIndex);
+          final wearingFullDress = current.selectedOutfitIndex >= 0 &&
+              current.selectedOutfitIndex < AvatarCatalog.tops.length &&
+              AvatarCatalog.tops[current.selectedOutfitIndex].isFullDress;
+          return current.copyWith(
+            selectedBottomIndex: nextBottom,
+            selectedOutfitIndex:
+                (nextBottom >= 0 && wearingFullDress) ? -1 : null,
+          );
+        }(),
+      8 => current.copyWith(
+          selectedShoesIndex: optionIndex < 0
+              ? -1
+              : (current.selectedShoesIndex == optionIndex ? -1 : optionIndex),
+        ),
+      9 => current.copyWith(
+          selectedAccessoryIndex: optionIndex < 0
+              ? -1
+              : (current.selectedAccessoryIndex == optionIndex
+                  ? -1
+                  : optionIndex),
+        ),
+      _ => current,
     };
     _setProfile(role, updated);
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/characters/domain/avatar_catalog.dart';
 import '../../features/characters/domain/character_model.dart';
 
 /// Builds an outline-preserving color matrix filter that maps each hair PNG's
@@ -17,6 +18,16 @@ ColorFilter buildHairColorFilter({
     (0.047, 0.808), // back_hair_4
     (0.047, 0.808), // back_hair_5
     (0.047, 0.808), // back_hair_6
+    (0.047, 0.808), // back_hair_7
+    (0.047, 0.925), // back_hair_8
+    (0.047, 0.808), // back_hair_9
+    (0.047, 0.808), // back_hair_10
+    (0.047, 0.808), // back_hair_11
+    (0.047, 0.808), // back_hair_12
+    (0.047, 0.808), // back_hair_13
+    (0.047, 0.808), // back_hair_14
+    (0.047, 0.808), // back_hair_15
+    (0.047, 0.808), // back_hair_16
   ];
   const frontCalibration = <(double, double)>[
     (0.212, 1.125), // hair_1
@@ -25,6 +36,16 @@ ColorFilter buildHairColorFilter({
     (0.251, 0.690), // hair_4
     (0.212, 1.125), // hair_5
     (0.251, 0.620), // hair_6
+    (0.047, 0.925), // hair_7
+    (0.047, 0.925), // hair_8
+    (0.047, 0.925), // hair_9
+    (0.047, 0.925), // hair_10
+    (0.047, 0.925), // hair_11
+    (0.047, 0.808), // hair_12
+    (0.047, 0.808), // hair_13
+    (0.047, 0.808), // hair_14
+    (0.047, 0.808), // hair_15
+    (0.047, 0.808), // hair_16
   ];
 
   final table = isBackHair ? backCalibration : frontCalibration;
@@ -48,13 +69,17 @@ ColorFilter buildHairColorFilter({
   ]);
 }
 
-/// Scale-independent layered character renderer composing:
-/// 1. Optional back hair (`back_hair_1..6.png`, tinted by hair color)
+/// Scale-independent layered character renderer composing 10 layers:
+/// 1. Back hair (`back_hair_1..16.png`, tinted + optional untinted accessory)
 /// 2. Official Figma alien body (arms, feet/shoes, torso)
-/// 3. Optional outfit (`outfit_1..6.png`, calibrated per garment behind chin)
-/// 4. Official Figma alien head (antennae, head silhouette, mouth/tongue)
-/// 5. Eyes (`eyes_1..6.png`)
-/// 6. Optional front hair / bangs (`hair_1..6.png`, tinted by hair color)
+/// 3. Optional custom shoes (`shoes_1..3.png`)
+/// 4. Optional bottom (`bottom_1..7.png`, `outfit_1.png`, hidden when wearing full dress)
+/// 5. Optional top or full dress (`top_1..6.png`, `outfit_2..6.png`)
+/// 6. Official Figma alien head (antennae, head silhouette)
+/// 7. Mouth (`mouth_1..24.png`)
+/// 8. Eyes (`eyes_1..11.png`)
+/// 9. Front hair / bangs (`hair_1..16.png`, tinted + optional untinted accessory)
+/// 10. Optional extra / cap (`extra_1.png`)
 class AlienAvatar extends StatelessWidget {
   const AlienAvatar({
     super.key,
@@ -65,22 +90,44 @@ class AlienAvatar extends StatelessWidget {
   final CharacterProfile profile;
   final bool headOnly;
 
-  static const _outfitRects = <Rect>[
-    Rect.fromLTWH(53, 150, 54, 24), // outfit_1: skirt
-    Rect.fromLTWH(49, 139, 62, 35), // outfit_2: cardigan + skirt
-    Rect.fromLTWH(49, 139, 62, 35), // outfit_3: sailor dress
-    Rect.fromLTWH(50, 140, 60, 34), // outfit_4: cat sweater
-    Rect.fromLTWH(46, 142, 68, 32), // outfit_5: white star t-shirt
-    Rect.fromLTWH(49, 140, 62, 34), // outfit_6: sailor blouse
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final canvasWidth = 160.0;
+    const canvasWidth = 160.0;
     final canvasHeight = headOnly ? 152.0 : 184.0;
     final skinColor = CharacterSkinPalette.colorAt(profile.selectedColorIndex);
     final hairColor =
         CharacterHairPalette.colorAt(profile.selectedHairColorIndex);
+
+    final backHairSpec = profile.selectedBackHairIndex >= 0
+        ? AvatarCatalog.backHairs[profile.selectedBackHairIndex
+            .clamp(0, AvatarCatalog.backHairs.length - 1)]
+        : null;
+    final frontHairSpec = profile.selectedHairIndex >= 0
+        ? AvatarCatalog.frontHairs[profile.selectedHairIndex
+            .clamp(0, AvatarCatalog.frontHairs.length - 1)]
+        : null;
+    final topSpec = profile.selectedOutfitIndex >= 0
+        ? AvatarCatalog.tops[
+            profile.selectedOutfitIndex.clamp(0, AvatarCatalog.tops.length - 1)]
+        : null;
+    final bottomSpec = profile.selectedBottomIndex >= 0
+        ? AvatarCatalog.bottoms[profile.selectedBottomIndex
+            .clamp(0, AvatarCatalog.bottoms.length - 1)]
+        : null;
+    final shoesSpec = profile.selectedShoesIndex >= 0
+        ? AvatarCatalog.shoes[profile.selectedShoesIndex
+            .clamp(0, AvatarCatalog.shoes.length - 1)]
+        : null;
+    final extraSpec = profile.selectedAccessoryIndex >= 0
+        ? AvatarCatalog.accessories[profile.selectedAccessoryIndex
+            .clamp(0, AvatarCatalog.accessories.length - 1)]
+        : null;
+    final eyesSpec = AvatarCatalog.eyes[
+        profile.selectedEyesIndex.clamp(0, AvatarCatalog.eyes.length - 1)];
+    final mouthSpec = AvatarCatalog.mouths[
+        profile.selectedMouthIndex.clamp(0, AvatarCatalog.mouths.length - 1)];
+
+    final isWearingFullDress = topSpec?.isFullDress ?? false;
 
     return FittedBox(
       fit: BoxFit.contain,
@@ -91,22 +138,30 @@ class AlienAvatar extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             // 1. Back hair behind head (optional)
-            if (profile.selectedBackHairIndex >= 0)
-              Positioned(
-                left: 0,
-                top: 14,
-                width: 160,
-                height: 142,
-                child: ColorFiltered(
-                  colorFilter: buildHairColorFilter(
-                    targetColor: hairColor,
-                    isBackHair: true,
-                    assetIndex: profile.selectedBackHairIndex,
-                  ),
-                  child: Image.asset(
-                    'assets/images/characters/back_hair_${profile.selectedBackHairIndex + 1}.png',
-                    fit: BoxFit.contain,
-                  ),
+            if (backHairSpec != null)
+              Positioned.fromRect(
+                rect: backHairSpec.renderRect ??
+                    const Rect.fromLTWH(0, 14, 160, 142),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ColorFiltered(
+                      colorFilter: buildHairColorFilter(
+                        targetColor: hairColor,
+                        isBackHair: true,
+                        assetIndex: backHairSpec.index,
+                      ),
+                      child: Image.asset(
+                        backHairSpec.assetPath,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    if (backHairSpec.accessoryOverlayPath != null)
+                      Image.asset(
+                        backHairSpec.accessoryOverlayPath!,
+                        fit: BoxFit.contain,
+                      ),
+                  ],
                 ),
               ),
 
@@ -117,25 +172,46 @@ class AlienAvatar extends StatelessWidget {
                   painter: _AlienBodyPainter(
                     role: profile.role,
                     skinColor: skinColor,
-                    showArms: profile.selectedOutfitIndex <= 0,
+                    showArms: topSpec == null,
+                    showDefaultShoes: shoesSpec == null,
                   ),
                 ),
               ),
 
-            // 3. Outfit layer (optional, behind chin)
-            if (!headOnly && profile.selectedOutfitIndex >= 0)
+            // 3. Custom shoes (optional)
+            if (!headOnly && shoesSpec != null)
               Positioned.fromRect(
-                rect: _outfitRects[
-                  profile.selectedOutfitIndex.clamp(0, _outfitRects.length - 1)
-                ],
+                rect: shoesSpec.renderRect ?? const Rect.fromLTWH(61, 165, 38, 17),
                 child: Image.asset(
-                  'assets/images/characters/outfit_${profile.selectedOutfitIndex + 1}.png',
+                  shoesSpec.assetPath,
                   fit: BoxFit.contain,
                   alignment: Alignment.topCenter,
                 ),
               ),
 
-            // 4. Official Figma alien head (antennae, head, mouth/tongue)
+            // 4. Bottom / skirt / shorts (behind top, hidden if wearing a full dress)
+            if (!headOnly && bottomSpec != null && !isWearingFullDress)
+              Positioned.fromRect(
+                rect: bottomSpec.renderRect ?? const Rect.fromLTWH(49, 151, 62, 24),
+                child: Image.asset(
+                  bottomSpec.assetPath,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.topCenter,
+                ),
+              ),
+
+            // 5. Top / dress layer (above bottom, behind chin)
+            if (!headOnly && topSpec != null)
+              Positioned.fromRect(
+                rect: topSpec.renderRect ?? const Rect.fromLTWH(44, 134, 72, 31),
+                child: Image.asset(
+                  topSpec.assetPath,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.topCenter,
+                ),
+              ),
+
+            // 6. Official Figma alien head (antennae, head silhouette)
             Positioned.fill(
               child: CustomPaint(
                 painter: _AlienHeadPainter(
@@ -144,35 +220,67 @@ class AlienAvatar extends StatelessWidget {
               ),
             ),
 
-            // 5. Eyes layer
+            // 7. Mouth layer
+            Positioned(
+              left: 62,
+              top: 117,
+              width: 36,
+              height: 20,
+              child: Image.asset(
+                mouthSpec.assetPath,
+                fit: BoxFit.contain,
+              ),
+            ),
+
+            // 8. Eyes layer
             Positioned(
               left: 31,
               top: 82,
               width: 98,
               height: 35,
               child: Image.asset(
-                'assets/images/characters/eyes_${profile.selectedEyesIndex + 1}.png',
+                eyesSpec.assetPath,
                 fit: BoxFit.contain,
               ),
             ),
 
-            // 6. Front hair / bangs (optional)
-            if (profile.selectedHairIndex >= 0)
+            // 9. Front hair / bangs (optional)
+            if (frontHairSpec != null)
               Positioned(
                 left: 5,
                 top: 4,
                 width: 150,
                 height: 120,
-                child: ColorFiltered(
-                  colorFilter: buildHairColorFilter(
-                    targetColor: hairColor,
-                    isBackHair: false,
-                    assetIndex: profile.selectedHairIndex,
-                  ),
-                  child: Image.asset(
-                    'assets/images/characters/hair_${profile.selectedHairIndex + 1}.png',
-                    fit: BoxFit.contain,
-                  ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ColorFiltered(
+                      colorFilter: buildHairColorFilter(
+                        targetColor: hairColor,
+                        isBackHair: false,
+                        assetIndex: frontHairSpec.index,
+                      ),
+                      child: Image.asset(
+                        frontHairSpec.assetPath,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    if (frontHairSpec.accessoryOverlayPath != null)
+                      Image.asset(
+                        frontHairSpec.accessoryOverlayPath!,
+                        fit: BoxFit.contain,
+                      ),
+                  ],
+                ),
+              ),
+
+            // 10. Extra / cap accessory (optional, visible in both full and headOnly)
+            if (extraSpec != null)
+              Positioned.fromRect(
+                rect: extraSpec.renderRect ?? const Rect.fromLTWH(40, 12, 80, 50),
+                child: Image.asset(
+                  extraSpec.assetPath,
+                  fit: BoxFit.contain,
                 ),
               ),
           ],
@@ -254,15 +362,6 @@ abstract final class _FigmaAlienPaths {
   static final Path rightShoe = _parseSimpleSvgPath(
     'M69.4323 157.641C70.6092 157.249 71.7011 155.563 72.0999 154.769C72.0997 154.476 62.9281 153.502 63.2026 154.774C63.4771 156.046 64.2988 156.763 64.6412 157.252C64.9837 157.741 67.9611 158.131 69.4323 157.641Z',
   );
-  static final Path mouthBg = _parseSimpleSvgPath(
-    'M69.6194 106.88C70.3436 106.841 71.339 107.252 71.3268 107.992C71.2519 112.613 65.4694 116.812 61.3145 117.262C57.3253 117.694 54.7071 116.997 51.7563 114.757C49.2792 112.963 45.4362 105.442 52.7224 108.169C57.7794 110.061 64.5574 108.27 69.6194 106.88Z',
-  );
-  static final Path tongueLight = _parseSimpleSvgPath(
-    'M55.2415 115.026L54.8193 114.834C53.6986 113.155 61.4401 107.405 65.7828 113.813L64.5824 114.567C61.6917 115.959 58.2365 116.308 55.2415 115.026Z',
-  );
-  static final Path tongueDark = _parseSimpleSvgPath(
-    'M55.2415 115.026L54.8193 114.834C53.6986 113.155 61.4401 107.405 65.7828 113.813L64.5824 114.567C62.3975 111.644 57.1502 112.332 55.2415 115.026Z',
-  );
 }
 
 const _alienOutlineColor = Color(0xFF00279F);
@@ -272,11 +371,13 @@ class _AlienBodyPainter extends CustomPainter {
     required this.role,
     required this.skinColor,
     required this.showArms,
+    required this.showDefaultShoes,
   });
 
   final CharacterRole role;
   final Color skinColor;
   final bool showArms;
+  final bool showDefaultShoes;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -296,16 +397,22 @@ class _AlienBodyPainter extends CustomPainter {
     canvas.save();
     canvas.translate(16.0, 5.0);
     canvas.scale(1.08);
-    canvas.clipRect(
-      showArms
-          ? const Rect.fromLTRB(0.0, 127.5, 119.0, 162.0)
-          : const Rect.fromLTRB(42.0, 127.5, 76.5, 162.0),
-    );
+    final bottomY = showDefaultShoes ? 162.0 : 155.5;
+    if (showArms) {
+      canvas.clipRect(Rect.fromLTRB(0.0, 127.5, 119.0, bottomY));
+    } else {
+      final clip = Path()
+        ..addRect(const Rect.fromLTRB(44.2, 127.5, 74.2, 151.0))
+        ..addRect(Rect.fromLTRB(42.5, 151.0, 76.0, bottomY));
+      canvas.clipPath(clip);
+    }
 
     canvas.drawPath(_FigmaAlienPaths.outline, outlinePaint);
     canvas.drawPath(_FigmaAlienPaths.bodyFill, fillPaint);
-    canvas.drawPath(_FigmaAlienPaths.leftShoe, shoePaint);
-    canvas.drawPath(_FigmaAlienPaths.rightShoe, shoePaint);
+    if (showDefaultShoes) {
+      canvas.drawPath(_FigmaAlienPaths.leftShoe, shoePaint);
+      canvas.drawPath(_FigmaAlienPaths.rightShoe, shoePaint);
+    }
     canvas.restore();
   }
 
@@ -313,7 +420,8 @@ class _AlienBodyPainter extends CustomPainter {
   bool shouldRepaint(covariant _AlienBodyPainter oldDelegate) {
     return oldDelegate.role != role ||
         oldDelegate.skinColor != skinColor ||
-        oldDelegate.showArms != showArms;
+        oldDelegate.showArms != showArms ||
+        oldDelegate.showDefaultShoes != showDefaultShoes;
   }
 }
 
@@ -342,19 +450,6 @@ class _AlienHeadPainter extends CustomPainter {
     canvas.drawPath(_FigmaAlienPaths.headFill, fillPaint);
     canvas.drawPath(_FigmaAlienPaths.leftAntenna, fillPaint);
     canvas.drawPath(_FigmaAlienPaths.rightAntenna, fillPaint);
-
-    canvas.drawPath(
-      _FigmaAlienPaths.mouthBg,
-      Paint()..color = const Color(0xFF000B8B),
-    );
-    canvas.drawPath(
-      _FigmaAlienPaths.tongueLight,
-      Paint()..color = const Color(0xFFFD58C4),
-    );
-    canvas.drawPath(
-      _FigmaAlienPaths.tongueDark,
-      Paint()..color = const Color(0xFFFB46B2),
-    );
     canvas.restore();
   }
 
