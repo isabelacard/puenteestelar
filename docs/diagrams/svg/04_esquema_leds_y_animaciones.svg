@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1080" viewBox="0 0 1620 1080" style="background:#FFFFFF">
+  <defs>
+  
+  </defs>
+  <rect x="0" y="0" width="1620" height="1080" fill="#FFFFFF"/>
+  <text x="40" y="42" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">Cronograma Digital y Lógica de Señales LED (16 Canales)</text>
+  <text x="40" y="66" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12.5" fill="#6B7280">Temporización no bloqueante en millis() para Modos Estables, Efectos One-Shot y Reset WiFi (sin esquema de carcasa)</text>
+  <rect x="1442" y="22" width="138" height="26" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1511" y="39" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#374151" text-anchor="middle">PE-DOC-04</text>
+  <line x1="40" y1="84" x2="1580" y2="84" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="40" y="114" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#6B7280" text-anchor="start">MAPEO DE BANCOS LED (ALL_LEDS[16])</text>
+  <rect x="40" y="124" width="370" height="58" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+  <circle cx="58" cy="144" r="6" fill="#2563EB"/>
+  <text x="72" y="148" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#111827" text-anchor="start">SEL1_PINS[4]  [GPIO 25, 13, 4, 5]</text>
+  <text x="72" y="168" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">Azul · Mazo Dactilológico (Cuidador)</text>
+  <rect x="423" y="124" width="370" height="58" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+  <circle cx="441" cy="144" r="6" fill="#0284C7"/>
+  <text x="455" y="148" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#111827" text-anchor="start">SEL2_PINS[4]  [GPIO 26, 23, 2, 15]</text>
+  <text x="455" y="168" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">Azul · Mazo Abecedario (Niño)</text>
+  <rect x="806" y="124" width="370" height="58" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+  <circle cx="824" cy="144" r="6" fill="#16A34A"/>
+  <text x="838" y="148" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#111827" text-anchor="start">OK_PINS[4]  [GPIO 27, 22, 21, 19]</text>
+  <text x="838" y="168" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">Verde · Invitación y Veredicto BIEN</text>
+  <rect x="1189" y="124" width="370" height="58" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1"/>
+  <circle cx="1207" cy="144" r="6" fill="#DC2626"/>
+  <text x="1221" y="148" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#111827" text-anchor="start">NO_PINS[4]  [GPIO 14, 18, 17, 16]</text>
+  <text x="1221" y="168" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">Rojo · Veredicto MAL y Cuenta atrás WiFi</text>
+  <text x="40" y="206" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="start">BLOQUE 1 — MODOS ESTABLES (pintarModo · 0..1600 ms)</text>
+  <line x1="410.0" y1="228" x2="410.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="410.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">0ms</text>
+  <line x1="555.0" y1="228" x2="555.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="555.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">200ms</text>
+  <line x1="700.0" y1="228" x2="700.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="700.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">400ms</text>
+  <line x1="845.0" y1="228" x2="845.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="845.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">600ms</text>
+  <line x1="990.0" y1="228" x2="990.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="990.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">800ms</text>
+  <line x1="1135.0" y1="228" x2="1135.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1135.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1000ms</text>
+  <line x1="1280.0" y1="228" x2="1280.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1280.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1200ms</text>
+  <line x1="1425.0" y1="228" x2="1425.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1425.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1400ms</text>
+  <line x1="1570.0" y1="228" x2="1570.0" y2="498" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1570.0" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1600ms</text>
+  <text x="40" y="246" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">M_ESPERA (WS ON)</text>
+  <text x="40" y="263" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Ola 8 azules SEL1[0..3]-&gt;SEL2[0..3] @ 140 ms/paso</text>
+  <line x1="410" y1="264" x2="1570" y2="264" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="511.5" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="613.0" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="714.5" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="816.0" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="917.5" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="1019.0" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="1120.5" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="1222.0" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="1323.5" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="1425.0" y="242" width="97.875" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <rect x="1526.5" y="242" width="43.5" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <polyline points="410.0,264.0 410.0,264.0 410.0,242.0 507.9,242.0 507.9,264.0 511.5,264.0 511.5,242.0 609.4,242.0 609.4,264.0 613.0,264.0 613.0,242.0 710.9,242.0 710.9,264.0 714.5,264.0 714.5,242.0 812.4,242.0 812.4,264.0 816.0,264.0 816.0,242.0 913.9,242.0 913.9,264.0 917.5,264.0 917.5,242.0 1015.4,242.0 1015.4,264.0 1019.0,264.0 1019.0,242.0 1116.9,242.0 1116.9,264.0 1120.5,264.0 1120.5,242.0 1218.4,242.0 1218.4,264.0 1222.0,264.0 1222.0,242.0 1319.9,242.0 1319.9,264.0 1323.5,264.0 1323.5,242.0 1421.4,242.0 1421.4,264.0 1425.0,264.0 1425.0,242.0 1522.9,242.0 1522.9,264.0 1526.5,264.0 1526.5,242.0 1570.0,242.0 1570.0,264.0 1570.0,264.0" fill="none" stroke="#2563EB" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="290" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">M_ESPERA (sin WS)</text>
+  <text x="40" y="307" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Buscando: SEL1[0] 500ms | Portal AP: 8 azules 500ms</text>
+  <line x1="410" y1="308" x2="1570" y2="308" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="286" width="362.5" height="22" fill="#B45309" fill-opacity="0.18"/>
+  <rect x="1135.0" y="286" width="362.5" height="22" fill="#B45309" fill-opacity="0.18"/>
+  <polyline points="410.0,308.0 410.0,308.0 410.0,286.0 772.5,286.0 772.5,308.0 1135.0,308.0 1135.0,286.0 1497.5,286.0 1497.5,308.0 1570.0,308.0" fill="none" stroke="#B45309" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="334" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">M_GUIA (SLOT:1)</text>
+  <text x="40" y="351" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">4 azules SEL1 HIGH continuo (turno cuidador)</text>
+  <line x1="410" y1="352" x2="1570" y2="352" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="330" width="1160.0" height="22" fill="#2563EB" fill-opacity="0.18"/>
+  <polyline points="410.0,352.0 410.0,352.0 410.0,330.0 1570.0,330.0 1570.0,352.0 1570.0,352.0" fill="none" stroke="#2563EB" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="378" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">M_NINO (SLOT:2)</text>
+  <text x="40" y="395" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">4 azules SEL2 HIGH continuo (turno niño)</text>
+  <line x1="410" y1="396" x2="1570" y2="396" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="374" width="1160.0" height="22" fill="#0284C7" fill-opacity="0.18"/>
+  <polyline points="410.0,396.0 410.0,396.0 410.0,374.0 1570.0,374.0 1570.0,396.0 1570.0,396.0" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="422" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">M_VALIDAR (armado)</text>
+  <text x="40" y="439" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Verde OK HIGH 0..600ms / Rojo NO HIGH 600..1200ms</text>
+  <line x1="410" y1="440" x2="1570" y2="440" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="418" width="435.0" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1280.0" y="418" width="290.0" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <polyline points="410.0,440.0 410.0,440.0 410.0,418.0 845.0,418.0 845.0,440.0 1280.0,440.0 1280.0,418.0 1570.0,418.0 1570.0,440.0 1570.0,440.0" fill="none" stroke="#16A34A" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="466" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">M_VALIDAR (pulsado)</text>
+  <text x="40" y="483" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">OK + NO parpadean juntos @ 120 ms (rearme 4000 ms)</text>
+  <line x1="410" y1="484" x2="1570" y2="484" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="584.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="758.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="932.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1106.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1280.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1454.0" y="462" width="87.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <polyline points="410.0,484.0 410.0,484.0 410.0,462.0 497.0,462.0 497.0,484.0 584.0,484.0 584.0,462.0 671.0,462.0 671.0,484.0 758.0,484.0 758.0,462.0 845.0,462.0 845.0,484.0 932.0,484.0 932.0,462.0 1019.0,462.0 1019.0,484.0 1106.0,484.0 1106.0,462.0 1193.0,462.0 1193.0,484.0 1280.0,484.0 1280.0,462.0 1367.0,462.0 1367.0,484.0 1454.0,484.0 1454.0,462.0 1541.0,462.0 1541.0,484.0 1570.0,484.0" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-linejoin="miter"/>
+  <line x1="40" y1="514" x2="1580" y2="514" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="40" y="536" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="start">BLOQUE 2 — EFECTOS ONE-SHOT (pintarEfecto · 0..2400 ms)</text>
+  <line x1="410.0" y1="558" x2="410.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="410.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">0ms</text>
+  <line x1="555.0" y1="558" x2="555.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="555.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">300ms</text>
+  <line x1="700.0" y1="558" x2="700.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="700.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">600ms</text>
+  <line x1="845.0" y1="558" x2="845.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="845.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">900ms</text>
+  <line x1="990.0" y1="558" x2="990.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="990.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1200ms</text>
+  <line x1="1135.0" y1="558" x2="1135.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1135.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1500ms</text>
+  <line x1="1280.0" y1="558" x2="1280.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1280.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1800ms</text>
+  <line x1="1425.0" y1="558" x2="1425.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1425.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">2100ms</text>
+  <line x1="1570.0" y1="558" x2="1570.0" y2="915" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1570.0" y="554" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">2400ms</text>
+  <text x="40" y="578" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">E_BOOT (~1680 ms)</text>
+  <text x="40" y="595" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Barrido 16x80ms (1280ms) + parpadeo 400ms -&gt; emite READY</text>
+  <line x1="410" y1="596" x2="1570" y2="596" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="585" width="36.25" height="11" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="448.6666666666667" y="585" width="36.25" height="11" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="487.3333333333333" y="585" width="36.25000000000006" height="11" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="526.0" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="564.6666666666666" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="603.3333333333333" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="642.0" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="680.6666666666667" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="719.3333333333333" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="758.0" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="796.6666666666666" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="835.3333333333333" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="874.0" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="912.6666666666667" y="574" width="36.249999999999886" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="951.3333333333334" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="990.0" y="574" width="36.25" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="1028.6666666666665" y="574" width="48.333333333333485" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <rect x="1125.3333333333335" y="574" width="48.33333333333303" height="22" fill="#1D4ED8" fill-opacity="0.18"/>
+  <polyline points="410.0,596.0 410.0,596.0 410.0,585.0 446.2,585.0 446.2,596.0 448.7,596.0 448.7,585.0 484.9,585.0 484.9,596.0 487.3,596.0 487.3,585.0 523.6,585.0 523.6,596.0 526.0,596.0 526.0,574.0 562.2,574.0 562.2,596.0 564.7,596.0 564.7,574.0 600.9,574.0 600.9,596.0 603.3,596.0 603.3,574.0 639.6,574.0 639.6,596.0 642.0,596.0 642.0,574.0 678.2,574.0 678.2,596.0 680.7,596.0 680.7,574.0 716.9,574.0 716.9,596.0 719.3,596.0 719.3,574.0 755.6,574.0 755.6,596.0 758.0,596.0 758.0,574.0 794.2,574.0 794.2,596.0 796.7,596.0 796.7,574.0 832.9,574.0 832.9,596.0 835.3,596.0 835.3,574.0 871.6,574.0 871.6,596.0 874.0,596.0 874.0,574.0 910.2,574.0 910.2,596.0 912.7,596.0 912.7,574.0 948.9,574.0 948.9,596.0 951.3,596.0 951.3,574.0 987.6,574.0 987.6,596.0 990.0,596.0 990.0,574.0 1026.2,574.0 1026.2,596.0 1028.7,596.0 1028.7,574.0 1077.0,574.0 1077.0,596.0 1125.3,596.0 1125.3,574.0 1173.7,574.0 1173.7,596.0 1570.0,596.0" fill="none" stroke="#1D4ED8" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="632" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">E_TRANSICION (600 ms)</text>
+  <text x="40" y="649" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">3 pulsos @ 100ms en SEL1 o SEL2 al entrar a GUIA/NINO</text>
+  <line x1="410" y1="650" x2="1570" y2="650" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="628" width="48.333333333333314" height="22" fill="#0284C7" fill-opacity="0.18"/>
+  <rect x="506.66666666666663" y="628" width="48.33333333333337" height="22" fill="#0284C7" fill-opacity="0.18"/>
+  <rect x="603.3333333333333" y="628" width="48.333333333333485" height="22" fill="#0284C7" fill-opacity="0.18"/>
+  <polyline points="410.0,650.0 410.0,650.0 410.0,628.0 458.3,628.0 458.3,650.0 506.7,650.0 506.7,628.0 555.0,628.0 555.0,650.0 603.3,650.0 603.3,628.0 651.7,628.0 651.7,650.0 1570.0,650.0" fill="none" stroke="#0284C7" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="686" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">E_OK — BIEN (1800 ms)</text>
+  <text x="40" y="703" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Cascada OK[0..3] (0..480ms) + parpadeo 220ms hasta 1800ms</text>
+  <line x1="410" y1="704" x2="1570" y2="704" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="693" width="55.583333333333314" height="11" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="468.0" y="682" width="55.58333333333337" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="526.0" y="682" width="55.58333333333337" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="584.0" y="682" width="55.58333333333326" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="642.0" y="682" width="106.33333333333337" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="854.6666666666667" y="682" width="106.33333333333326" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1067.3333333333335" y="682" width="106.33333333333303" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <polyline points="410.0,704.0 410.0,704.0 410.0,693.0 465.6,693.0 465.6,704.0 468.0,704.0 468.0,682.0 523.6,682.0 523.6,704.0 526.0,704.0 526.0,682.0 581.6,682.0 581.6,704.0 584.0,704.0 584.0,682.0 639.6,682.0 639.6,704.0 642.0,704.0 642.0,682.0 748.3,682.0 748.3,704.0 854.7,704.0 854.7,682.0 961.0,682.0 961.0,704.0 1067.3,704.0 1067.3,682.0 1173.7,682.0 1173.7,704.0 1570.0,704.0" fill="none" stroke="#16A34A" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="740" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">E_ERROR — MAL (1800 ms)</text>
+  <text x="40" y="757" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Pares cruzados NO[0,2]/NO[1,3] @ 150ms (0..1200) + fijo (1200..1800)</text>
+  <line x1="410" y1="758" x2="1570" y2="758" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="736" width="67.66666666666669" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="482.5" y="747" width="67.66666666666663" height="11" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="555.0" y="736" width="67.66666666666663" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="627.5" y="747" width="67.66666666666663" height="11" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="700.0" y="736" width="67.66666666666674" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="772.5" y="747" width="67.66666666666674" height="11" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="845.0" y="736" width="67.66666666666674" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="917.5" y="747" width="67.66666666666663" height="11" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="990.0" y="736" width="290.0" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <polyline points="410.0,758.0 410.0,758.0 410.0,736.0 477.7,736.0 477.7,758.0 482.5,758.0 482.5,747.0 550.2,747.0 550.2,758.0 555.0,758.0 555.0,736.0 622.7,736.0 622.7,758.0 627.5,758.0 627.5,747.0 695.2,747.0 695.2,758.0 700.0,758.0 700.0,736.0 767.7,736.0 767.7,758.0 772.5,758.0 772.5,747.0 840.2,747.0 840.2,758.0 845.0,758.0 845.0,736.0 912.7,736.0 912.7,758.0 917.5,758.0 917.5,747.0 985.2,747.0 985.2,758.0 990.0,758.0 990.0,736.0 1280.0,736.0 1280.0,758.0 1570.0,758.0" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="794" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">E_VICTORIA — WIN (2400 ms)</text>
+  <text x="40" y="811" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Ruleta 12 LEDs @ 80ms (0..1920ms) + 12 LEDs HIGH (1920..2400)</text>
+  <line x1="410" y1="812" x2="1570" y2="812" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="448.6666666666667" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="487.3333333333333" y="790" width="35.76666666666671" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="526.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="564.6666666666666" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="603.3333333333333" y="790" width="35.766666666666765" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="642.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="680.6666666666667" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="719.3333333333333" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="758.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="796.6666666666666" y="790" width="35.766666666666765" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="835.3333333333333" y="790" width="35.766666666666765" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="874.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="912.6666666666667" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="951.3333333333334" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="990.0" y="790" width="35.76666666666688" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1028.6666666666665" y="790" width="35.76666666666688" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1067.3333333333335" y="790" width="35.766666666666424" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1106.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1144.6666666666665" y="790" width="35.76666666666688" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1183.3333333333333" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1222.0" y="790" width="35.76666666666665" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1260.6666666666665" y="790" width="35.76666666666688" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1299.3333333333335" y="790" width="35.766666666666424" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <rect x="1338.0" y="790" width="232.0" height="22" fill="#16A34A" fill-opacity="0.18"/>
+  <polyline points="410.0,812.0 410.0,812.0 410.0,790.0 445.8,790.0 445.8,812.0 448.7,812.0 448.7,790.0 484.4,790.0 484.4,812.0 487.3,812.0 487.3,790.0 523.1,790.0 523.1,812.0 526.0,812.0 526.0,790.0 561.8,790.0 561.8,812.0 564.7,812.0 564.7,790.0 600.4,790.0 600.4,812.0 603.3,812.0 603.3,790.0 639.1,790.0 639.1,812.0 642.0,812.0 642.0,790.0 677.8,790.0 677.8,812.0 680.7,812.0 680.7,790.0 716.4,790.0 716.4,812.0 719.3,812.0 719.3,790.0 755.1,790.0 755.1,812.0 758.0,812.0 758.0,790.0 793.8,790.0 793.8,812.0 796.7,812.0 796.7,790.0 832.4,790.0 832.4,812.0 835.3,812.0 835.3,790.0 871.1,790.0 871.1,812.0 874.0,812.0 874.0,790.0 909.8,790.0 909.8,812.0 912.7,812.0 912.7,790.0 948.4,790.0 948.4,812.0 951.3,812.0 951.3,790.0 987.1,790.0 987.1,812.0 990.0,812.0 990.0,790.0 1025.8,790.0 1025.8,812.0 1028.7,812.0 1028.7,790.0 1064.4,790.0 1064.4,812.0 1067.3,812.0 1067.3,790.0 1103.1,790.0 1103.1,812.0 1106.0,812.0 1106.0,790.0 1141.8,790.0 1141.8,812.0 1144.7,812.0 1144.7,790.0 1180.4,790.0 1180.4,812.0 1183.3,812.0 1183.3,790.0 1219.1,790.0 1219.1,812.0 1222.0,812.0 1222.0,790.0 1257.8,790.0 1257.8,812.0 1260.7,812.0 1260.7,790.0 1296.4,790.0 1296.4,812.0 1299.3,812.0 1299.3,790.0 1335.1,790.0 1335.1,812.0 1338.0,812.0 1338.0,790.0 1570.0,790.0 1570.0,812.0 1570.0,812.0" fill="none" stroke="#16A34A" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="40" y="848" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">E_TEST (2400 ms)</text>
+  <text x="40" y="865" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Barrido 1 LED a la vez (16x150ms) -&gt; emite TEST_OK</text>
+  <line x1="410" y1="866" x2="1570" y2="866" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="844" width="67.66666666666669" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="482.5" y="844" width="67.66666666666663" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="555.0" y="844" width="67.66666666666663" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="627.5" y="844" width="67.66666666666663" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="700.0" y="844" width="67.66666666666674" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="772.5" y="844" width="67.66666666666674" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="845.0" y="844" width="67.66666666666674" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="917.5" y="844" width="67.66666666666663" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="990.0" y="844" width="67.66666666666652" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1062.5" y="844" width="67.66666666666652" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1135.0" y="844" width="67.66666666666652" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1207.5" y="844" width="67.66666666666652" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1280.0" y="844" width="67.66666666666652" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1352.5" y="844" width="67.66666666666652" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1425.0" y="844" width="67.66666666666674" height="22" fill="#374151" fill-opacity="0.18"/>
+  <rect x="1497.5" y="844" width="67.66666666666674" height="22" fill="#374151" fill-opacity="0.18"/>
+  <polyline points="410.0,866.0 410.0,866.0 410.0,844.0 477.7,844.0 477.7,866.0 482.5,866.0 482.5,844.0 550.2,844.0 550.2,866.0 555.0,866.0 555.0,844.0 622.7,844.0 622.7,866.0 627.5,866.0 627.5,844.0 695.2,844.0 695.2,866.0 700.0,866.0 700.0,844.0 767.7,844.0 767.7,866.0 772.5,866.0 772.5,844.0 840.2,844.0 840.2,866.0 845.0,866.0 845.0,844.0 912.7,844.0 912.7,866.0 917.5,866.0 917.5,844.0 985.2,844.0 985.2,866.0 990.0,866.0 990.0,844.0 1057.7,844.0 1057.7,866.0 1062.5,866.0 1062.5,844.0 1130.2,844.0 1130.2,866.0 1135.0,866.0 1135.0,844.0 1202.7,844.0 1202.7,866.0 1207.5,866.0 1207.5,844.0 1275.2,844.0 1275.2,866.0 1280.0,866.0 1280.0,844.0 1347.7,844.0 1347.7,866.0 1352.5,866.0 1352.5,844.0 1420.2,844.0 1420.2,866.0 1425.0,866.0 1425.0,844.0 1492.7,844.0 1492.7,866.0 1497.5,866.0 1497.5,844.0 1565.2,844.0 1565.2,866.0 1570.0,866.0" fill="none" stroke="#374151" stroke-width="1.9" stroke-linejoin="miter"/>
+  <line x1="40" y1="930" x2="1580" y2="930" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="40" y="952" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#DC2626" text-anchor="start">BLOQUE 3 — CUENTA ATRÁS RESET WIFI (M_ESPERA · 0..9s)</text>
+  <line x1="410.0" y1="972" x2="410.0" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="410.0" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">0s</text>
+  <line x1="538.8888888888889" y1="972" x2="538.8888888888889" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="538.8888888888889" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">1s</text>
+  <line x1="667.7777777777778" y1="972" x2="667.7777777777778" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="667.7777777777778" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">2s</text>
+  <line x1="796.6666666666666" y1="972" x2="796.6666666666666" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="796.6666666666666" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">3s</text>
+  <line x1="925.5555555555555" y1="972" x2="925.5555555555555" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="925.5555555555555" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">4s</text>
+  <line x1="1054.4444444444443" y1="972" x2="1054.4444444444443" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1054.4444444444443" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">5s</text>
+  <line x1="1183.3333333333333" y1="972" x2="1183.3333333333333" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1183.3333333333333" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">6s</text>
+  <line x1="1312.2222222222222" y1="972" x2="1312.2222222222222" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1312.2222222222222" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">7s</text>
+  <line x1="1441.111111111111" y1="972" x2="1441.111111111111" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1441.111111111111" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">8s</text>
+  <line x1="1570.0" y1="972" x2="1570.0" y2="1034" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1570.0" y="968" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">9s</text>
+  <text x="40" y="992" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">BTN_OK + BTN_NO (8 s)</text>
+  <text x="40" y="1009" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">Enciende NO[0..3] escalonado cada 2s -&gt; 6 destellos 150ms -&gt; ESP.restart()</text>
+  <line x1="410" y1="1010" x2="1570" y2="1010" stroke="#D1D5DB" stroke-width="1"/>
+  <rect x="410.0" y="999" width="257.7777777777778" height="11" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="667.7777777777778" y="988" width="257.7777777777777" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="925.5555555555555" y="988" width="257.7777777777777" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1183.3333333333333" y="988" width="257.7777777777778" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1441.111111111111" y="988" width="19.333333333333258" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1479.7777777777778" y="988" width="19.333333333333258" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <rect x="1518.4444444444446" y="988" width="19.333333333333258" height="22" fill="#DC2626" fill-opacity="0.18"/>
+  <polyline points="410.0,1010.0 410.0,1010.0 410.0,999.0 667.8,999.0 667.8,1010.0 667.8,1010.0 667.8,988.0 925.6,988.0 925.6,1010.0 925.6,1010.0 925.6,988.0 1183.3,988.0 1183.3,1010.0 1183.3,1010.0 1183.3,988.0 1441.1,988.0 1441.1,1010.0 1441.1,1010.0 1441.1,988.0 1460.4,988.0 1460.4,1010.0 1479.8,1010.0 1479.8,988.0 1499.1,988.0 1499.1,1010.0 1518.4,1010.0 1518.4,988.0 1537.8,988.0 1537.8,1010.0 1570.0,1010.0" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-linejoin="miter"/>
+  <text x="1580" y="1066" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" fill="#6B7280" text-anchor="end">PE-DOC-04 · Fuentes: pintarModo() y pintarEfecto() en firmware/caja-esp32/caja-esp32.ino</text>
+</svg>

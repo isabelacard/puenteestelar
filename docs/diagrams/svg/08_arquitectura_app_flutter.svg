@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="960" viewBox="0 0 1580 960" style="background:#FFFFFF">
+  <defs>
+  <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#E2E8F0"/></pattern>
+  <marker id="arr_374151" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#374151"/></marker>
+  <marker id="arr_b45309" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45309"/></marker>
+  <marker id="arr_1d4ed8" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D4ED8"/></marker>
+  <marker id="arr_0f766e" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+  <marker id="arr_16a34a" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#16A34A"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1580" height="960" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1580" height="960" fill="url(#dotgrid)"/>
+  <text x="40" y="42" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">Arquitectura Flutter, Árbol de Rutas GoRouter y Gamificación</text>
+  <text x="40" y="66" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12.5" fill="#6B7280">Capas Riverpod 3.5, flujo de guards de sesión, 3 planetas (75 palabras), 9 insignias y recompensas</text>
+  <rect x="1402" y="22" width="138" height="26" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1471" y="39" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#374151" text-anchor="middle">PE-DOC-08</text>
+  <line x1="40" y1="84" x2="1540" y2="84" stroke="#D1D5DB" stroke-width="1.2"/>
+  <rect x="40" y="110" width="670" height="388" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="58" y="136" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#6B7280" text-anchor="start">01 / ARQUITECTURA POR CAPAS (apps/mobile/lib/)</text>
+  <rect x="58" y="154" width="634" height="66" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="74" y="179" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">CAPA UI &amp; FEATURES (9 módulos)</text>
+  <text x="74" y="201" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">auth · onboarding · home · teaching · review · progress · badges · characters · profile</text>
+  <polyline points="375,220 375,236" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr_374151)"/>
+  <rect x="58" y="236" width="634" height="66" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="74" y="261" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">CAPA ESTADO (Riverpod 3.5)</text>
+  <text x="74" y="283" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">authProvider · progressProvider · teachingSessionProvider · reviewSessionProvider · boxHardwareProvider</text>
+  <polyline points="375,302 375,318" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr_374151)"/>
+  <rect x="58" y="318" width="634" height="66" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="74" y="343" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#16A34A" text-anchor="start">SERVICIOS HARDWARE Y RED</text>
+  <text x="74" y="365" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">BoxHardwareNotifier (WSS) · PhoneNfcReader (ISO14443/15693) · AppHaptics (Android/iOS/Web) · Dio</text>
+  <polyline points="375,384 375,400" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr_374151)"/>
+  <rect x="58" y="400" width="634" height="66" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.4"/>
+  <text x="74" y="425" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#374151" text-anchor="start">CORE TRANSVERSAL</text>
+  <text x="74" y="447" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">config/env.dart · router/app_router.dart · storage/ (SharedPreferences) · theme/ · widgets/</text>
+  <rect x="735" y="110" width="805" height="388" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="755" y="136" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#6B7280" text-anchor="start">02 / ÁRBOL DE DECISIÓN Y GUARDS (GoRouter 18 · _AuthRouterRefresh)</text>
+  <polygon points="855,185 947,225 855,265 763,225" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <text x="855" y="229" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#B45309" text-anchor="middle">¿isAuthenticated?</text>
+  <rect x="755" y="330" width="200" height="120" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text x="770" y="355" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12" font-weight="700" fill="#B45309" text-anchor="start">Rutas Públicas</text>
+  <text x="770" y="378" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/ (Welcome)</text>
+  <text x="770" y="396" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/auth?tab=login|signup</text>
+  <text x="770" y="414" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/verify-email</text>
+  <text x="770" y="432" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/forgot-password</text>
+  <polyline points="855,265 855,330" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_b45309)"/>
+  <rect x="806.0" y="286" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="0.9"/>
+  <text x="830" y="299.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="700" fill="#B45309" text-anchor="middle">NO</text>
+  <polygon points="1110,185 1205,225 1110,265 1015,225" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="1110" y="229" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">¿onboardingOK?</text>
+  <polyline points="947,225 1015,225" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_1d4ed8)"/>
+  <rect x="957.0" y="197" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="981" y="210.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">SÍ</text>
+  <rect x="1010" y="330" width="205" height="120" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3"/>
+  <text x="1025" y="355" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="start">Onboarding Obligatorio</text>
+  <text x="1025" y="378" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/onboarding/tutorial</text>
+  <text x="1025" y="396" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/onboarding/caregiver</text>
+  <text x="1025" y="414" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">/onboarding/child</text>
+  <text x="1025" y="432" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">Guarda en PATCH /profile</text>
+  <polyline points="1110,265 1110,330" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_1d4ed8)"/>
+  <rect x="1061.0" y="286" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="1085" y="299.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">NO</text>
+  <rect x="1280" y="155" width="240" height="145" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="1295" y="180" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E" text-anchor="start">Shell 4 Tabs (NavBar)</text>
+  <text x="1295" y="205" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/home (Planetas)</text>
+  <text x="1295" y="226" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/badges (9 Insignias)</text>
+  <text x="1295" y="247" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/customize (Avatares)</text>
+  <text x="1295" y="268" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/profile + /profile/edit</text>
+  <polyline points="1205,225 1280,225" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_0f766e)"/>
+  <rect x="1218.0" y="197" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.9"/>
+  <text x="1242" y="210.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="700" fill="#0F766E" text-anchor="middle">SÍ</text>
+  <rect x="1280" y="330" width="240" height="145" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="1295" y="355" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12" font-weight="700" fill="#16A34A" text-anchor="start">Fullscreen (_rootNav)</text>
+  <text x="1295" y="380" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/home/planet/:id</text>
+  <text x="1295" y="401" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/teach/:planet/:lvl</text>
+  <text x="1295" y="422" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/review/:planet/:lvl</text>
+  <text x="1295" y="443" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">/tutorial-help?mode=</text>
+  <polyline points="1400,300 1400,330" fill="none" stroke="#16A34A" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_16a34a)"/>
+  <rect x="40" y="520" width="1500" height="392" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="58" y="546" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#6B7280" text-anchor="start">03 / PROGRESIÓN PEDAGÓGICA (WordCatalog) Y GAMIFICACIÓN (progress.ts)</text>
+  <rect x="58" y="562" width="445" height="96" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="74" y="588" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="start">1. familia — Planeta Hogar</text>
+  <text x="74" y="612" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">Abierto desde el inicio</text>
+  <text x="74" y="636" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">5 niveles x 5 = 25 señas (Mamá..Suegro)</text>
+  <polyline points="503,610 563,610" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_1d4ed8)"/>
+  <rect x="509.0" y="582" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="533" y="595.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">5/5</text>
+  <rect x="563" y="562" width="445" height="96" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="579" y="588" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="start">2. tiempo — Planeta Tiempo</text>
+  <text x="579" y="612" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">Requiere 5/5 en Hogar</text>
+  <text x="579" y="636" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">5 niveles x 5 = 25 señas (Hoy..Puntualidad)</text>
+  <polyline points="1008,610 1068,610" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr_0f766e)"/>
+  <rect x="1014.0" y="582" width="48" height="20" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.9"/>
+  <text x="1038" y="595.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="700" fill="#0F766E" text-anchor="middle">5/5</text>
+  <rect x="1068" y="562" width="445" height="96" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="1084" y="588" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="13" font-weight="700" fill="#16A34A" text-anchor="start">3. emocion — Planeta Emoción</text>
+  <text x="1084" y="612" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">Requiere 5/5 en Tiempo</text>
+  <text x="1084" y="636" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">5 niveles x 5 = 25 señas (Bien..Gratitud)</text>
+  <rect x="58" y="678" width="920" height="214" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="74" y="704" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">9 INSIGNIAS EVALUADAS EN SERVIDOR (evaluateAndPersistBadges)</text>
+  <rect x="74" y="724" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="84" y="740" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">primer_contacto</text>
+  <text x="84" y="758" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">1 nivel completado</text>
+  <rect x="74" y="776" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="84" y="792" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">en_orbita</text>
+  <text x="84" y="810" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">3 niveles en un planeta</text>
+  <rect x="74" y="828" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="84" y="844" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">estrella_gemela</text>
+  <text x="84" y="862" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">1 planeta completo</text>
+  <rect x="374" y="724" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="384" y="740" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">astronauta_veterano</text>
+  <text x="384" y="758" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">2 planetas completos</text>
+  <rect x="374" y="776" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="384" y="792" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">explorador_cosmico</text>
+  <text x="384" y="810" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">3 planetas (75 palabras)</text>
+  <rect x="374" y="828" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="384" y="844" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">alienigena_experto</text>
+  <text x="384" y="862" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">5 aciertos LSC en Repaso</text>
+  <rect x="674" y="724" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="684" y="740" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">territorio_lunar</text>
+  <text x="684" y="758" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">5 aciertos Español en Repaso</text>
+  <rect x="674" y="776" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="684" y="792" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">ojo_de_cometa</text>
+  <text x="684" y="810" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">3 niveles seguidos sin pistas</text>
+  <rect x="674" y="828" width="282" height="42" rx="4" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="684" y="844" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="start">despegue</text>
+  <text x="684" y="862" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">3 correcciones en 1 nivel</text>
+  <rect x="1000" y="678" width="520" height="214" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="1018" y="704" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">RACHAS, ALFABETO Y RECOMPENSAS</text>
+  <text x="1018" y="738" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">• Racha diaria (streakDays): días UTC consecutivos hasta hoy/ayer.</text>
+  <text x="1018" y="768" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">• Avatares por nivel (1..15): AVATAR_REWARDS_BY_LEVEL desbloquea</text>
+  <text x="1018" y="798" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">  3-4 ítems por nivel (peinado, ojos, boca, ropa, accesorios).</text>
+  <text x="1018" y="828" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">• Alfabeto español: 27 letras (A-Z + Ñ) + 5 vocales con tilde (Á..Ú).</text>
+  <text x="1018" y="858" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10.8" font-weight="400" fill="#374151" text-anchor="start">• Matching en deletreo: sensible a tildes y Ñ (Á ≠ A, Ñ ≠ N).</text>
+  <text x="1540" y="946" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" fill="#6B7280" text-anchor="end">PE-DOC-08 · Fuentes: apps/mobile/lib/core/router/app_router.dart, word_catalog.dart, apps/api/src/lib/progress.ts</text>
+</svg>

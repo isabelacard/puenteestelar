@@ -15,9 +15,6 @@ build/
 apps/mobile/build/
 *.g.dart
 
-# Local notes/ADRs (stored in SpaceW)
-docs/
-
 # IDEs, AI & OS
 .claude/
 .idea/

@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1000" viewBox="0 0 1660 1000" style="background:#FFFFFF">
+  <defs>
+  <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#E2E8F0"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1660" height="1000" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1660" height="1000" fill="url(#dotgrid)"/>
+  <text x="40" y="42" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="22" font-weight="700" fill="#111827">Modelo Relacional (Cloudflare D1 + DO SQLite) y Mapa de API</text>
+  <text x="40" y="66" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="12.5" fill="#6B7280">Esquema Drizzle ORM (4 migraciones), relaciones Crow&#x27;s Foot, endpoints Hono y controles criptográficos</text>
+  <rect x="1482" y="22" width="138" height="26" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1551" y="39" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11.5" font-weight="700" fill="#374151" text-anchor="middle">PE-DOC-07</text>
+  <line x1="40" y1="84" x2="1620" y2="84" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="40" y="114" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#6B7280" text-anchor="start">01 / ESQUEMA DE DATOS (CLOUDFLARE D1 + REALTIMEROOM)</text>
+  <text x="950" y="114" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#6B7280" text-anchor="start">02 / ENDPOINTS HTTP / WS Y SEGURIDAD</text>
+  <rect x="40" y="132" width="360" height="238" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="40" y="132" width="360" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="40" y="132" width="5" height="30" rx="2" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0"/>
+  <text x="54" y="152" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="start">users</text>
+  <rect x="50" y="168" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#B45309" stroke-width="0.9"/>
+  <text x="67" y="180" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="middle">PK</text>
+  <text x="92" y="180" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">id</text>
+  <text x="388" y="180" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT (UUID)</text>
+  <rect x="50" y="190" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width="0.9"/>
+  <text x="67" y="202" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#0F766E" text-anchor="middle">UK</text>
+  <text x="92" y="202" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">email</text>
+  <text x="388" y="202" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT NOT NULL</text>
+  <text x="92" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">display_name / phone</text>
+  <text x="388" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT</text>
+  <text x="92" y="246" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">password_hash</text>
+  <text x="388" y="246" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">PBKDF2-SHA256</text>
+  <text x="92" y="268" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">email_verified / _at</text>
+  <text x="388" y="268" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INT / TS</text>
+  <text x="92" y="290" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">onboarding_completed</text>
+  <text x="388" y="290" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INT (bool)</text>
+  <text x="92" y="312" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">caregiver_name / _config</text>
+  <text x="388" y="312" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT / JSON</text>
+  <text x="92" y="334" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">child_name / _config</text>
+  <text x="388" y="334" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT / JSON</text>
+  <text x="92" y="356" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">created_at / updated_at</text>
+  <text x="388" y="356" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TIMESTAMP</text>
+  <rect x="480" y="132" width="415" height="150" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="480" y="132" width="415" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="480" y="132" width="5" height="30" rx="2" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="494" y="152" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="start">email_otps  [idx_email_otps_lookup]</text>
+  <rect x="490" y="168" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#B45309" stroke-width="0.9"/>
+  <text x="507" y="180" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="middle">PK</text>
+  <text x="532" y="180" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">id</text>
+  <text x="883" y="180" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT</text>
+  <rect x="490" y="190" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="507" y="202" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+  <text x="532" y="202" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">user_id -&gt; users.id</text>
+  <text x="883" y="202" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">CASCADE</text>
+  <text x="532" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">email / purpose</text>
+  <text x="883" y="224" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">verify | reset</text>
+  <text x="532" y="246" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">code_hash</text>
+  <text x="883" y="246" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">SHA-256</text>
+  <text x="532" y="268" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">attempts / expires_at / consumed_at</text>
+  <text x="883" y="268" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INT / TS</text>
+  <rect x="480" y="326" width="415" height="128" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="480" y="326" width="415" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="480" y="326" width="5" height="30" rx="2" fill="#DC2626" stroke="#DC2626" stroke-width="0"/>
+  <text x="494" y="346" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="start">password_resets</text>
+  <rect x="490" y="362" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#B45309" stroke-width="0.9"/>
+  <text x="507" y="374" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="middle">PK</text>
+  <text x="532" y="374" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">id</text>
+  <text x="883" y="374" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT</text>
+  <rect x="490" y="384" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="507" y="396" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+  <text x="532" y="396" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">user_id -&gt; users.id</text>
+  <text x="883" y="396" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">CASCADE</text>
+  <text x="532" y="418" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">token_hash</text>
+  <text x="883" y="418" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">SHA-256</text>
+  <text x="532" y="440" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">expires_at / used_at / created_at</text>
+  <text x="883" y="440" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TIMESTAMP</text>
+  <rect x="480" y="492" width="415" height="128" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="480" y="492" width="415" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="480" y="492" width="5" height="30" rx="2" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="494" y="512" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="start">invitations  [idx_invitations_inviter_date]</text>
+  <rect x="490" y="528" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#B45309" stroke-width="0.9"/>
+  <text x="507" y="540" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="middle">PK</text>
+  <text x="532" y="540" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">id</text>
+  <text x="883" y="540" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT</text>
+  <rect x="490" y="550" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="507" y="562" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+  <text x="532" y="562" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">inviter_user_id -&gt; users.id</text>
+  <text x="883" y="562" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">CASCADE</text>
+  <text x="532" y="584" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">recipient_email / recipient_name</text>
+  <text x="883" y="584" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT</text>
+  <text x="532" y="606" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">personal_message / sent_at</text>
+  <text x="883" y="606" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT / TS</text>
+  <rect x="40" y="430" width="360" height="194" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="40" y="430" width="360" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="40" y="430" width="5" height="30" rx="2" fill="#16A34A" stroke="#16A34A" stroke-width="0"/>
+  <text x="54" y="450" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="start">user_progress</text>
+  <rect x="50" y="466" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="0.9"/>
+  <text x="67" y="478" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#1D4ED8" text-anchor="middle">PK/FK</text>
+  <text x="92" y="478" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">user_id -&gt; users.id</text>
+  <text x="388" y="478" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">CASCADE</text>
+  <text x="92" y="500" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">completed_levels_json</text>
+  <text x="388" y="500" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">JSON</text>
+  <text x="92" y="522" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">activity_dates_json</text>
+  <text x="388" y="522" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">JSON (UTC)</text>
+  <text x="92" y="544" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">review_lsc / spanish_correct</text>
+  <text x="388" y="544" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INT</text>
+  <text x="92" y="566" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">consecutive / max_no_hints</text>
+  <text x="388" y="566" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INT</text>
+  <text x="92" y="588" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">max_word_corrections_in_level</text>
+  <text x="388" y="588" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INT</text>
+  <text x="92" y="610" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">unlocked_badges_json / updated_at</text>
+  <text x="388" y="610" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">JSON / TS</text>
+  <rect x="40" y="695" width="855" height="84" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="40" y="695" width="855" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="40" y="695" width="5" height="30" rx="2" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="54" y="715" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="start">RealtimeRoom SQLite: room_messages  (aislado por :room)</text>
+  <rect x="50" y="731" width="34" height="16" rx="3" fill="#F8FAFC" stroke="#B45309" stroke-width="0.9"/>
+  <text x="67" y="743" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="700" fill="#B45309" text-anchor="middle">PK</text>
+  <text x="92" y="743" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">id</text>
+  <text x="883" y="743" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">INTEGER AUTOINCREMENT</text>
+  <text x="92" y="765" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.8" font-weight="400" fill="#111827" text-anchor="start">sender / content / created_at</text>
+  <text x="883" y="765" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="end">TEXT (solo chat; esp32_cmd y evt son relay sin SQLite)</text>
+  <polyline points="400,175 440.0,175 440.0,185 480,185" fill="none" stroke="#B45309" stroke-width="1.5"/>
+  <line x1="408" y1="168" x2="408" y2="182" stroke="#B45309" stroke-width="1.5"/>
+  <line x1="470" y1="185" x2="480" y2="178" stroke="#B45309" stroke-width="1.5"/>
+  <line x1="470" y1="185" x2="480" y2="192" stroke="#B45309" stroke-width="1.5"/>
+  <circle cx="467" cy="185" r="3.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <polyline points="400,235 440.0,235 440.0,380 480,380" fill="none" stroke="#DC2626" stroke-width="1.5"/>
+  <line x1="408" y1="228" x2="408" y2="242" stroke="#DC2626" stroke-width="1.5"/>
+  <line x1="470" y1="380" x2="480" y2="373" stroke="#DC2626" stroke-width="1.5"/>
+  <line x1="470" y1="380" x2="480" y2="387" stroke="#DC2626" stroke-width="1.5"/>
+  <circle cx="467" cy="380" r="3.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3"/>
+  <polyline points="400,285 440.0,285 440.0,545 480,545" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="408" y1="278" x2="408" y2="292" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="470" y1="545" x2="480" y2="538" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="470" y1="545" x2="480" y2="552" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="467" cy="545" r="3.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
+  <line x1="220" y1="370" x2="220" y2="430" stroke="#16A34A" stroke-width="1.6"/>
+  <line x1="213" y1="380" x2="227" y2="380" stroke="#16A34A" stroke-width="1.5"/>
+  <line x1="213" y1="420" x2="227" y2="420" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="234" y="404" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="700" fill="#16A34A" text-anchor="start">1:1</text>
+  <rect x="945" y="132" width="675" height="576" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="958" y="146" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.0"/>
+  <text x="982" y="159" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GET</text>
+  <text x="1016" y="159" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/health</text>
+  <text x="1300" y="159" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="159" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">SELECT 1 en D1 (200/503)</text>
+  <line x1="955" y1="172" x2="1610" y2="172" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="179" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="192" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="192" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/register</text>
+  <text x="1300" y="192" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="192" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Crea user + user_progress + OTP verify</text>
+  <line x1="955" y1="205" x2="1610" y2="205" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="212" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="225" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="225" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/verify-email</text>
+  <text x="1300" y="225" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="225" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Valida OTP 6d + welcome email + JWT</text>
+  <line x1="955" y1="238" x2="1610" y2="238" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="245" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="258" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="258" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/resend-verification</text>
+  <text x="1300" y="258" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="258" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Reenvía OTP (cooldown 60s, max 10/d)</text>
+  <line x1="955" y1="271" x2="1610" y2="271" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="278" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="291" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="291" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/login</text>
+  <text x="1300" y="291" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="291" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Verifica PBKDF2 + emailVerified -&gt; JWT</text>
+  <line x1="955" y1="304" x2="1610" y2="304" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="311" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.0"/>
+  <text x="982" y="324" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GET</text>
+  <text x="1016" y="324" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/me</text>
+  <text x="1300" y="324" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="start">[JWT]</text>
+  <text x="1355" y="324" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Perfil + configs avatar cuidador/niño</text>
+  <line x1="955" y1="337" x2="1610" y2="337" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="344" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#B45309" stroke-width="1.0"/>
+  <text x="982" y="357" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">PATCH</text>
+  <text x="1016" y="357" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/profile</text>
+  <text x="1300" y="357" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="start">[JWT]</text>
+  <text x="1355" y="357" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Actualiza perfil, clave y avatares</text>
+  <line x1="955" y1="370" x2="1610" y2="370" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="377" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="390" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="390" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/forgot-password</text>
+  <text x="1300" y="390" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="390" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Emite OTP password_reset (TTL 15m)</text>
+  <line x1="955" y1="403" x2="1610" y2="403" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="410" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="423" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="423" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/verify-reset-otp</text>
+  <text x="1300" y="423" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="423" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Emite resetToken SHA-256 (TTL 10m)</text>
+  <line x1="955" y1="436" x2="1610" y2="436" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="443" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="456" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="456" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/auth/reset-password</text>
+  <text x="1300" y="456" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Public]</text>
+  <text x="1355" y="456" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Actualiza clave y consume resetToken</text>
+  <line x1="955" y1="469" x2="1610" y2="469" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="476" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.0"/>
+  <text x="982" y="489" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GET</text>
+  <text x="1016" y="489" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/progress</text>
+  <text x="1300" y="489" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="start">[JWT]</text>
+  <text x="1355" y="489" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Planetas, racha UTC, stats y 9 insignias</text>
+  <line x1="955" y1="502" x2="1610" y2="502" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="509" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="522" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="522" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/progress/level-complete</text>
+  <text x="1300" y="522" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="start">[JWT]</text>
+  <text x="1355" y="522" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Valida orden, evalúa insignias/avatares</text>
+  <line x1="955" y1="535" x2="1610" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="542" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="555" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="555" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/progress/review-session</text>
+  <text x="1300" y="555" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="start">[JWT]</text>
+  <text x="1355" y="555" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Registra aciertos LSC/Español (nivel&gt;=1)</text>
+  <line x1="955" y1="568" x2="1610" y2="568" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="575" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.0"/>
+  <text x="982" y="588" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">POST</text>
+  <text x="1016" y="588" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/invitations</text>
+  <text x="1300" y="588" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8" text-anchor="start">[JWT]</text>
+  <text x="1355" y="588" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Correo Brevo (5/24h, 1h/destinatario)</text>
+  <line x1="955" y1="601" x2="1610" y2="601" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="608" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.0"/>
+  <text x="982" y="621" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GET</text>
+  <text x="1016" y="621" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/api/dev/email-preview/:tpl</text>
+  <text x="1300" y="621" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#6B7280" text-anchor="start">[Local]</text>
+  <text x="1355" y="621" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Preview HTML verify/reset/welcome/invite</text>
+  <line x1="955" y1="634" x2="1610" y2="634" stroke="#F1F5F9" stroke-width="1"/>
+  <rect x="958" y="641" width="48" height="18" rx="3" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.0"/>
+  <text x="982" y="654" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle">GET</text>
+  <text x="1016" y="654" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">/ws/:room</text>
+  <text x="1300" y="654" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#16A34A" text-anchor="start">[WS]</text>
+  <text x="1355" y="654" font-family="'Segoe UI', 'Bahnschrift', Arial, sans-serif" font-size="10" font-weight="400" fill="#374151" text-anchor="start">Upgrade 101 -&gt; RealtimeRoom Durable Object</text>
+  <rect x="945" y="725" width="675" height="130" rx="6" fill="#F8FAFC" stroke="#111827" stroke-width="1.2"/>
+  <text x="963" y="750" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#111827" text-anchor="start">CONTROLES CRIPTOGRÁFICOS Y RATE LIMIT</text>
+  <text x="963" y="774" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">• Passwords: PBKDF2-SHA256 (100,000 iter, salt 16B, 256b) + constantTimeEqual().</text>
+  <text x="963" y="794" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">• Sesión: JWT HS256 (exp 7 días) vía middleware requireAuth -&gt; c.set(&#x27;userId&#x27;).</text>
+  <text x="963" y="814" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">• OTP: 6 dígitos sin sesgo (rejection sampling), SHA-256(purpose:email:code:secret).</text>
+  <text x="963" y="834" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.3" font-weight="400" fill="#374151" text-anchor="start">• Límites OTP: TTL 10m (verify) / 15m (reset) · cooldown 60s · max 5 intentos · 10/24h.</text>
+  <text x="1620" y="986" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" fill="#6B7280" text-anchor="end">PE-DOC-07 · Fuentes: apps/api/src/db/schema.ts, auth.ts, progress.ts, invitations.ts, crypto.ts, otp.ts</text>
+</svg>

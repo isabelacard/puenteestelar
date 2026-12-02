@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1080" viewBox="0 0 1680 1080" style="background:#FFFFFF">
+  <defs>
+  
+  </defs>
+  <rect x="0" y="0" width="1680" height="1080" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="1632" height="1032" fill="none" stroke="#111827" stroke-width="1.8"/>
+  <rect x="42" y="42" width="1596" height="996" fill="none" stroke="#111827" stroke-width="1.0"/>
+  <text x="175.0" y="37" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">1</text>
+  <text x="175.0" y="1051" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">1</text>
+  <text x="441.0" y="37" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">2</text>
+  <text x="441.0" y="1051" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">2</text>
+  <line x1="308.0" y1="24" x2="308.0" y2="42" stroke="#111827" stroke-width="1"/>
+  <line x1="308.0" y1="1038" x2="308.0" y2="1056" stroke="#111827" stroke-width="1"/>
+  <text x="707.0" y="37" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">3</text>
+  <text x="707.0" y="1051" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">3</text>
+  <line x1="574.0" y1="24" x2="574.0" y2="42" stroke="#111827" stroke-width="1"/>
+  <line x1="574.0" y1="1038" x2="574.0" y2="1056" stroke="#111827" stroke-width="1"/>
+  <text x="973.0" y="37" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">4</text>
+  <text x="973.0" y="1051" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">4</text>
+  <line x1="840.0" y1="24" x2="840.0" y2="42" stroke="#111827" stroke-width="1"/>
+  <line x1="840.0" y1="1038" x2="840.0" y2="1056" stroke="#111827" stroke-width="1"/>
+  <text x="1239.0" y="37" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">5</text>
+  <text x="1239.0" y="1051" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">5</text>
+  <line x1="1106.0" y1="24" x2="1106.0" y2="42" stroke="#111827" stroke-width="1"/>
+  <line x1="1106.0" y1="1038" x2="1106.0" y2="1056" stroke="#111827" stroke-width="1"/>
+  <text x="1505.0" y="37" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">6</text>
+  <text x="1505.0" y="1051" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">6</text>
+  <line x1="1372.0" y1="24" x2="1372.0" y2="42" stroke="#111827" stroke-width="1"/>
+  <line x1="1372.0" y1="1038" x2="1372.0" y2="1056" stroke="#111827" stroke-width="1"/>
+  <text x="33" y="169.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">A</text>
+  <text x="1647" y="169.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">A</text>
+  <text x="33" y="418.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">B</text>
+  <text x="1647" y="418.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">B</text>
+  <line x1="24" y1="291.0" x2="42" y2="291.0" stroke="#111827" stroke-width="1"/>
+  <line x1="1638" y1="291.0" x2="1656" y2="291.0" stroke="#111827" stroke-width="1"/>
+  <text x="33" y="667.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">C</text>
+  <text x="1647" y="667.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">C</text>
+  <line x1="24" y1="540.0" x2="42" y2="540.0" stroke="#111827" stroke-width="1"/>
+  <line x1="1638" y1="540.0" x2="1656" y2="540.0" stroke="#111827" stroke-width="1"/>
+  <text x="33" y="916.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">D</text>
+  <text x="1647" y="916.5" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#374151" text-anchor="middle">D</text>
+  <line x1="24" y1="789.0" x2="42" y2="789.0" stroke="#111827" stroke-width="1"/>
+  <line x1="1638" y1="789.0" x2="1656" y2="789.0" stroke="#111827" stroke-width="1"/>
+  <rect x="710" y="95" width="260" height="760" fill="#FFFDF5" stroke="#881337" stroke-width="2.2"/>
+  <text x="720" y="85" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="13" font-weight="700" fill="#881337" text-anchor="start">U1</text>
+  <text x="960" y="85" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="end">ESP32-DEVKIT-V1 (3.3V)</text>
+  <rect x="765" y="115" width="150" height="58" fill="#F3F4F6" stroke="#374151" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="840.0" y="142" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="700" fill="#374151" text-anchor="middle">ANTENA WiFi 2.4GHz</text>
+  <text x="840.0" y="159" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">ESP-WROOM-32</text>
+  <rect x="765" y="777" width="150" height="58" fill="#F3F4F6" stroke="#374151" stroke-width="1.2"/>
+  <text x="840.0" y="805" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#111827" text-anchor="middle">USB 5V -&gt; Regulador 3.3V</text>
+  <text x="840.0" y="822" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9" font-weight="400" fill="#6B7280" text-anchor="middle">UART 115200 | NVS Flash</text>
+  <rect x="150" y="88" width="500" height="275" fill="none" stroke="#2563EB" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="158" y="104" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="start">BANCO SEL1 — 4x LED AZUL (Mazo Dactilológico / Cuidador)</text>
+  <rect x="150" y="382" width="500" height="275" fill="none" stroke="#0284C7" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="158" y="398" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#0284C7" text-anchor="start">BANCO SEL2 — 4x LED AZUL (Mazo Abecedario / Niño)</text>
+  <rect x="150" y="676" width="500" height="178" fill="none" stroke="#374151" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="158" y="692" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#374151" text-anchor="start">ENTRADAS DIGITALES — INPUT_PULLUP (Active LOW, 45ms)</text>
+  <rect x="1030" y="88" width="500" height="275" fill="none" stroke="#16A34A" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="1038" y="104" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="start">BANCO OK_PINS — 4x LED VERDE (Veredicto BIEN)</text>
+  <rect x="1030" y="382" width="500" height="275" fill="none" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="1038" y="398" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="start">BANCO NO_PINS — 4x LED ROJO (Veredicto MAL / Reset)</text>
+  <polyline points="112,142 112,812" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="112" y1="812" x2="112" y2="822" stroke="#15803D" stroke-width="1.8"/>
+  <line x1="100" y1="822" x2="124" y2="822" stroke="#111827" stroke-width="2.0"/>
+  <line x1="104" y1="827" x2="120" y2="827" stroke="#111827" stroke-width="1.8"/>
+  <line x1="108" y1="832" x2="116" y2="832" stroke="#111827" stroke-width="1.6"/>
+  <text x="112" y="845" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">GND</text>
+  <text x="722" y="146" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 25</text>
+  <circle cx="710" cy="142" r="3.2" fill="#881337"/>
+  <polyline points="710,142 455,142" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="135" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="131" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R1</text>
+  <text x="429" y="160" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,142 300,142" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,133 300,151 280,142" fill="#2563EB" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="132" x2="280" y2="152" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="131" x2="282" y2="122" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="295" y1="131" x2="289" y2="122" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="290" y="119" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D1 (SEL1[0])</text>
+  <polyline points="280,142 112,142" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="142" r="3.2" fill="#15803D"/>
+  <text x="722" y="208" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 13</text>
+  <circle cx="710" cy="204" r="3.2" fill="#881337"/>
+  <polyline points="710,204 455,204" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="197" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="193" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R2</text>
+  <text x="429" y="222" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,204 300,204" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,195 300,213 280,204" fill="#2563EB" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="194" x2="280" y2="214" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="193" x2="282" y2="184" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="295" y1="193" x2="289" y2="184" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="290" y="181" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D2 (SEL1[1])</text>
+  <polyline points="280,204 112,204" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="204" r="3.2" fill="#15803D"/>
+  <text x="722" y="270" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 4</text>
+  <circle cx="710" cy="266" r="3.2" fill="#881337"/>
+  <polyline points="710,266 455,266" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="259" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="255" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R3</text>
+  <text x="429" y="284" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,266 300,266" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,257 300,275 280,266" fill="#2563EB" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="256" x2="280" y2="276" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="255" x2="282" y2="246" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="295" y1="255" x2="289" y2="246" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="290" y="243" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D3 (SEL1[2])</text>
+  <polyline points="280,266 112,266" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="266" r="3.2" fill="#15803D"/>
+  <text x="722" y="332" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 5*</text>
+  <circle cx="710" cy="328" r="3.2" fill="#881337"/>
+  <polyline points="710,328 455,328" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="321" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="317" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R4</text>
+  <text x="429" y="346" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,328 300,328" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,319 300,337 280,328" fill="#2563EB" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="318" x2="280" y2="338" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="317" x2="282" y2="308" stroke="#2563EB" stroke-width="1.4"/>
+  <line x1="295" y1="317" x2="289" y2="308" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="290" y="305" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D4 (SEL1[3]*)</text>
+  <polyline points="280,328 112,328" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="328" r="3.2" fill="#15803D"/>
+  <text x="722" y="440" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 26</text>
+  <circle cx="710" cy="436" r="3.2" fill="#881337"/>
+  <polyline points="710,436 455,436" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="429" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="425" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R5</text>
+  <text x="429" y="454" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,436 300,436" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,427 300,445 280,436" fill="#0284C7" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="426" x2="280" y2="446" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="425" x2="282" y2="416" stroke="#0284C7" stroke-width="1.4"/>
+  <line x1="295" y1="425" x2="289" y2="416" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="290" y="413" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D5 (SEL2[0])</text>
+  <polyline points="280,436 112,436" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="436" r="3.2" fill="#15803D"/>
+  <text x="722" y="502" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 23</text>
+  <circle cx="710" cy="498" r="3.2" fill="#881337"/>
+  <polyline points="710,498 455,498" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="491" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="487" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R6</text>
+  <text x="429" y="516" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,498 300,498" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,489 300,507 280,498" fill="#0284C7" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="488" x2="280" y2="508" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="487" x2="282" y2="478" stroke="#0284C7" stroke-width="1.4"/>
+  <line x1="295" y1="487" x2="289" y2="478" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="290" y="475" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D6 (SEL2[1])</text>
+  <polyline points="280,498 112,498" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="498" r="3.2" fill="#15803D"/>
+  <text x="722" y="564" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 2*</text>
+  <circle cx="710" cy="560" r="3.2" fill="#881337"/>
+  <polyline points="710,560 455,560" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="553" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="549" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R7</text>
+  <text x="429" y="578" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,560 300,560" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,551 300,569 280,560" fill="#0284C7" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="550" x2="280" y2="570" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="549" x2="282" y2="540" stroke="#0284C7" stroke-width="1.4"/>
+  <line x1="295" y1="549" x2="289" y2="540" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="290" y="537" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D7 (SEL2[2]*)</text>
+  <polyline points="280,560 112,560" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="560" r="3.2" fill="#15803D"/>
+  <text x="722" y="626" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 15*</text>
+  <circle cx="710" cy="622" r="3.2" fill="#881337"/>
+  <polyline points="710,622 455,622" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="403" y="615" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="429" y="611" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R8</text>
+  <text x="429" y="640" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="403,622 300,622" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="300,613 300,631 280,622" fill="#0284C7" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="280" y1="612" x2="280" y2="632" stroke="#881337" stroke-width="2.0"/>
+  <line x1="288" y1="611" x2="282" y2="602" stroke="#0284C7" stroke-width="1.4"/>
+  <line x1="295" y1="611" x2="289" y2="602" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="290" y="599" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D8 (SEL2[3]*)</text>
+  <polyline points="280,622 112,622" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="622" r="3.2" fill="#15803D"/>
+  <text x="722" y="738" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 32</text>
+  <circle cx="710" cy="734" r="3.2" fill="#881337"/>
+  <polyline points="710,734 380,734" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="380" cy="734" r="3.5" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <circle cx="315" cy="734" r="3.5" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <line x1="317" y1="731" x2="376" y2="717" stroke="#881337" stroke-width="2.0"/>
+  <text x="347" y="712" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#16A34A" text-anchor="middle">SW1: BTN_OK (Verde)</text>
+  <polyline points="311,734 112,734" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="734" r="3.2" fill="#15803D"/>
+  <text x="722" y="808" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="start">GPIO 33</text>
+  <circle cx="710" cy="804" r="3.2" fill="#881337"/>
+  <polyline points="710,804 380,804" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="380" cy="804" r="3.5" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <circle cx="315" cy="804" r="3.5" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <line x1="317" y1="801" x2="376" y2="787" stroke="#881337" stroke-width="2.0"/>
+  <text x="347" y="782" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">SW2: BTN_NO (Rojo)</text>
+  <polyline points="311,804 112,804" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="112" cy="804" r="3.2" fill="#15803D"/>
+  <polyline points="1568,142 1568,646" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="1568" y1="646" x2="1568" y2="656" stroke="#15803D" stroke-width="1.8"/>
+  <line x1="1556" y1="656" x2="1580" y2="656" stroke="#111827" stroke-width="2.0"/>
+  <line x1="1560" y1="661" x2="1576" y2="661" stroke="#111827" stroke-width="1.8"/>
+  <line x1="1564" y1="666" x2="1572" y2="666" stroke="#111827" stroke-width="1.6"/>
+  <text x="1568" y="679" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">GND</text>
+  <text x="958" y="146" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 27</text>
+  <circle cx="970" cy="142" r="3.2" fill="#881337"/>
+  <polyline points="970,142 1225,142" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="135" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="131" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R9</text>
+  <text x="1251" y="160" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,142 1380,142" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,133 1380,151 1400,142" fill="#16A34A" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="132" x2="1400" y2="152" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="131" x2="1382" y2="122" stroke="#16A34A" stroke-width="1.4"/>
+  <line x1="1395" y1="131" x2="1389" y2="122" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="1390" y="119" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D9 (OK[0])</text>
+  <polyline points="1400,142 1568,142" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="142" r="3.2" fill="#15803D"/>
+  <text x="958" y="208" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 22</text>
+  <circle cx="970" cy="204" r="3.2" fill="#881337"/>
+  <polyline points="970,204 1225,204" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="197" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="193" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R10</text>
+  <text x="1251" y="222" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,204 1380,204" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,195 1380,213 1400,204" fill="#16A34A" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="194" x2="1400" y2="214" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="193" x2="1382" y2="184" stroke="#16A34A" stroke-width="1.4"/>
+  <line x1="1395" y1="193" x2="1389" y2="184" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="1390" y="181" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D10 (OK[1])</text>
+  <polyline points="1400,204 1568,204" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="204" r="3.2" fill="#15803D"/>
+  <text x="958" y="270" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 21</text>
+  <circle cx="970" cy="266" r="3.2" fill="#881337"/>
+  <polyline points="970,266 1225,266" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="259" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="255" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R11</text>
+  <text x="1251" y="284" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,266 1380,266" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,257 1380,275 1400,266" fill="#16A34A" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="256" x2="1400" y2="276" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="255" x2="1382" y2="246" stroke="#16A34A" stroke-width="1.4"/>
+  <line x1="1395" y1="255" x2="1389" y2="246" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="1390" y="243" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D11 (OK[2])</text>
+  <polyline points="1400,266 1568,266" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="266" r="3.2" fill="#15803D"/>
+  <text x="958" y="332" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 19</text>
+  <circle cx="970" cy="328" r="3.2" fill="#881337"/>
+  <polyline points="970,328 1225,328" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="321" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="317" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R12</text>
+  <text x="1251" y="346" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,328 1380,328" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,319 1380,337 1400,328" fill="#16A34A" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="318" x2="1400" y2="338" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="317" x2="1382" y2="308" stroke="#16A34A" stroke-width="1.4"/>
+  <line x1="1395" y1="317" x2="1389" y2="308" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="1390" y="305" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D12 (OK[3])</text>
+  <polyline points="1400,328 1568,328" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="328" r="3.2" fill="#15803D"/>
+  <text x="958" y="440" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 14</text>
+  <circle cx="970" cy="436" r="3.2" fill="#881337"/>
+  <polyline points="970,436 1225,436" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="429" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="425" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R13</text>
+  <text x="1251" y="454" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,436 1380,436" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,427 1380,445 1400,436" fill="#DC2626" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="426" x2="1400" y2="446" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="425" x2="1382" y2="416" stroke="#DC2626" stroke-width="1.4"/>
+  <line x1="1395" y1="425" x2="1389" y2="416" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1390" y="413" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D13 (NO[0])</text>
+  <polyline points="1400,436 1568,436" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="436" r="3.2" fill="#15803D"/>
+  <text x="958" y="502" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 18</text>
+  <circle cx="970" cy="498" r="3.2" fill="#881337"/>
+  <polyline points="970,498 1225,498" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="491" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="487" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R14</text>
+  <text x="1251" y="516" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,498 1380,498" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,489 1380,507 1400,498" fill="#DC2626" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="488" x2="1400" y2="508" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="487" x2="1382" y2="478" stroke="#DC2626" stroke-width="1.4"/>
+  <line x1="1395" y1="487" x2="1389" y2="478" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1390" y="475" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D14 (NO[1])</text>
+  <polyline points="1400,498 1568,498" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="498" r="3.2" fill="#15803D"/>
+  <text x="958" y="564" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 17</text>
+  <circle cx="970" cy="560" r="3.2" fill="#881337"/>
+  <polyline points="970,560 1225,560" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="553" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="549" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R15</text>
+  <text x="1251" y="578" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,560 1380,560" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,551 1380,569 1400,560" fill="#DC2626" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="550" x2="1400" y2="570" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="549" x2="1382" y2="540" stroke="#DC2626" stroke-width="1.4"/>
+  <line x1="1395" y1="549" x2="1389" y2="540" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1390" y="537" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D15 (NO[2])</text>
+  <polyline points="1400,560 1568,560" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="560" r="3.2" fill="#15803D"/>
+  <text x="958" y="626" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="end">GPIO 16</text>
+  <circle cx="970" cy="622" r="3.2" fill="#881337"/>
+  <polyline points="970,622 1225,622" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="1225" y="615" width="52" height="14" fill="#FFFDF5" stroke="#881337" stroke-width="1.6"/>
+  <text x="1251" y="611" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.5" font-weight="700" fill="#881337" text-anchor="middle">R16</text>
+  <text x="1251" y="640" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="8.8" font-weight="400" fill="#374151" text-anchor="middle">220-330Ω</text>
+  <polyline points="1277,622 1380,622" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1380,613 1380,631 1400,622" fill="#DC2626" fill-opacity="0.25" stroke="#881337" stroke-width="1.6"/>
+  <line x1="1400" y1="612" x2="1400" y2="632" stroke="#881337" stroke-width="2.0"/>
+  <line x1="1388" y1="611" x2="1382" y2="602" stroke="#DC2626" stroke-width="1.4"/>
+  <line x1="1395" y1="611" x2="1389" y2="602" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1390" y="599" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="9.2" font-weight="700" fill="#1E3A8A" text-anchor="middle">D16 (NO[3])</text>
+  <polyline points="1400,622 1568,622" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="1568" cy="622" r="3.2" fill="#15803D"/>
+  <rect x="90" y="876" width="780" height="146" rx="0" fill="#FFFDF5" stroke="#111827" stroke-width="1.1"/>
+  <text x="104" y="898" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="11" font-weight="700" fill="#111827" text-anchor="start">NOTAS ELÉCTRICAS Y LISTA DE MATERIALES (BOM)</text>
+  <text x="104" y="920" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="400" fill="#374151" text-anchor="start">1. Lógica GPIO: 3.3V. Con LED (Vf ≈ 2.0-3.0V) y R1..R16 = 220-330 Ω -&gt; I_LED ≈ 2-6 mA por canal.</text>
+  <text x="104" y="941" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="400" fill="#374151" text-anchor="start">2. Consumo pico (16 LEDs activos en E_BOOT): ~65-95 mA totales (seguro vía USB 5V -&gt; regulador 3.3V).</text>
+  <text x="104" y="962" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="400" fill="#374151" text-anchor="start">3. *Pines Strapping (GPIO 2, 5, 15): mantener R &gt;= 220 Ω a GND para no alterar la secuencia de boot.</text>
+  <text x="104" y="983" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="400" fill="#374151" text-anchor="start">4. SW1/SW2 (GPIO 32, 33): PULLUP interno en firmware (reposo HIGH; pulsado LOW); debounce 45 ms.</text>
+  <text x="104" y="1004" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.2" font-weight="400" fill="#374151" text-anchor="start">5. Temporización 100% no bloqueante por millis() (excepto 6 destellos finales al borrar WiFi).</text>
+  <rect x="1030" y="876" width="608" height="146" rx="0" fill="#FFFDF5" stroke="#111827" stroke-width="1.5"/>
+  <line x1="1030" y1="918" x2="1638" y2="918" stroke="#111827" stroke-width="1.1"/>
+  <line x1="1030" y1="962" x2="1638" y2="962" stroke="#111827" stroke-width="1.1"/>
+  <line x1="1390" y1="918" x2="1390" y2="1022" stroke="#111827" stroke-width="1.1"/>
+  <text x="1044" y="903" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="13" font-weight="700" fill="#111827" text-anchor="start">ESQUEMA ELÉCTRICO — CAJA PUENTE ESTELAR (ESP32)</text>
+  <text x="1044" y="944" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">PROYECTO: Puente Estelar (LSC / Español)</text>
+  <text x="1044" y="986" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#1E3A8A" text-anchor="start">FIRMWARE: firmware/caja-esp32/caja-esp32.ino</text>
+  <text x="1044" y="1008" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">DOCUMENTO: PE-DOC-03 · ESCALA: S/E</text>
+  <text x="1404" y="944" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">MCU: ESP32 DevKit v1</text>
+  <text x="1404" y="986" font-family="'Consolas', 'Ubuntu Mono', monospace" font-size="10.5" font-weight="700" fill="#111827" text-anchor="start">REV: 1.0  |  HOJA: 1 / 1</text>
+</svg>
