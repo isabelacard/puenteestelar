@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/word_catalog.dart';
@@ -113,7 +114,10 @@ class _FallbackWordIllustration extends StatelessWidget {
             right: 8,
             bottom: 8,
             child: GestureDetector(
-              onTap: onRevealHint,
+              onTap: () {
+                AppHaptics.buttonTap();
+                onRevealHint();
+              },
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(

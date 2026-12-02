@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../haptics/app_haptics.dart';
 import '../theme/app_colors.dart';
 
 enum PuenteIconButtonVariant { purple, pink }
@@ -40,7 +41,12 @@ class _PuenteIconButtonState extends State<PuenteIconButton> {
       onTapDown: (_) => setState(() => _pressed = true),
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
-      onTap: widget.onPressed,
+      onTap: widget.onPressed == null
+          ? null
+          : () {
+              AppHaptics.buttonTap();
+              widget.onPressed!();
+            },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 80),
         width: 46,

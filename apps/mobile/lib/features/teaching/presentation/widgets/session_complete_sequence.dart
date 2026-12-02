@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/alien_avatar.dart';
@@ -529,7 +530,12 @@ class _PinkCta extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = onTap != null;
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTap == null
+          ? null
+          : () {
+              AppHaptics.buttonTap();
+              onTap!();
+            },
       child: AnimatedOpacity(
         opacity: enabled ? 1 : 0.55,
         duration: const Duration(milliseconds: 160),

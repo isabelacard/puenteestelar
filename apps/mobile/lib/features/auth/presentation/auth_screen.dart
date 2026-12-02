@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/cosmic_background.dart';
@@ -243,7 +244,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         child: TextButton(
                           onPressed: auth.isLoading
                               ? null
-                              : () => context.push('/forgot-password'),
+                              : () {
+                                  AppHaptics.buttonTap();
+                                  context.push('/forgot-password');
+                                },
                           child: Text(
                             '¿Olvidaste tu contraseña?',
                             style: AppTypography.bodyBold(

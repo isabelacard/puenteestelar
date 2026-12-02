@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/puente_button.dart';
@@ -385,7 +386,12 @@ class _ControlPill extends StatelessWidget {
     final shadow = active ? AppColors.cyanDeepAccent : AppColors.inkNavy;
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTap == null
+          ? null
+          : () {
+              AppHaptics.buttonTap();
+              onTap!();
+            },
       child: Opacity(
         opacity: onTap == null ? 0.5 : 1.0,
         child: Container(

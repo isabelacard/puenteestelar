@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/avatar_preview_card.dart';
@@ -245,7 +246,12 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               const SizedBox(height: 14),
               Center(
                 child: TextButton.icon(
-                  onPressed: auth.isLoading ? null : _logout,
+                  onPressed: auth.isLoading
+                      ? null
+                      : () {
+                          AppHaptics.buttonTap();
+                          _logout();
+                        },
                   icon: const Icon(
                     Icons.logout_rounded,
                     color: AppColors.textLight,

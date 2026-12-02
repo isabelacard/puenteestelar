@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/puente_button.dart';
@@ -160,8 +161,12 @@ class _InviteFriendSheetState extends ConsumerState<_InviteFriendSheet> {
                         ),
                       ),
                       IconButton(
-                        onPressed:
-                            _isSending ? null : () => Navigator.of(context).pop(),
+                        onPressed: _isSending
+                            ? null
+                            : () {
+                                AppHaptics.buttonTap();
+                                Navigator.of(context).pop();
+                              },
                         icon: const Icon(
                           Icons.close_rounded,
                           color: AppColors.inkNavy,

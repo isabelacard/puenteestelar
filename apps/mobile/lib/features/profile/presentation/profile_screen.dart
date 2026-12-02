@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/alien_avatar.dart';
@@ -194,7 +195,10 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                     const SizedBox(width: 10),
                     ElevatedButton(
-                      onPressed: () => showInviteFriendSheet(context),
+                      onPressed: () {
+                        AppHaptics.buttonTap();
+                        showInviteFriendSheet(context);
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.brandPink,
                         foregroundColor: AppColors.surfaceWhite,
@@ -266,7 +270,10 @@ class ProfileScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 14),
                       TextButton(
-                        onPressed: () => context.go('/badges'),
+                        onPressed: () {
+                          AppHaptics.buttonTap();
+                          context.go('/badges');
+                        },
                         child: Text(
                           'Ver todas las insignias',
                           style: AppTypography.buttonLabel(

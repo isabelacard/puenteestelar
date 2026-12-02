@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/cosmic_background.dart';
@@ -388,7 +389,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                             child: TextButton(
                               onPressed: (auth.isLoading || _cooldown > 0)
                                   ? null
-                                  : () => _sendCode(isResend: true),
+                                  : () {
+                                      AppHaptics.buttonTap();
+                                      _sendCode(isResend: true);
+                                    },
                               child: Text(
                                 _cooldown > 0
                                     ? 'Reenviar código en ${_cooldown}s'
@@ -420,7 +424,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                           ),
                         ),
                         GestureDetector(
-                          onTap: _goBackToLogin,
+                          onTap: () {
+                            AppHaptics.buttonTap();
+                            _goBackToLogin();
+                          },
                           child: Text(
                             'Inicia sesión',
                             style: AppTypography.bodyBold(

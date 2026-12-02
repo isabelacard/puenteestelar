@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/alien_avatar.dart';
@@ -11,7 +12,7 @@ import '../../data/box_hardware_service.dart';
 /// - Top-left: Pause (||) + Close (X)
 /// - Top-right: Turn indicator pill (`Turno de {name}`)
 /// - Right edge: 5-word vertical progress lights (`Luces de progreso`)
-/// - Bottom-left: Discreet ESP32 hardware / simulator pill
+/// - Bottom-left: Compact ESP32 sync status dot & simulator trigger
 class TeachingHud extends StatelessWidget {
   const TeachingHud({
     super.key,
@@ -20,7 +21,7 @@ class TeachingHud extends StatelessWidget {
     required this.currentWordIndex,
     required this.totalWords,
     required this.hwStatus,
-    required this.lastCommandSent,
+    this.esp32Sync = Esp32SyncStatus.disconnected,
     required this.onPauseTap,
     required this.onCloseTap,
     required this.onSimulatorTap,
@@ -32,7 +33,7 @@ class TeachingHud extends StatelessWidget {
   final int currentWordIndex;
   final int totalWords;
   final BoxConnectionStatus hwStatus;
-  final String? lastCommandSent;
+  final Esp32SyncStatus esp32Sync;
   final VoidCallback onPauseTap;
   final VoidCallback onCloseTap;
   final VoidCallback onSimulatorTap;
@@ -94,13 +95,13 @@ class TeachingHud extends StatelessWidget {
               ),
             ),
 
-            // Bottom-left: Subtle ESP32 / Simulator trigger
+            // Bottom-left: Compact ESP32 sync dot & simulator trigger
             Positioned(
-              left: 20,
-              bottom: 12,
-              child: _HardwareStatusChip(
+              left: 14,
+              bottom: 6,
+              child: _HardwareStatusDot(
                 status: hwStatus,
-                lastCommand: lastCommandSent,
+                esp32Sync: esp32Sync,
                 onTap: onSimulatorTap,
               ),
             ),
@@ -294,63 +295,92 @@ class _ProgressDot extends StatelessWidget {
   }
 }
 
-class _HardwareStatusChip extends StatelessWidget {
-  const _HardwareStatusChip({
+class _HardwareStatusDot extends StatelessWidget {
+  const _HardwareStatusDot({
     required this.status,
-    required this.lastCommand,
+    required this.esp32Sync,
     required this.onTap,
   });
 
   final BoxConnectionStatus status;
-  final String? lastCommand;
+  final Esp32SyncStatus esp32Sync;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final (dotColor, label) = switch (status) {
-      BoxConnectionStatus.connected => (AppColors.brandGreen, 'Caja WS'),
-      BoxConnectionStatus.connecting => (AppColors.brandYellow, 'Conectando'),
-      BoxConnectionStatus.error => (AppColors.brandPink, 'Simulador'),
-      BoxConnectionStatus.disconnected => (AppColors.brandCyan, 'Simulador'),
-    };
+    final bool isSynced = status == BoxConnectionStatus.connected &&
+        esp32Sync == Esp32SyncStatus.synced;
+    final bool isChecking = status == BoxConnectionStatus.connecting ||
+        (status == BoxConnectionStatus.connected &&
+            esp32Sync == Esp32SyncStatus.checking);
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.nightBg.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.borderNight, width: 1.5),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: dotColor,
-                shape: BoxShape.circle,
+    final (dotColor, borderColor, glowColor, tooltip) = isSynced
+        ? (
+            AppColors.brandGreen,
+            AppColors.brandGreen.withValues(alpha: 0.65),
+            AppColors.brandGreen.withValues(alpha: 0.55),
+            'ESP32 sincronizado',
+          )
+        : isChecking
+            ? (
+                AppColors.brandYellow,
+                AppColors.brandYellow.withValues(alpha: 0.55),
+                AppColors.brandYellow.withValues(alpha: 0.35),
+                'Sincronizando con ESP32...',
+              )
+            : (
+                AppColors.brandPink,
+                AppColors.borderNight,
+                null,
+                status == BoxConnectionStatus.connected
+                    ? 'ESP32 sin sincronizar · Simulador'
+                    : 'ESP32 desconectado · Simulador',
+              );
+
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        label: tooltip,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            AppHaptics.buttonTap();
+            onTap();
+          },
+          child: SizedBox(
+            width: 38,
+            height: 38,
+            child: Center(
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: AppColors.nightBg.withValues(alpha: 0.88),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: borderColor, width: 1.6),
+                ),
+                alignment: Alignment.center,
+                child: Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    color: dotColor,
+                    shape: BoxShape.circle,
+                    boxShadow: glowColor == null
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: glowColor,
+                              blurRadius: 6,
+                              spreadRadius: 0.5,
+                            ),
+                          ],
+                  ),
+                ),
               ),
             ),
-            const SizedBox(width: 6),
-            Text(
-              lastCommand == null ? label : '$label · $lastCommand',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.caption(
-                color: AppColors.textLight,
-                fontSize: 11,
-              ),
-            ),
-            const SizedBox(width: 4),
-            const Icon(
-              Icons.tune_rounded,
-              color: AppColors.textLight,
-              size: 13,
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../haptics/app_haptics.dart';
 import '../theme/app_colors.dart';
 
 /// Floating cosmic bottom navigation bar with 4 tabs (Home, Badges, Customize, Profile).
@@ -64,7 +65,10 @@ class PuenteNavBar extends StatelessWidget {
                   selected: selected,
                   button: true,
                   child: GestureDetector(
-                    onTap: () => onTap(index),
+                    onTap: () {
+                      AppHaptics.buttonTap();
+                      onTap(index);
+                    },
                     behavior: HitTestBehavior.opaque,
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 180),

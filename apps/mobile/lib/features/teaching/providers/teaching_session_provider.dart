@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../progress/data/progress_repository.dart';
 import '../../progress/providers/progress_provider.dart';
 import '../data/box_hardware_service.dart';
@@ -190,13 +191,19 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
 
   @override
   TeachingSessionState build() {
-    // Single place that keeps the box LEDs in sync with the real stage.
-    listenSelf((_, next) {
-      if (_hwActive) {
-        ref.read(boxHardwareProvider.notifier).setMode(next.hardwareMode);
+    // Single place that keeps the box LEDs and phone validation haptics
+    // in sync with the real stage.
+    listenSelf((prev, next) {
+      if (!_hwActive) return;
+      ref.read(boxHardwareProvider.notifier).setMode(next.hardwareMode);
+      if (next.hardwareMode == 'VALIDAR') {
+        AppHaptics.startValidationLoop();
+      } else if (prev?.hardwareMode == 'VALIDAR') {
+        AppHaptics.stopValidationLoop();
       }
     });
     ref.onDispose(() {
+      AppHaptics.stopValidationLoop();
       _hwSub?.cancel();
       _hwSub = null;
       _wrongClearTimer?.cancel();
@@ -450,11 +457,13 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
           step: TeachingStep.caregiverSignApproved,
           clearRetryNotice: true,
         );
+        AppHaptics.validationApproved();
       } else {
         state = state.copyWith(
           step: TeachingStep.caregiverSignWatch,
           retryNotice: 'Intenta realizar la seña nuevamente.',
         );
+        AppHaptics.validationRejected();
       }
       return;
     }
@@ -465,11 +474,13 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
           step: TeachingStep.childWhiteboardApproved,
           clearRetryNotice: true,
         );
+        AppHaptics.validationApproved();
       } else {
         state = state.copyWith(
           step: TeachingStep.childWhiteboard,
           retryNotice: 'Revisa la palabra en el tablero e inténtalo de nuevo.',
         );
+        AppHaptics.validationRejected();
       }
     }
   }
@@ -568,11 +579,14 @@ class TeachingSessionNotifier extends Notifier<TeachingSessionState> {
   }
 
   void endSession() {
+    AppHaptics.stopValidationLoop();
     _wrongClearTimer?.cancel();
     _hwSub?.cancel();
     _hwSub = null;
     _hwActive = false;
-    ref.read(boxHardwareProvider.notifier).setMode('0');
+    final hw = ref.read(boxHardwareProvider.notifier);
+    hw.setMode('0');
+    hw.stopHeartbeat();
   }
 }
 

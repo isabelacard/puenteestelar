@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/cosmic_background.dart';
@@ -303,8 +304,12 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                     const SizedBox(height: 12),
                     Center(
                       child: TextButton(
-                        onPressed:
-                            (auth.isLoading || _cooldown > 0) ? null : _resendCode,
+                        onPressed: (auth.isLoading || _cooldown > 0)
+                            ? null
+                            : () {
+                                AppHaptics.buttonTap();
+                                _resendCode();
+                              },
                         child: Text(
                           _cooldown > 0
                               ? 'Reenviar código en ${_cooldown}s'

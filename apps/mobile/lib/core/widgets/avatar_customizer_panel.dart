@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../features/characters/domain/avatar_catalog.dart';
 import '../../features/characters/domain/character_model.dart';
+import '../haptics/app_haptics.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import 'alien_avatar.dart';
@@ -114,7 +115,10 @@ class AvatarCustomizerPanel extends StatelessWidget {
               return Tooltip(
                 message: tab.label,
                 child: GestureDetector(
-                  onTap: () => onSelectCategory(index),
+                  onTap: () {
+                    AppHaptics.buttonTap();
+                    onSelectCategory(index);
+                  },
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 160),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -206,7 +210,10 @@ class AvatarCustomizerPanel extends StatelessWidget {
       itemBuilder: (context, index) {
         final selected = index == activeOption;
         return GestureDetector(
-          onTap: () => onSelectOption(activeCategory, index),
+          onTap: () {
+            AppHaptics.buttonTap();
+            onSelectOption(activeCategory, index);
+          },
           child: Stack(
             clipBehavior: Clip.none,
             children: [
@@ -331,7 +338,10 @@ class AvatarCustomizerPanel extends StatelessWidget {
     required bool selected,
   }) {
     return GestureDetector(
-      onTap: () => onSelectOption(activeCategory, -1),
+      onTap: () {
+        AppHaptics.buttonTap();
+        onSelectOption(activeCategory, -1);
+      },
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -402,6 +412,7 @@ class AvatarCustomizerPanel extends StatelessWidget {
           : '${item.label} (Nivel ${item.requiredLevels})',
       child: GestureDetector(
         onTap: () {
+          AppHaptics.buttonTap();
           if (unlocked) {
             onSelectOption(activeCategory, item.index);
           } else {

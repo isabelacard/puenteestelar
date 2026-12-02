@@ -1,11 +1,11 @@
 {
-    "name": "puenteestelar_app",
-    "short_name": "puenteestelar_app",
+    "name": "Puente Estelar",
+    "short_name": "Puente Estelar",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#170F3D",
+    "theme_color": "#170F3D",
+    "description": "Aprende Lengua de Señas Colombiana jugando en familia.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

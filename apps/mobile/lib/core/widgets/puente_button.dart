@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../haptics/app_haptics.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 
@@ -40,7 +41,12 @@ class _PuenteButtonState extends State<PuenteButton> {
       onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
       onTapUp: enabled ? (_) => setState(() => _pressed = false) : null,
       onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
-      onTap: enabled ? widget.onPressed : null,
+      onTap: enabled
+          ? () {
+              AppHaptics.buttonTap();
+              widget.onPressed!();
+            }
+          : null,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 80),
         height: widget.height,

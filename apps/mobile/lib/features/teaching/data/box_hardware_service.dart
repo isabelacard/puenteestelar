@@ -9,6 +9,8 @@ import 'phone_nfc_reader.dart';
 
 enum BoxConnectionStatus { disconnected, connecting, connected, error }
 
+enum Esp32SyncStatus { disconnected, checking, synced }
+
 sealed class BoxHardwareEvent {
   const BoxHardwareEvent();
 }
@@ -48,6 +50,7 @@ class BoxPongEvent extends BoxHardwareEvent {
 class BoxHardwareState {
   const BoxHardwareState({
     this.status = BoxConnectionStatus.disconnected,
+    this.esp32Sync = Esp32SyncStatus.disconnected,
     this.room = 'box-default',
     this.activeSlot = 0,
     this.lastCommandSent,
@@ -55,13 +58,19 @@ class BoxHardwareState {
   });
 
   final BoxConnectionStatus status;
+  final Esp32SyncStatus esp32Sync;
   final String room;
   final int activeSlot;
   final String? lastCommandSent;
   final List<String> logs;
 
+  bool get isEsp32Synced =>
+      status == BoxConnectionStatus.connected &&
+      esp32Sync == Esp32SyncStatus.synced;
+
   BoxHardwareState copyWith({
     BoxConnectionStatus? status,
+    Esp32SyncStatus? esp32Sync,
     String? room,
     int? activeSlot,
     String? lastCommandSent,
@@ -69,6 +78,7 @@ class BoxHardwareState {
   }) {
     return BoxHardwareState(
       status: status ?? this.status,
+      esp32Sync: esp32Sync ?? this.esp32Sync,
       room: room ?? this.room,
       activeSlot: activeSlot ?? this.activeSlot,
       lastCommandSent: lastCommandSent ?? this.lastCommandSent,
@@ -84,11 +94,19 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
   WebSocketChannel? _channel;
   StreamSubscription<dynamic>? _subscription;
   Timer? _reconnectTimer;
+  Timer? _heartbeatTimer;
+  Timer? _esp32TimeoutTimer;
   bool _manualDisconnect = false;
+  bool _heartbeatEnabled = false;
+  bool _manualPingPending = false;
+  int _missedPings = 0;
   // Steady box mode for the current stage ('0', 'SLOT:1', 'SLOT:2',
   // 'VALIDAR'). Resent on every (re)connect and when the box reboots.
   String _mode = '0';
   final PhoneNfcReader _nfc = PhoneNfcReader();
+
+  static const _heartbeatInterval = Duration(seconds: 8);
+  static const _pongTimeout = Duration(seconds: 3, milliseconds: 500);
 
   Stream<BoxHardwareEvent> get events => _eventController.stream;
 
@@ -96,6 +114,9 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
   BoxHardwareState build() {
     ref.onDispose(() {
       _manualDisconnect = true;
+      _heartbeatEnabled = false;
+      _reconnectTimer?.cancel();
+      _cancelSyncTimers();
       _disposeSocket();
       _nfc.stop();
       _eventController.close();
@@ -105,11 +126,15 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
 
   void connect({String room = 'box-default'}) {
     _manualDisconnect = false;
+    _heartbeatEnabled = true;
+    _missedPings = 0;
     _reconnectTimer?.cancel();
+    _cancelSyncTimers();
     _disposeSocket();
 
     state = state.copyWith(
       status: BoxConnectionStatus.connecting,
+      esp32Sync: Esp32SyncStatus.checking,
       room: room,
     );
 
@@ -124,13 +149,21 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
         _handleIncomingMessage,
         onError: (Object err) {
           if (_channel != channel) return;
+          _cancelSyncTimers();
           _appendLog('WS error: $err');
-          state = state.copyWith(status: BoxConnectionStatus.error);
+          state = state.copyWith(
+            status: BoxConnectionStatus.error,
+            esp32Sync: Esp32SyncStatus.disconnected,
+          );
           _scheduleReconnect(room);
         },
         onDone: () {
           if (_channel != channel) return;
-          state = state.copyWith(status: BoxConnectionStatus.disconnected);
+          _cancelSyncTimers();
+          state = state.copyWith(
+            status: BoxConnectionStatus.disconnected,
+            esp32Sync: Esp32SyncStatus.disconnected,
+          );
           _scheduleReconnect(room);
         },
       );
@@ -139,30 +172,54 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
         channel.ready.then((_) {
           if (_channel == channel) {
             _appendLog('WS conectado ($room)');
-            state = state.copyWith(status: BoxConnectionStatus.connected);
+            state = state.copyWith(
+              status: BoxConnectionStatus.connected,
+              esp32Sync: Esp32SyncStatus.checking,
+            );
             sendCommand(_mode);
-            ping();
+            _sendSilentPing();
+            _startHeartbeat();
           }
         }).catchError((Object _) {
           if (_channel == channel) {
-            state = state.copyWith(status: BoxConnectionStatus.disconnected);
+            _cancelSyncTimers();
+            state = state.copyWith(
+              status: BoxConnectionStatus.disconnected,
+              esp32Sync: Esp32SyncStatus.disconnected,
+            );
             _scheduleReconnect(room);
           }
         }),
       );
     } catch (err) {
+      _cancelSyncTimers();
       _appendLog('WS init error: $err');
-      state = state.copyWith(status: BoxConnectionStatus.error);
+      state = state.copyWith(
+        status: BoxConnectionStatus.error,
+        esp32Sync: Esp32SyncStatus.disconnected,
+      );
       _scheduleReconnect(room);
     }
   }
 
   void disconnect() {
     _manualDisconnect = true;
+    _heartbeatEnabled = false;
     _reconnectTimer?.cancel();
+    _cancelSyncTimers();
     _disposeSocket();
     _nfc.stop();
-    state = state.copyWith(status: BoxConnectionStatus.disconnected);
+    state = state.copyWith(
+      status: BoxConnectionStatus.disconnected,
+      esp32Sync: Esp32SyncStatus.disconnected,
+    );
+  }
+
+  /// Stops periodic ESP32 ping checks when leaving an active session so the
+  /// Durable Object WebSocket can hibernate cleanly.
+  void stopHeartbeat() {
+    _heartbeatEnabled = false;
+    _cancelSyncTimers();
   }
 
   Future<void> _startPhoneNfc() async {
@@ -210,18 +267,23 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
       final evt = (map['evt'] as String?)?.toUpperCase();
       if (evt == null) return;
 
-      _appendLog('← $text');
+      if (evt != 'PONG' || _manualPingPending) {
+        _appendLog('← $text');
+      }
 
       switch (evt) {
         case 'READY':
+          _markEsp32Synced();
           final slots = ((map['slots'] as num?) ?? 2).toInt();
           sendCommand(_mode);
           _eventController.add(BoxReadyEvent(slots: slots));
         case 'SLOT':
+          _markEsp32Synced();
           final val = ((map['val'] as num?) ?? 0).toInt();
           state = state.copyWith(activeSlot: val);
           _eventController.add(BoxSlotEvent(slot: val));
         case 'BTN':
+          _markEsp32Synced();
           final res = (map['res'] as String?)?.toUpperCase() ?? '';
           final slot = ((map['slot'] as num?) ?? state.activeSlot).toInt();
           if (res == 'BIEN' || res == 'MAL') {
@@ -239,9 +301,17 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
             );
           }
         case 'PONG':
+          _manualPingPending = false;
+          _markEsp32Synced();
           final slot = ((map['slot'] as num?) ?? 0).toInt();
           state = state.copyWith(activeSlot: slot);
+          final modo = (map['modo'] as String?)?.toUpperCase();
+          if (modo != null && modo != _expectedEsp32Modo(_mode)) {
+            sendCommand(_mode);
+          }
           _eventController.add(BoxPongEvent(slot: slot));
+        case 'TEST_OK':
+          _markEsp32Synced();
       }
     } catch (_) {
       // Ignore malformed payloads
@@ -297,7 +367,78 @@ class BoxHardwareNotifier extends Notifier<BoxHardwareState> {
 
   void triggerVictory() => sendCommand('WIN');
 
-  void ping() => sendCommand('PING');
+  void ping() {
+    _manualPingPending = true;
+    sendCommand('PING');
+    _armPongTimeout();
+  }
+
+  void _sendSilentPing() {
+    final channel = _channel;
+    if (channel == null || state.status != BoxConnectionStatus.connected) {
+      return;
+    }
+    try {
+      channel.sink.add(jsonEncode({'type': 'esp32_cmd', 'cmd': 'PING'}));
+    } catch (_) {
+      return;
+    }
+    _armPongTimeout();
+  }
+
+  void _startHeartbeat() {
+    _heartbeatTimer?.cancel();
+    if (!_heartbeatEnabled) return;
+    _heartbeatTimer = Timer.periodic(_heartbeatInterval, (_) {
+      if (!_heartbeatEnabled || state.status != BoxConnectionStatus.connected) {
+        return;
+      }
+      _sendSilentPing();
+    });
+  }
+
+  void _armPongTimeout() {
+    _esp32TimeoutTimer?.cancel();
+    _esp32TimeoutTimer = Timer(_pongTimeout, () {
+      if (state.status != BoxConnectionStatus.connected) return;
+      _missedPings += 1;
+      final wasSynced = state.esp32Sync == Esp32SyncStatus.synced;
+      final shouldMarkDisconnected =
+          state.esp32Sync == Esp32SyncStatus.checking || _missedPings >= 2;
+      if (shouldMarkDisconnected &&
+          state.esp32Sync != Esp32SyncStatus.disconnected) {
+        if (wasSynced) {
+          _appendLog('ESP32 sin respuesta');
+        }
+        state = state.copyWith(esp32Sync: Esp32SyncStatus.disconnected);
+      }
+    });
+  }
+
+  void _markEsp32Synced() {
+    _esp32TimeoutTimer?.cancel();
+    _esp32TimeoutTimer = null;
+    _missedPings = 0;
+    if (state.status != BoxConnectionStatus.connected) return;
+    if (state.esp32Sync != Esp32SyncStatus.synced) {
+      _appendLog('ESP32 sincronizado');
+      state = state.copyWith(esp32Sync: Esp32SyncStatus.synced);
+    }
+  }
+
+  void _cancelSyncTimers() {
+    _heartbeatTimer?.cancel();
+    _heartbeatTimer = null;
+    _esp32TimeoutTimer?.cancel();
+    _esp32TimeoutTimer = null;
+  }
+
+  static String _expectedEsp32Modo(String mode) => switch (mode) {
+        '1' || 'SLOT:1' => 'GUIA',
+        '2' || 'SLOT:2' => 'NINO',
+        'VALIDAR' => 'VALIDAR',
+        _ => 'ESPERA',
+      };
 
   /// Emits a simulated NFC card into the exact same hardware event stream.
   void simulateNfcCard(String char, {String? deck}) {

@@ -110,7 +110,7 @@ class _TeachingSessionScreenState
               currentWordIndex: session.wordIndex,
               totalWords: session.words.length,
               hwStatus: hw.status,
-              lastCommandSent: hw.lastCommandSent,
+              esp32Sync: hw.esp32Sync,
               dimmed: hasBlockingModal,
               onPauseTap: () => notifier.setPaused(true),
               onCloseTap: () => setState(() => _showExitConfirm = true),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../data/box_hardware_service.dart';
@@ -47,6 +48,19 @@ class _HardwareSimulatorSheetState
 
     final quickLetters = _buildQuickLetters(session.currentWord);
 
+    final (syncColor, syncLabel) = hw.isEsp32Synced
+        ? (AppColors.brandGreen, 'ESP32 sincronizado')
+        : (hw.status == BoxConnectionStatus.connecting ||
+                (hw.status == BoxConnectionStatus.connected &&
+                    hw.esp32Sync == Esp32SyncStatus.checking))
+            ? (AppColors.brandYellow, 'Sincronizando ESP32...')
+            : (
+                AppColors.brandPink,
+                hw.status == BoxConnectionStatus.connected
+                    ? 'ESP32 sin respuesta'
+                    : 'ESP32 desconectado',
+              );
+
     return Align(
       alignment: Alignment.bottomCenter,
       child: Container(
@@ -70,15 +84,18 @@ class _HardwareSimulatorSheetState
             // Header row
             Row(
               children: [
-                const Icon(
-                  Icons.memory_rounded,
-                  color: AppColors.brandCyan,
-                  size: 18,
+                Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    color: syncColor,
+                    shape: BoxShape.circle,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Caja ESP32 (${hw.room}) · Slot ${hw.activeSlot} · CMD: ${hw.lastCommandSent ?? '-'}',
+                    '$syncLabel · Slot ${hw.activeSlot} · CMD: ${hw.lastCommandSent ?? '-'}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.badgeLabel(
@@ -101,7 +118,10 @@ class _HardwareSimulatorSheetState
                 ),
                 const SizedBox(width: 6),
                 GestureDetector(
-                  onTap: widget.onClose,
+                  onTap: () {
+                    AppHaptics.buttonTap();
+                    widget.onClose();
+                  },
                   child: const Icon(
                     Icons.close_rounded,
                     color: AppColors.textLight,
@@ -241,7 +261,10 @@ class _ValidationSimulatorPanel extends StatelessWidget {
       children: [
         Expanded(
           child: GestureDetector(
-            onTap: onApprove,
+            onTap: () {
+              AppHaptics.buttonTap();
+              onApprove();
+            },
             child: Container(
               decoration: BoxDecoration(
                 color: AppColors.brandGreen,
@@ -263,7 +286,10 @@ class _ValidationSimulatorPanel extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: GestureDetector(
-            onTap: onReject,
+            onTap: () {
+              AppHaptics.buttonTap();
+              onReject();
+            },
             child: Container(
               decoration: BoxDecoration(
                 color: AppColors.brandPink,
@@ -360,7 +386,10 @@ class _NfcSimulatorPanel extends StatelessWidget {
               children: [
                 for (final ch in chars)
                   GestureDetector(
-                    onTap: () => onScanChar(ch),
+                    onTap: () {
+                      AppHaptics.buttonTap();
+                      onScanChar(ch);
+                    },
                     child: Container(
                       width: 40,
                       height: 44,
@@ -413,7 +442,10 @@ class _MiniActionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        AppHaptics.buttonTap();
+        onTap();
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(

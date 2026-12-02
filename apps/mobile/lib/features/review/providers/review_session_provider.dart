@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/haptics/app_haptics.dart';
 import '../../progress/data/progress_repository.dart';
 import '../../progress/providers/progress_provider.dart';
 import '../../teaching/data/box_hardware_service.dart';
@@ -158,12 +159,17 @@ class ReviewSessionNotifier extends Notifier<ReviewSessionState> {
 
   @override
   ReviewSessionState build() {
-    listenSelf((_, next) {
-      if (_hwActive) {
-        ref.read(boxHardwareProvider.notifier).setMode(next.hardwareMode);
+    listenSelf((prev, next) {
+      if (!_hwActive) return;
+      ref.read(boxHardwareProvider.notifier).setMode(next.hardwareMode);
+      if (next.hardwareMode == 'VALIDAR') {
+        AppHaptics.startValidationLoop();
+      } else if (prev?.hardwareMode == 'VALIDAR') {
+        AppHaptics.stopValidationLoop();
       }
     });
     ref.onDispose(() {
+      AppHaptics.stopValidationLoop();
       _hwSub?.cancel();
       _hwSub = null;
     });
@@ -253,6 +259,7 @@ class ReviewSessionNotifier extends Notifier<ReviewSessionState> {
             lscCorrect: state.lscCorrect + 1,
             clearRetryNotice: true,
           );
+          AppHaptics.validationApproved();
         } else {
           hw.triggerError();
           state = state.copyWith(
@@ -260,6 +267,7 @@ class ReviewSessionNotifier extends Notifier<ReviewSessionState> {
             hadRejectOnCurrentWord: true,
             retryNotice: 'Intenta realizar la seña nuevamente.',
           );
+          AppHaptics.validationRejected();
         }
       case ReviewStep.childValidating:
         if (approved) {
@@ -272,6 +280,7 @@ class ReviewSessionNotifier extends Notifier<ReviewSessionState> {
                 : state.correctedWordsCount,
             clearRetryNotice: true,
           );
+          AppHaptics.validationApproved();
         } else {
           hw.triggerError();
           state = state.copyWith(
@@ -279,6 +288,7 @@ class ReviewSessionNotifier extends Notifier<ReviewSessionState> {
             hadRejectOnCurrentWord: true,
             retryNotice: 'Revisa la palabra en el tablero e inténtalo de nuevo.',
           );
+          AppHaptics.validationRejected();
         }
       default:
         break;
@@ -349,10 +359,13 @@ class ReviewSessionNotifier extends Notifier<ReviewSessionState> {
   }
 
   void endSession() {
+    AppHaptics.stopValidationLoop();
     _hwSub?.cancel();
     _hwSub = null;
     _hwActive = false;
-    ref.read(boxHardwareProvider.notifier).setMode('0');
+    final hw = ref.read(boxHardwareProvider.notifier);
+    hw.setMode('0');
+    hw.stopHeartbeat();
   }
 }
 

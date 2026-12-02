@@ -1,9 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.NFC"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-feature android:name="android.hardware.nfc" android:required="false"/>
     <application
-        android:label="puenteestelar_app"
+        android:label="Puente Estelar"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
