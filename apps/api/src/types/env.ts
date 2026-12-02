@@ -3,6 +3,11 @@ export interface Bindings {
   REALTIME_ROOM: DurableObjectNamespace;
   CORS_ORIGIN?: string;
   JWT_SECRET?: string;
+  EMAIL_PROVIDER?: 'brevo' | 'console';
+  BREVO_API_KEY?: string;
+  EMAIL_FROM_ADDRESS?: string;
+  EMAIL_FROM_NAME?: string;
+  APP_PUBLIC_URL?: string;
 }
 
 export interface AuthVariables {

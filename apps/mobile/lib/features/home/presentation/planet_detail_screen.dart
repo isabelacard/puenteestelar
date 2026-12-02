@@ -5,18 +5,21 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/storage/planet_intro_storage.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/alien_avatar.dart';
 import '../../../core/widgets/cosmic_background.dart';
 import '../../../core/widgets/puente_button.dart';
 import '../../../core/widgets/puente_icon_button.dart';
+import '../../auth/providers/auth_provider.dart';
 import '../../characters/domain/avatar_catalog.dart';
 import '../../characters/domain/character_model.dart';
 import '../providers/home_provider.dart';
+import 'widgets/planet_intro_modal.dart';
 
 /// Screen 9 — Planet Detail (`Detalle Planeta`, node 1292:5690).
-class PlanetDetailScreen extends ConsumerWidget {
+class PlanetDetailScreen extends ConsumerStatefulWidget {
   const PlanetDetailScreen({
     super.key,
     required this.planetId,
@@ -24,6 +27,11 @@ class PlanetDetailScreen extends ConsumerWidget {
 
   final String planetId;
 
+  @override
+  ConsumerState<PlanetDetailScreen> createState() => _PlanetDetailScreenState();
+}
+
+class _PlanetDetailScreenState extends ConsumerState<PlanetDetailScreen> {
   // Figma frame size; the whole map is laid out on this canvas and scaled
   // to the device width so the road, nodes and decorations stay aligned.
   static const double _designWidth = 393;
@@ -38,9 +46,44 @@ class PlanetDetailScreen extends ConsumerWidget {
     (269.5, 159, 80), // Level 5
   ];
 
+  String? _checkedIntroPlanetId;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final planet = ref.watch(homeProvider).planetById(planetId);
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowPlanetIntro());
+  }
+
+  @override
+  void didUpdateWidget(covariant PlanetDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.planetId != widget.planetId) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _maybeShowPlanetIntro(),
+      );
+    }
+  }
+
+  Future<void> _maybeShowPlanetIntro() async {
+    if (!mounted || _checkedIntroPlanetId == widget.planetId) return;
+    _checkedIntroPlanetId = widget.planetId;
+
+    final planet = ref.read(homeProvider).planetById(widget.planetId);
+    if (planet.introVideoAsset == null) return;
+
+    final userId = ref.read(authProvider).userId ?? 'guest';
+    final storage = ref.read(planetIntroStorageProvider);
+    final seen = await storage.hasSeen(userId: userId, planetId: planet.id);
+    if (seen || !mounted) return;
+
+    await storage.markSeen(userId: userId, planetId: planet.id);
+    if (!mounted) return;
+    await showPlanetIntroModal(context, planet: planet, isFirstVisit: true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final planet = ref.watch(homeProvider).planetById(widget.planetId);
     final levels = planet.levels;
 
     return ResponsiveMobileFrame(
@@ -210,6 +253,21 @@ class PlanetDetailScreen extends ConsumerWidget {
                             fit: BoxFit.contain,
                           ),
                         ),
+                        // Replay planet intro video button (when available)
+                        if (planet.introVideoAsset != null)
+                          Positioned(
+                            right: 20,
+                            top: 75,
+                            child: PuenteIconButton(
+                              icon: Icons.play_arrow_rounded,
+                              tooltip: 'Ver seña del planeta',
+                              onPressed: () => showPlanetIntroModal(
+                                context,
+                                planet: planet,
+                                isFirstVisit: false,
+                              ),
+                            ),
+                          ),
                         // Current level badge (1291:5700)
                         Positioned(
                           left: 0,
@@ -263,7 +321,7 @@ class PlanetDetailScreen extends ConsumerWidget {
   }
 
   int _globalLevelNumber(int levelNumber) {
-    final offset = switch (planetId) {
+    final offset = switch (widget.planetId) {
       'familia' => 0,
       'tiempo' => 5,
       'emocion' => 10,
@@ -372,7 +430,7 @@ class PlanetDetailScreen extends ConsumerWidget {
                   onPressed: canReview
                       ? () {
                           Navigator.of(context).pop();
-                          context.push('/review/$planetId/${level.number}');
+                          context.push('/review/${widget.planetId}/${level.number}');
                         }
                       : null,
                 )
@@ -383,7 +441,7 @@ class PlanetDetailScreen extends ConsumerWidget {
                       ? null
                       : () {
                           Navigator.of(context).pop();
-                          context.push('/teach/$planetId/${level.number}');
+                          context.push('/teach/${widget.planetId}/${level.number}');
                         },
                 ),
             ],

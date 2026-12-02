@@ -48,6 +48,7 @@ class TeachingPlanetSpec {
     required this.name,
     required this.subtitleTag,
     required this.imageAsset,
+    this.introVideoAsset,
     this.lockedSubtitle,
     required this.levels,
   });
@@ -56,6 +57,7 @@ class TeachingPlanetSpec {
   final String name;
   final String subtitleTag;
   final String imageAsset;
+  final String? introVideoAsset;
   final String? lockedSubtitle;
   final List<TeachingLevelSpec> levels;
 }
@@ -69,6 +71,7 @@ abstract final class WordCatalog {
       name: 'Planeta Hogar',
       subtitleTag: 'Familia',
       imageAsset: 'assets/images/planets/planet_family.png',
+      introVideoAsset: 'assets/videos/planets/hogar.mp4',
       levels: [
         TeachingLevelSpec(
           number: 1,
@@ -232,6 +235,7 @@ abstract final class WordCatalog {
       name: 'Planeta Tiempo',
       subtitleTag: 'Rutinas y Horarios',
       imageAsset: 'assets/images/planets/planet_time_locked.png',
+      introVideoAsset: 'assets/videos/planets/tiempo.mp4',
       lockedSubtitle: 'Completa Planeta Hogar',
       levels: [
         TeachingLevelSpec(
@@ -396,6 +400,8 @@ abstract final class WordCatalog {
       name: 'Planeta Emoción',
       subtitleTag: 'Sentimientos y Expresión',
       imageAsset: 'assets/images/planets/planet_side_cyan.png',
+      // TODO: Set to 'assets/videos/planets/emocion.mp4' once the video is added.
+      introVideoAsset: null,
       lockedSubtitle: 'Completa Planeta Tiempo',
       levels: [
         TeachingLevelSpec(

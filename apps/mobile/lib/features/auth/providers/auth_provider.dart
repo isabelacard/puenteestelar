@@ -5,6 +5,18 @@ import '../../characters/providers/team_provider.dart';
 import '../../progress/providers/progress_provider.dart';
 import '../data/auth_repository.dart';
 
+enum LoginStatus { authenticated, needsVerification, failed }
+
+class LoginOutcome {
+  const LoginOutcome({
+    required this.status,
+    this.email,
+  });
+
+  final LoginStatus status;
+  final String? email;
+}
+
 class AuthState {
   const AuthState({
     this.userId,
@@ -18,6 +30,7 @@ class AuthState {
     this.hasCheckedSession = false,
     this.errorMessage,
     this.resetEmailSentTo,
+    this.pendingVerificationEmail,
   });
 
   final String? userId;
@@ -31,6 +44,7 @@ class AuthState {
   final bool hasCheckedSession;
   final String? errorMessage;
   final String? resetEmailSentTo;
+  final String? pendingVerificationEmail;
 
   factory AuthState.initial() => const AuthState(
         name: 'Molly',
@@ -54,6 +68,8 @@ class AuthState {
     String? errorMessage,
     bool clearError = false,
     String? resetEmailSentTo,
+    String? pendingVerificationEmail,
+    bool clearPendingVerification = false,
   }) {
     return AuthState(
       userId: userId ?? this.userId,
@@ -67,6 +83,9 @@ class AuthState {
       hasCheckedSession: hasCheckedSession ?? this.hasCheckedSession,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       resetEmailSentTo: resetEmailSentTo ?? this.resetEmailSentTo,
+      pendingVerificationEmail: clearPendingVerification
+          ? null
+          : (pendingVerificationEmail ?? this.pendingVerificationEmail),
     );
   }
 }
@@ -95,6 +114,7 @@ class AuthNotifier extends Notifier<AuthState> {
       onboardingCompleted: user.onboardingCompleted,
       hasCheckedSession: true,
       clearError: true,
+      clearPendingVerification: true,
     );
     ref.read(teamProvider.notifier).hydrateFromServer(
           caregiverName: user.caregiver.name,
@@ -168,7 +188,7 @@ class AuthNotifier extends Notifier<AuthState> {
     );
   }
 
-  Future<bool> signUp({
+  Future<RegisterPendingDto?> signUp({
     required String name,
     required String email,
     required String password,
@@ -176,11 +196,32 @@ class AuthNotifier extends Notifier<AuthState> {
   }) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      final session = await ref.read(authRepositoryProvider).register(
+      final pending = await ref.read(authRepositoryProvider).register(
             name: name,
             email: email,
             password: password,
             phone: phone,
+          );
+      state = state.copyWith(
+        isLoading: false,
+        pendingVerificationEmail: pending.email,
+      );
+      return pending;
+    } on AuthException catch (e) {
+      state = state.copyWith(isLoading: false, errorMessage: e.message);
+      return null;
+    }
+  }
+
+  Future<bool> verifyEmailOtp({
+    required String email,
+    required String code,
+  }) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    try {
+      final session = await ref.read(authRepositoryProvider).verifyEmail(
+            email: email,
+            code: code,
           );
       await ref.read(tokenStorageProvider).saveToken(session.token);
       ref.read(progressProvider.notifier).reset();
@@ -194,7 +235,20 @@ class AuthNotifier extends Notifier<AuthState> {
     }
   }
 
-  Future<bool> login({
+  Future<OtpSentDto?> resendVerificationOtp(String email) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    try {
+      final res =
+          await ref.read(authRepositoryProvider).resendVerification(email);
+      state = state.copyWith(isLoading: false);
+      return res;
+    } on AuthException catch (e) {
+      state = state.copyWith(isLoading: false, errorMessage: e.message);
+      return null;
+    }
+  }
+
+  Future<LoginOutcome> login({
     required String email,
     required String password,
   }) async {
@@ -209,26 +263,92 @@ class AuthNotifier extends Notifier<AuthState> {
       _applyUser(session.user);
       await ref.read(progressProvider.notifier).loadFromServer();
       state = state.copyWith(isLoading: false);
-      return true;
+      return const LoginOutcome(status: LoginStatus.authenticated);
     } on AuthException catch (e) {
+      if (e.code == 'EMAIL_NOT_VERIFIED') {
+        final targetEmail = e.email ?? email.trim();
+        state = state.copyWith(
+          isLoading: false,
+          pendingVerificationEmail: targetEmail,
+          clearError: true,
+        );
+        return LoginOutcome(
+          status: LoginStatus.needsVerification,
+          email: targetEmail,
+        );
+      }
       state = state.copyWith(isLoading: false, errorMessage: e.message);
-      return false;
+      return const LoginOutcome(status: LoginStatus.failed);
     }
   }
 
-  Future<String?> sendPasswordReset(String email) async {
+  Future<OtpSentDto?> sendPasswordReset(String email) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      final message =
-          await ref.read(authRepositoryProvider).forgotPassword(email);
+      final res = await ref.read(authRepositoryProvider).forgotPassword(email);
       state = state.copyWith(
         isLoading: false,
         resetEmailSentTo: email.trim(),
       );
+      return res;
+    } on AuthException catch (e) {
+      state = state.copyWith(isLoading: false, errorMessage: e.message);
+      return null;
+    }
+  }
+
+  Future<String?> verifyResetOtp({
+    required String email,
+    required String code,
+  }) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    try {
+      final resetToken = await ref.read(authRepositoryProvider).verifyResetOtp(
+            email: email,
+            code: code,
+          );
+      state = state.copyWith(isLoading: false);
+      return resetToken;
+    } on AuthException catch (e) {
+      state = state.copyWith(isLoading: false, errorMessage: e.message);
+      return null;
+    }
+  }
+
+  Future<String?> completePasswordReset({
+    required String resetToken,
+    required String newPassword,
+  }) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    try {
+      final message = await ref.read(authRepositoryProvider).resetPassword(
+            resetToken: resetToken,
+            newPassword: newPassword,
+          );
+      state = state.copyWith(isLoading: false);
       return message;
     } on AuthException catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.message);
       return null;
+    }
+  }
+
+  Future<InvitationResultDto?> sendInvitation({
+    required String email,
+    String? recipientName,
+    String? personalMessage,
+  }) async {
+    try {
+      return await ref.read(authRepositoryProvider).sendInvitation(
+            email: email,
+            recipientName: recipientName,
+            personalMessage: personalMessage,
+          );
+    } on AuthException catch (e) {
+      if (e.statusCode == 401) {
+        await handleUnauthorized();
+      }
+      rethrow;
     }
   }
 

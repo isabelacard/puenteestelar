@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
+import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
 import '../../features/auth/providers/auth_provider.dart';
 import '../../features/badges/presentation/badges_screen.dart';
@@ -50,7 +51,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       final loc = state.matchedLocation;
       final isPublicRoute =
-          loc == '/' || loc == '/auth' || loc == '/forgot-password';
+          loc == '/' ||
+          loc == '/auth' ||
+          loc == '/forgot-password' ||
+          loc == '/verify-email';
 
       if (!auth.isAuthenticated) {
         return isPublicRoute ? null : '/auth?tab=login';
@@ -80,6 +84,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/forgot-password',
         name: 'forgot-password',
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: '/verify-email',
+        name: 'verify-email',
+        builder: (context, state) {
+          final email = state.uri.queryParameters['email'] ?? '';
+          final cooldown =
+              int.tryParse(state.uri.queryParameters['cooldown'] ?? '') ?? 60;
+          final autoResend = state.uri.queryParameters['autoResend'] == '1';
+          return VerifyEmailScreen(
+            email: email,
+            initialCooldown: cooldown,
+            autoResend: autoResend,
+          );
+        },
       ),
       GoRoute(
         path: '/onboarding/tutorial',

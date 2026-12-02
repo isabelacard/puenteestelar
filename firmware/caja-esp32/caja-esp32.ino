@@ -51,13 +51,16 @@ const char* SERVIDOR_POR_DEFECTO = "wss://puenteestelar-api.danielmax547.workers
 const char* AP_NOMBRE = "PuenteEstelar-Caja";
 const char* AP_CLAVE = "puente123";
 
-const int SEL1_PINS[2] = {25, 13};         // azules: mazo dactilologico (cuidador)
-const int SEL2_PINS[2] = {26, 23};         // azules: mazo abecedario (nino)
-const int OK_PINS[4]   = {27, 22, 21, 19}; // verdes
-const int NO_PINS[4]   = {14, 18, 17, 16}; // rojos
+const int N_SEL = 4;                            // azules por mazo
+const int SEL1_PINS[N_SEL] = {25, 13, 4, 5};    // azules: mazo dactilologico (cuidador)
+const int SEL2_PINS[N_SEL] = {26, 23, 2, 15};   // azules: mazo abecedario (nino)
+const int OK_PINS[4]   = {27, 22, 21, 19};      // verdes
+const int NO_PINS[4]   = {14, 18, 17, 16};      // rojos
 
-const int ALL_LEDS[12] = {
-  25, 13, 26, 23,
+const int N_LEDS = 16;
+const int ALL_LEDS[N_LEDS] = {
+  25, 13, 4, 5,
+  26, 23, 2, 15,
   27, 22, 21, 19,
   14, 18, 17, 16
 };
@@ -124,7 +127,7 @@ const char* nombreModo(Modo m) {
 }
 
 void setAllLeds(bool on) {
-  for (int i = 0; i < 12; i++) digitalWrite(ALL_LEDS[i], on ? HIGH : LOW);
+  for (int i = 0; i < N_LEDS; i++) digitalWrite(ALL_LEDS[i], on ? HIGH : LOW);
 }
 
 void setGroup(const int* pins, int count, bool on) {
@@ -132,8 +135,8 @@ void setGroup(const int* pins, int count, bool on) {
 }
 
 void showActiveSelector(bool on) {
-  setGroup(SEL1_PINS, 2, on && modo == M_GUIA);
-  setGroup(SEL2_PINS, 2, on && modo == M_NINO);
+  setGroup(SEL1_PINS, N_SEL, on && modo == M_GUIA);
+  setGroup(SEL2_PINS, N_SEL, on && modo == M_NINO);
 }
 
 // --- Cambios de estado ---
@@ -172,13 +175,13 @@ void veredicto(bool aprobado) {
 bool pintarEfecto(unsigned long t) {
   switch (efecto) {
     case E_BOOT: {
-      if (t < 960) {
+      if (t < N_LEDS * 80) {
         int limite = t / 80;
-        for (int i = 0; i < 12; i++) digitalWrite(ALL_LEDS[i], i <= limite ? HIGH : LOW);
+        for (int i = 0; i < N_LEDS; i++) digitalWrite(ALL_LEDS[i], i <= limite ? HIGH : LOW);
         return true;
       }
-      if (t < 1360) {
-        setAllLeds(((t - 960) / 100) % 2 == 0);
+      if (t < N_LEDS * 80 + 400) {
+        setAllLeds(((t - N_LEDS * 80) / 100) % 2 == 0);
         return true;
       }
       emitir("{\"evt\":\"READY\",\"slots\":2}");
@@ -225,19 +228,20 @@ bool pintarEfecto(unsigned long t) {
     }
 
     case E_VICTORIA: {
-      const int ruleta[8] = {
-        SEL1_PINS[0], SEL1_PINS[1], SEL2_PINS[0], SEL2_PINS[1],
+      const int ruleta[12] = {
+        SEL1_PINS[0], SEL1_PINS[1], SEL1_PINS[2], SEL1_PINS[3],
+        SEL2_PINS[0], SEL2_PINS[1], SEL2_PINS[2], SEL2_PINS[3],
         OK_PINS[3], OK_PINS[2], OK_PINS[1], OK_PINS[0]
       };
       if (t < 1920) {
-        int idx = (t / 80) % 8;
-        for (int i = 0; i < 8; i++) digitalWrite(ruleta[i], i == idx ? HIGH : LOW);
+        int idx = (t / 80) % 12;
+        for (int i = 0; i < 12; i++) digitalWrite(ruleta[i], i == idx ? HIGH : LOW);
         return true;
       }
       if (t < 2400) {
         setGroup(OK_PINS, 4, true);
-        setGroup(SEL1_PINS, 2, true);
-        setGroup(SEL2_PINS, 2, true);
+        setGroup(SEL1_PINS, N_SEL, true);
+        setGroup(SEL2_PINS, N_SEL, true);
         return true;
       }
       return false;
@@ -245,8 +249,8 @@ bool pintarEfecto(unsigned long t) {
 
     case E_TEST: {
       int idx = t / 150;
-      if (idx < 12) {
-        for (int i = 0; i < 12; i++) digitalWrite(ALL_LEDS[i], i == idx ? HIGH : LOW);
+      if (idx < N_LEDS) {
+        for (int i = 0; i < N_LEDS; i++) digitalWrite(ALL_LEDS[i], i == idx ? HIGH : LOW);
         return true;
       }
       emitir("{\"evt\":\"TEST_OK\"}");
@@ -267,17 +271,17 @@ void pintarModo(unsigned long t) {
         // Sin servidor: indicador de conexion en lugar de la ola.
         bool on = (millis() / 500) % 2 == 0;
         bool portal = wm.getConfigPortalActive();
+        setGroup(SEL1_PINS, N_SEL, portal && on);
+        setGroup(SEL2_PINS, N_SEL, portal && on);
         digitalWrite(SEL1_PINS[0], on);
-        digitalWrite(SEL1_PINS[1], portal && on);
-        digitalWrite(SEL2_PINS[0], portal && on);
-        digitalWrite(SEL2_PINS[1], portal && on);
         break;
       }
-      int paso = (t / 220) % 4;
-      digitalWrite(SEL1_PINS[0], paso == 0);
-      digitalWrite(SEL1_PINS[1], paso == 1);
-      digitalWrite(SEL2_PINS[0], paso == 2);
-      digitalWrite(SEL2_PINS[1], paso == 3);
+      // Ola por los 8 azules: primero el mazo 1, luego el mazo 2.
+      int paso = (t / 140) % (N_SEL * 2);
+      for (int i = 0; i < N_SEL; i++) {
+        digitalWrite(SEL1_PINS[i], paso == i);
+        digitalWrite(SEL2_PINS[i], paso == N_SEL + i);
+      }
       break;
     }
 
@@ -289,8 +293,8 @@ void pintarModo(unsigned long t) {
       break;
 
     case M_VALIDAR: {
-      setGroup(SEL1_PINS, 2, false);
-      setGroup(SEL2_PINS, 2, false);
+      setGroup(SEL1_PINS, N_SEL, false);
+      setGroup(SEL2_PINS, N_SEL, false);
       if (botonesArmados) {
         // Invitacion a pulsar: verde y rojo se turnan cada 600 ms.
         bool verde = (t / 600) % 2 == 0;
@@ -520,7 +524,7 @@ void revisarBorradoWifi() {
 
 void setup() {
   Serial.begin(115200);
-  for (int i = 0; i < 12; i++) {
+  for (int i = 0; i < N_LEDS; i++) {
     pinMode(ALL_LEDS[i], OUTPUT);
     digitalWrite(ALL_LEDS[i], LOW);
   }

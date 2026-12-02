@@ -90,20 +90,29 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     setState(() => _localError = null);
 
     if (_isSignUp) {
-      final ok = await ref.read(authProvider.notifier).signUp(
+      final pending = await ref.read(authProvider.notifier).signUp(
             name: name,
             email: email,
             password: password,
             phone: phone,
           );
-      if (!mounted || !ok) return;
-      context.go('/onboarding/tutorial');
+      if (!mounted || pending == null) return;
+      final encoded = Uri.encodeQueryComponent(pending.email);
+      context.push(
+        '/verify-email?email=$encoded&cooldown=${pending.cooldownSeconds}',
+      );
     } else {
-      final ok = await ref.read(authProvider.notifier).login(
+      final outcome = await ref.read(authProvider.notifier).login(
             email: email,
             password: password,
           );
-      if (!mounted || !ok) return;
+      if (!mounted) return;
+      if (outcome.status == LoginStatus.needsVerification) {
+        final encoded = Uri.encodeQueryComponent(outcome.email ?? email);
+        context.push('/verify-email?email=$encoded&autoResend=1');
+        return;
+      }
+      if (outcome.status != LoginStatus.authenticated) return;
       final completed = ref.read(authProvider).onboardingCompleted;
       context.go(completed ? '/home' : '/onboarding/tutorial');
     }

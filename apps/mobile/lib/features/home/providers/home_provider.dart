@@ -39,6 +39,7 @@ class PlanetModel {
     required this.name,
     required this.subtitle,
     required this.imageAsset,
+    this.introVideoAsset,
     required this.unlocked,
     required this.completedLevels,
     required this.totalLevels,
@@ -50,6 +51,7 @@ class PlanetModel {
   final String name;
   final String subtitle;
   final String imageAsset;
+  final String? introVideoAsset;
   final bool unlocked;
   final int completedLevels;
   final int totalLevels;
@@ -195,6 +197,7 @@ class HomeNotifier extends Notifier<HomeState> {
         name: bp.name,
         subtitle: subtitle,
         imageAsset: bp.imageAsset,
+        introVideoAsset: bp.introVideoAsset,
         unlocked: unlocked,
         completedLevels: completedCount,
         totalLevels: totalLevels,

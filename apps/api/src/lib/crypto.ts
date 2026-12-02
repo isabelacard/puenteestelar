@@ -84,6 +84,28 @@ export async function sha256Hex(input: string): Promise<string> {
   return toHex(new Uint8Array(digest));
 }
 
+export function constantTimeEqualHex(a: string, b: string): boolean {
+  const bytesA = fromHex(a);
+  const bytesB = fromHex(b);
+  if (!bytesA || !bytesB) return false;
+  return constantTimeEqual(bytesA, bytesB);
+}
+
+/**
+ * Cryptographically unbiased N-digit numeric OTP using rejection sampling.
+ */
+export function generateNumericOtp(digits = 6): string {
+  const max = 10 ** digits;
+  const limit = Math.floor(0x1_0000_0000 / max) * max;
+  const buf = new Uint32Array(1);
+  let value = 0;
+  do {
+    crypto.getRandomValues(buf);
+    value = buf[0];
+  } while (value >= limit);
+  return String(value % max).padStart(digits, '0');
+}
+
 export async function signAuthToken(
   user: { id: string; email: string },
   secret: string,

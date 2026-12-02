@@ -5,9 +5,13 @@
   "compatibility_date": "2025-07-18",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "CORS_ORIGIN": "*"
-    // JWT_SECRET: en local va en .dev.vars; en producción es un secreto
-    // (npx wrangler secret put JWT_SECRET).
+    "CORS_ORIGIN": "*",
+    "EMAIL_FROM_NAME": "Puente Estelar",
+    "APP_PUBLIC_URL": "https://puenteestelar.pages.dev"
+    // Secretos (local en .dev.vars; producción vía `npx wrangler secret put <NOMBRE>`):
+    // - JWT_SECRET
+    // - BREVO_API_KEY
+    // - EMAIL_FROM_ADDRESS
   },
   "d1_databases": [
     {

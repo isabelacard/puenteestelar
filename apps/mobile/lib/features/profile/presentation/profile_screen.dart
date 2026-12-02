@@ -11,6 +11,7 @@ import '../../badges/providers/badges_provider.dart';
 import '../../characters/domain/character_model.dart';
 import '../../characters/providers/team_provider.dart';
 import '../../home/providers/home_provider.dart';
+import 'invite_friend_sheet.dart';
 
 /// Screen 13 — Profile (`Perfil`, node 1402:4257).
 class ProfileScreen extends ConsumerWidget {
@@ -136,7 +137,85 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 26),
+              const SizedBox(height: 22),
+
+              // Invite another family card
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceNight,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.borderNight, width: 2),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: AppColors.shadowNight,
+                      offset: Offset(0, 4),
+                      blurRadius: 0,
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.brandCyan,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.inkNavy, width: 2),
+                      ),
+                      child: const Icon(
+                        Icons.card_giftcard_rounded,
+                        color: AppColors.inkNavy,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Invita a otra familia',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.headingMedium(fontSize: 16.5),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Comparte Puente Estelar por correo',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.bodySubtitle(fontSize: 13),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    ElevatedButton(
+                      onPressed: () => showInviteFriendSheet(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.brandPink,
+                        foregroundColor: AppColors.surfaceWhite,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: Text(
+                        'Invitar',
+                        style: AppTypography.buttonLabel(fontSize: 14),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
 
               // My Badges section
               Text(

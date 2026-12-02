@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
@@ -7,6 +7,10 @@ export const users = sqliteTable('users', {
   displayName: text('display_name').notNull(),
   phone: text('phone').notNull().default(''),
   passwordHash: text('password_hash').notNull().default(''),
+  emailVerified: integer('email_verified', { mode: 'boolean' })
+    .notNull()
+    .default(true),
+  emailVerifiedAt: integer('email_verified_at', { mode: 'timestamp' }),
   onboardingCompleted: integer('onboarding_completed', { mode: 'boolean' })
     .notNull()
     .default(false),
@@ -23,6 +27,50 @@ export const users = sqliteTable('users', {
     .notNull()
     .default(sql`(unixepoch())`),
 });
+
+export const emailOtps = sqliteTable(
+  'email_otps',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    email: text('email').notNull(),
+    purpose: text('purpose').notNull(), // 'verify_email' | 'password_reset'
+    codeHash: text('code_hash').notNull(),
+    attempts: integer('attempts').notNull().default(0),
+    expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
+    consumedAt: integer('consumed_at', { mode: 'timestamp' }),
+    createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => ({
+    lookupIdx: index('idx_email_otps_lookup').on(
+      table.email,
+      table.purpose,
+      table.createdAt,
+    ),
+  }),
+);
+
+export const invitations = sqliteTable(
+  'invitations',
+  {
+    id: text('id').primaryKey(),
+    inviterUserId: text('inviter_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    recipientEmail: text('recipient_email').notNull(),
+    recipientName: text('recipient_name').notNull().default(''),
+    personalMessage: text('personal_message').notNull().default(''),
+    sentAt: integer('sent_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => ({
+    inviterDateIdx: index('idx_invitations_inviter_date').on(
+      table.inviterUserId,
+      table.sentAt,
+    ),
+  }),
+);
 
 export const passwordResets = sqliteTable('password_resets', {
   id: text('id').primaryKey(),
@@ -60,6 +108,8 @@ export const userProgress = sqliteTable('user_progress', {
 
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
+export type EmailOtp = typeof emailOtps.$inferSelect;
+export type Invitation = typeof invitations.$inferSelect;
 export type PasswordReset = typeof passwordResets.$inferSelect;
 export type UserProgress = typeof userProgress.$inferSelect;
 export type NewUserProgress = typeof userProgress.$inferInsert;
